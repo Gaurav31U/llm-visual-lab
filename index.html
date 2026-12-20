@@ -506,6 +506,188 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:16p
  .intro:has(#edit) #lead{padding-right:0}
  #action:has(#edit){position:absolute;right:0;top:0}
 }
+/* Interactive model controls */
+#paramBtn{font-size:13px;height:35px;color:var(--a);background:var(--selected);border-color:transparent;padding-inline:12px}
+#paramBtn:hover,#paramBtn.selected{border-color:var(--a)}
+#summaryLink{display:flex;justify-content:space-between;width:100%;margin:-6px 0 18px;padding:11px 16px;color:var(--dim);font-size:13px;border:1px solid var(--line);background:var(--deck);border-radius:9px;text-align:left}
+#summaryLink b{color:var(--a);display:flex;align-items:center;gap:6px}
+#summaryLink:hover{border-color:var(--a)}
+.param-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 26px;border-bottom:1px solid var(--line);background:var(--deck)}
+.preset,#preview a{font-size:14px;color:var(--a);font-weight:570}
+.studio{display:grid;grid-template-columns:minmax(250px,34%) minmax(0,1fr);overflow-wrap:anywhere}
+#knobs{padding:26px;background:var(--deck);border-right:1px solid var(--line);font-size:14px;min-width:0}
+#knobs .hint,#preview .hint,.knob p,.shapeSteps p{color:var(--dim);font-size:12.5px;line-height:1.5}
+#knobs textarea,.numRow input[type="number"]{width:100%;padding:10px 12px;font:14px/1.6 Inter,"Segoe UI",sans-serif;border:1px solid var(--border);background:var(--panel);border-radius:7px;color:var(--fg);resize:vertical;min-height:62px;margin:8px 0 2px}
+#knobs textarea:focus,.numRow input:focus{outline:1px solid var(--a)}
+#knobs [aria-invalid=true]{outline:1px solid var(--bad)}
+#knobs #scaleHelp{color:var(--c);margin-top:12px}
+.knob{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.knob label,.numRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.knob label,.numRow,.promptLabel{font-weight:570}
+.knob output,#featureOutput{font:600 16px var(--mono);color:var(--a);padding:3px 8px;border-radius:5px;background:var(--tintA);min-width:36px;text-align:center}
+.knob input{display:block;margin:4px 0}
+.knob input:disabled{opacity:.5;cursor:default}
+.linkSize{margin:10px 0 19px;font-size:13px}
+.linkSize input{width:16px;height:16px}
+.numRow{margin:0 0 5px}
+.numRow select,.headLabel select{padding:5px 10px}
+#preview{min-width:0;padding:26px 30px;display:flex;flex-direction:column;gap:18px}
+.windowTokens{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.windowTokens s,.winToken{font-size:14px;padding:7px 11px;border-radius:7px;max-width:100%;line-height:1.45}
+.windowTokens s{padding-inline:4px;color:var(--faint)}
+.winToken{background:var(--chip);border:1px solid var(--border)}
+.winToken[aria-pressed=true]{background:var(--tintA);color:var(--a);border-color:var(--a)}
+.winToken:hover{border-color:var(--dim)}
+.diagramNav{padding-top:20px;border-top:1px solid var(--line)}
+.diagramNav button{padding:7px 13px;font-size:13px}
+.headLabel{font-size:13px;display:flex;align-items:center;gap:6px;color:var(--dim)}
+#diagram{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#diagram>.row{gap:6px}
+.scroll{overflow:auto;scrollbar-width:thin;max-width:100%;scrollbar-color:var(--bracket) transparent;position:relative}
+.vectorMap{display:grid;grid-template-columns:minmax(64px,18%) repeat(var(--cols),minmax(60px,1fr));align-items:center;gap:6px;padding:4px 4px 9px;position:relative}
+.vectorMap b,.shortBars span:first-child,.heat>b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vectorMap b{color:var(--dim);font-size:14px;font-weight:540;position:sticky;left:0;background:var(--panel);z-index:1;padding:7px 3px}
+.vectorMap .a{color:var(--a)}
+.entry{height:39px;background:color-mix(in srgb,var(--a) var(--strength),var(--deck));font:500 15px var(--mono);color:var(--fg);border-radius:6px;border:1px solid transparent}
+.entry.activeRow{border-color:var(--a)}
+.entry[aria-pressed=true]{border-color:var(--c);background:var(--tintC);color:var(--c)}
+.entry:hover{outline:1px solid var(--fg)}
+.featureEdit{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;padding:14px 16px;border-radius:9px;background:var(--deck);font-size:14px}
+.featureEdit .buttons{flex:1;flex-wrap:nowrap;min-width:min(100%,165px);gap:14px}
+.featureEdit input{flex:1;min-width:0;accent-color:var(--c)}
+#featureOutput{color:var(--c);background:var(--tintC)}
+.diagramLinks{border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
+#diagramNote{font-size:13px;color:var(--dim)}
+.shortBars>div{display:grid;align-items:center;grid-template-columns:1fr 3fr 63px;gap:14px;padding:8px 0;font-size:14px}
+.shortBars b{text-align:right;font:500 15px var(--mono)}
+.headResult{display:grid;gap:10px}
+.headResult b{font-size:14px}
+.vector{max-width:100%;flex-wrap:wrap}
+#scaleFields>div{margin-top:16px}
+#scaleFields input{font:500 15px var(--mono);max-width:96px;min-height:34px;padding:6px 4px 6px 9px;margin:0}
+#scaleFields select{width:96px}
+#knobs h3{margin-bottom:5px}
+.shapeSteps>div{border-bottom:1px solid var(--line);padding-block:14px}
+.shapeSteps>div:first-child{padding-top:0}
+.shapeSteps .row{gap:6px;font-size:14px;margin-bottom:3px}
+.shapeSteps .mono{font-size:16px;font-weight:550}
+.splitGraphic{display:grid;gap:10px;font-size:14px}
+.splitGraphic .stripes,.block-read .stripes{display:grid;grid-template-columns:repeat(auto-fit,minmax(8px,1fr));gap:4px}
+.splitGraphic .stripes{display:flex;flex-wrap:wrap;gap:3px}
+.splitGraphic .stripes span{height:24px;min-width:6px}
+.block-read .stripes{display:flex;flex-wrap:wrap}
+.block-read .stripes span{min-width:6px}
+.scaleResults{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.scaleResults>div{background:var(--deck);padding:12px 15px;border-radius:9px;display:grid;gap:3px}
+.scaleResults span{font-size:13px;color:var(--dim)}
+.scaleResults b{font:600 22px var(--mono);color:var(--c)}
+.lesson,.takeaway{overflow-wrap:anywhere}
+.token-list{grid-template-columns:repeat(auto-fit,minmax(min(105px,100%),1fr))}
+.token,.token span,.lookupRow b,.choices button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.lookupRow>.vector{justify-content:flex-end}
+.lookupRow b{flex-shrink:0;max-width:28%}
+.lookup{min-width:0;grid-template-columns:minmax(0,1fr)}
+.embeddings{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.embeddings>div{min-width:0}
+.weightScroll{padding:3px}
+.wideCalc{flex-direction:column;gap:16px}
+.wideCalc>.stack{width:100%}
+.wideCalc .vector{justify-content:center}
+.heat{grid-template-columns:85px repeat(var(--tokens),minmax(58px,1fr));position:relative;padding:5px}
+.heat>b:nth-child(7n+1){text-align:center;padding:0}
+.heat>b{max-width:100%}
+.heat .axisRow{position:sticky;left:0;background:var(--panel);z-index:1;text-align:left!important;font-size:13px}
+.heat .score{font-size:clamp(14px,1.82cqw,19px)}
+.dataRow{grid-template-columns:minmax(0,1fr) minmax(68px,1fr) minmax(72px,3fr) minmax(68px,1fr)}
+@container(max-width:820px){
+ #knobs{padding:20px}
+ #preview{padding:20px}
+ .param-top{padding:14px 20px}
+ .token-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container(max-width:700px){
+ .studio{grid-template-columns:minmax(0,1fr)}
+ #knobs{border:0;border-bottom:1px solid var(--line)}
+ .knob{margin-top:12px;padding-top:10px}
+ #knobs textarea{min-height:55px}
+ .numRow select{max-width:100px}
+ .heat{grid-template-columns:65px repeat(var(--tokens),minmax(50px,1fr))}
+ .embeddings{grid-template-columns:minmax(0,1fr)}
+ .dataRow{grid-template-columns:minmax(0,1fr) minmax(62px,1fr) minmax(64px,2fr) minmax(60px,1fr)}
+ #scaleFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+ #preview{gap:14px}
+}
+@media(max-width:760px){
+ .top{gap:8px}
+ #paramBtn{padding-inline:9px}
+ #codeBtn{width:36px;font-size:0;gap:0;padding:0}
+ #crumb div,#crumb:before,#crumb svg{display:none}
+}
+@media(max-width:620px){
+ .intro:has(#defaults) h1{padding-right:90px}
+ #defaults{position:absolute;top:0;right:0;padding:0 8px;font-size:13px;height:32px}
+ #summaryLink{font-size:12px;padding:10px;gap:12px}
+}
+@container(max-width:500px){
+ #preview,#knobs,.param-top{padding:15px}
+ .param-top .choices{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .param-top .choices button{padding:9px 4px}
+ #scaleFields{grid-template-columns:1fr}
+ .heat{grid-template-columns:46px repeat(var(--tokens),minmax(43px,1fr));gap:4px}
+ .heat>b:nth-child(-n+7){writing-mode:initial;transform:none;justify-self:stretch;align-self:center;font-size:11px}
+ .heat .axisRow,.heat>b{font-size:11px}
+ .heat .score{font-size:12px}
+ .dataRow{grid-template-columns:minmax(40px,1fr) 58px minmax(55px,1.3fr) 61px;gap:5px}
+ .dataRow>.mono{font-size:12px}
+ .entry{height:38px}
+ .vectorMap{grid-template-columns:65px repeat(var(--cols),minmax(54px,1fr));gap:5px}
+ .vectorMap b{font-size:13px}
+ .featureEdit{padding:12px}
+ .diagramNav .choices button{padding-inline:10px}
+ .scaleResults>div{padding:10px}
+ .scaleResults b{font-size:19px}
+ .stripes{min-width:0}
+ .shapeSteps .mono{font-size:14px}
+}
+@media(max-width:390px){
+ #crumb{font-size:0;gap:0}
+ #paramBtn{font-size:13px}
+}
+
+@container(max-width:500px){
+ .heat.smallHeat{grid-template-columns:40px repeat(var(--tokens),minmax(0,1fr));gap:3px;padding:4px}
+ .heat.smallHeat .score{font-size:clamp(10px,3.25cqw,14px)}
+ .heat.smallHeat .score.fiveChars{font-size:clamp(9px,2.85cqw,13px)}
+ .heat.smallHeat .axisRow,.heat.smallHeat>b{font-size:clamp(9px,2.8cqw,12px)}
+}
+@container(max-width:355px){
+ .param-top .choices button{font-size:12px}
+ .numRow label{flex:1}
+}
+@media(max-height:850px) and (min-width:1000px){
+ .param-top{padding:12px 22px}
+ #knobs,#preview{padding:20px 22px}
+ .knob{padding-top:9px;margin-top:10px}
+ .knob input[type=range]{min-height:22px;margin:2px 0}
+ #preview{gap:13px}
+ #diagram{gap:12px}
+ .diagramNav{padding-top:14px}
+ .entry{height:35px}
+ .linkSize{margin:7px 0 12px}
+}
+.scrollHint{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);justify-content:flex-end}
+.lookupScroll{padding:4px}
+.lookupRow>.mono{flex:none;white-space:nowrap}
+.largeLookup{grid-template-columns:minmax(0,1fr);gap:24px}
+.largeLookup>.stack{grid-row:1}
+.largeLookup .lookup{width:max-content;min-width:100%}
+.largeLookup .lookupRow{display:grid;grid-template-columns:28px 90px 1fr;justify-content:stretch}
+.largeLookup .lookupRow b{max-width:none;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.largeLookup .lookupRow .vector{flex-wrap:nowrap}
+@container(max-width:500px){
+ .largeLookup .lookupRow{grid-template-columns:20px 60px 1fr}
+ .heat .fiveChars{font-size:11px}
+}
 
 </style>
 </head>
@@ -520,11 +702,13 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:16p
   <header class="top">
     <button class="icon-btn" id="nav" aria-controls="sidebar" aria-label="Toggle lessons"></button>
     <div id="crumb"></div>
+    <button id="paramBtn" class="btn" title="Model parameters" aria-label="Model parameters"></button>
     <button id="codeBtn" class="btn"></button>
     <button id="theme" class="icon-btn"></button>
   </header>
   <main>
     <div class="intro"><div><h1 id="heading"></h1><p id="lead"></p></div><div id="action"></div></div>
+    <button id="summaryLink" hidden></button>
     <section id="stage" class="panel" aria-labelledby="heading"></section>
     <div id="under"></div>
     <footer id="footer"></footer>
@@ -542,6 +726,7 @@ const $ = id => document.getElementById(id);
 const all = selector => Array.from(document.querySelectorAll(selector));
 const on = (id,fn) => $(id).onclick = fn;
 const icons = {
+  sliders:'<path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/>',
   matrix:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',
   tokens:'<path d="M3 7V4h13v3M9.5 4v16M6 20h7M15 12h6M18 12v8M16 20h4"/>',
   embed:'<path d="M5 19V8M12 19V3M19 19v-7"/><circle cx="5" cy="5" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="19" cy="9" r="2"/>',
@@ -613,9 +798,12 @@ function navState(show){
 function navigate(){
   stop();
   if($('dialog').open) $('dialog').close();
-  current=Math.max(0,lessons.findIndex(l=>l[0]===location.hash.slice(1)));
+  current=location.hash==='#parameters'?10:Math.max(0,lessons.findIndex(l=>l[0]===location.hash.slice(1)));
   if(matchMedia('(max-width:950px)').matches) navState(false);
   all('#lessons a').forEach((el,i)=>i===current?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));
+  summaryLink();
+  $('paramBtn').classList.toggle('selected',current===10);
+  if(current===10){drawParameters();window.scrollTo(0,0);return}
   const [,name,description,render]=lessons[current];
   document.title=name+' · LLM Visual Lab';
   $('heading').textContent=name;
@@ -752,16 +940,12 @@ function edit(){
 }
 
 // Six example vectors. Projection weights reproduce the notebook's CPU torch.manual_seed(123).
-const words=['Your','journey','starts','with','one','step'];
-const X=[[.43,.15,.89],[.55,.87,.66],[.57,.85,.64],[.22,.58,.33],[.77,.25,.10],[.05,.80,.55]];
-const W=[
+const sampleX=[[.43,.15,.89],[.55,.87,.66],[.57,.85,.64],[.22,.58,.33],[.77,.25,.10],[.05,.80,.55]];
+const sampleW=[
  [[.29611194133758545,.516562283039093],[.2516707181930542,.6885567903518677],[.07397246360778809,.866521954536438]],
  [[.13657987117767334,.10247904062271118],[.18405646085739136,.7264467477798462],[.3152539134025574,.6871066689491272]],
  [[.07563531398773193,.19663816690444946],[.31641197204589844,.4017401337623596],[.1185683012008667,.8273953795433044]]
 ];
-const projections=W.map(w=>matmul(X,w));
-const vocab=words.map(w=>w.toLowerCase()).sort();
-const ids=words.map(w=>vocab.indexOf(w.toLowerCase()));
 const fmt=(n,d=4)=>Number(n).toFixed(d);
 const percent=x=>x>0&&x<.0005?'<0.05%':fmt(x*100,1)+'%';
 const softmax=scores=>{
@@ -778,66 +962,75 @@ function wordChoices(){
 }
 function selectWord(i){word=i;lessons[current][3]()}
 function renderTokens(){
-  const last=word===5;
-  section(`<div class="eyebrow">Sample sentence</div><div class="sentence">Your journey starts with one step</div>
-    <p>Here we split at spaces, lowercase each word, then number the distinct words alphabetically from 0. Select a column.</p>
-    <div class="token-list">${words.map((w,i)=>`<button class="token" data-index="${i}" aria-pressed="${i===word}"><span>${w.toLowerCase()}</span>${icon('south')}<b>${ids[i]}</b></button>`).join('')}</div>
+  const last=word===words.length-1;
+  section(`<div class="eyebrow">Sample sentence</div><div class="sentence">${words.join(' ')}</div>
+    <p>Split the full input at spaces, lowercase the words and sort the distinct tokens to assign IDs from 0. The context window shows the last ${words.length} ${words.length===1?'word':'words'}. Select a word.</p>
+    <div class="token-list">${words.map((w,i)=>`<button class="token" data-index="${i}" aria-pressed="${i===word}"><span>${esc(keysForInput[i])}</span>${icon('south')}<b>${ids[i]}</b></button>`).join('')}</div>
     <div class="parallel"><div><h3>Input so far</h3><div class="phrase">${words.slice(0,word+1).join(' ')}</div></div>${icon('arrow',24)}<div><h3>Next training target</h3><div class="phrase c">${last?'End of sample':words[word+1]+' · ID '+ids[word+1]}</div></div></div>`,
-    `The ID for <b class="a">${words[word].toLowerCase()}</b> is <b class="a">${ids[word]}</b>. ${last?'There is no next word in this sample.':'When training, the next word supplies the answer the model should learn to predict.'}`);
+    `The ID for <b class="a">${esc(keysForInput[word])}</b> is <b class="a">${ids[word]}</b>. ${last?'There is no next word in this sample.':'When training, the next word supplies the answer the model should learn to predict.'}`);
   bindChoices('token',selectWord);
-  details('Do tokens always equal words?',`No. This six-word vocabulary makes the lookup easy to see. The notebook also uses byte pair encoding (BPE), which can group common pieces of text and split rare words into smaller pieces. Its IDs differ from these sample IDs.`);
+  details('Do tokens always equal words?',`No. This small vocabulary makes the lookup easy to see. The notebook also uses byte pair encoding (BPE), which can group common pieces of text and split rare words into smaller pieces. Its IDs differ from these sample IDs.`);
 }
 function renderEmbedding(){
-  section(wordChoices()+`<div class="embeddings"><div><h3>Embedding table <span class="shape">6 × 3</span></h3><div class="lookup">
-    ${vocab.map((w,i)=>`<button class="lookupRow" data-index="${ids.indexOf(i)}" aria-pressed="${i===ids[word]}"><span class="mono">${i}</span><b>${w}</b>${vec(X[ids.indexOf(i)])}</button>`).join('')}</div></div>
-    <div class="stack"><span class="eyebrow">Look up ID ${ids[word]}</span><div class="phrase a">${words[word]}</div>${vec(X[word],2,'a')}<p>Copy this entire row. Each of its three numbers is a feature of the token.</p><p>Stack the rows in sentence order to make the input matrix <strong>X</strong>.</p></div></div>`,
-    `The numbers here come from the notebook’s attention example. We paired them with the small vocabulary from Lesson 02 to illustrate a lookup.`);
+  section(wordChoices()+`<div class="embeddings ${cfg.d>5?'largeLookup':''}"><div><h3>Embedding table <span class="shape">${vocab.length} × ${cfg.d}</span></h3><div class="scroll lookupScroll"><div class="lookup">
+    ${vocab.map((w,i)=>!ids.includes(i)?'':`<button class="lookupRow" data-index="${ids.indexOf(i)}" aria-pressed="${i===ids[word]}"><span class="mono">${i}</span><b>${esc(w)}</b>${vec(table[i])}</button>`).join('')}</div></div></div>
+    <div class="stack"><span class="eyebrow">Look up ID ${ids[word]}</span><div class="phrase a">${words[word]}</div>${vec(X[word],2,'a')}<p>Copy this entire row. The row has ${cfg.d} numeric ${cfg.d===1?'feature':'features'}.</p><p>Stack the rows in sentence order to make the input matrix <strong>X</strong>.</p></div></div>`,
+    `Showing the rows used by the current context. The full table has ${vocab.length} entries. Stacking the selected vectors gives X with shape <b>${words.length} × ${cfg.d}</b>. Open Parameters to edit any feature.`);
   bindChoices('word',selectWord);bindChoices('lookupRow',selectWord);
-  details('How does a model know the word order?',`If a word appears twice, both copies get the same token embedding. GPT also looks up a vector for each position and adds it to the word vector, element by element. This lab uses the six example rows directly for the attention calculations.`);
+  hintScroll('.lookupScroll');
+  details('How does a model know the word order?',`If a word appears twice, both copies get the same token embedding. GPT also looks up a vector for each position and adds it to the word vector, element by element. This lab uses the selected rows directly for the attention calculations.`);
 }
 const roles=['Query','Key','Value'];
 const job=['What is this token looking for? Its query is compared with every allowed key.','What does this token match? Each key gets a score from a query.','What information can this token contribute? Attention mixes these values.'];
 function renderQKV(){
   const i=projection,w=W[i],u=X[word],out=projections[i][word];
   const v=transpose(w)[component];
-  section(wordChoices()+`<div class="row">${choices('role',roles,i,'Projection')}${choices('part',['Output 1','Output 2'],component,'Output number')}</div>
-    <div class="calc-visual dots"><div class="stack centered"><h3 class="a">${words[word]}</h3>${vec(u,2,'a')}</div><span class="op">×</span>
-      <div class="stack centered"><h3 class="b">${roles[i]} weights</h3><div class="weight-grid">${w.flat().map((x,j)=>`<span class="${j%2===component?'chosen':''}">${fmt(x)}</span>`).join('')}</div></div>
+  section(wordChoices()+`<div class="row">${choices('role',roles,i,'Projection')}${headPicker()}${choices('part',times(hd(),i=>'Output '+(i+1)),component,'Output number')}</div>
+    <div class="calc-visual dots ${hd()>3||cfg.d>4?'wideCalc':''}"><div class="stack centered"><h3 class="a">${words[word]}</h3>${vec(u,2,'a')}</div><span class="op">×</span>
+      <div class="stack centered"><h3 class="b">${roles[i]} weights</h3><div class="scroll weightScroll"><div class="weight-grid" style="grid-template-columns:repeat(${hd()},max-content)">${w.flat().map((x,j)=>`<span class="${j%hd()===component?'chosen':''}">${fmt(x)}</span>`).join('')}</div></div></div>
       <span class="op">=</span><div class="stack centered"><h3 class="c">${roles[i]} vector</h3>${vec(out,4,'c',component)}</div></div>
     <div class="math">${productLine(u,v,2,4)} ≈ <b class="c">${fmt(out[component])}</b></div>`,
     `<b>${roles[i]}.</b> ${job[i]} The display rounds weights to four decimals. The calculation uses the full values.`);
   bindChoices('word',selectWord);
+  bindHead(renderQKV);
+  hintScroll('.weightScroll');
+  const weightWindow=document.querySelector('.weightScroll');
+  if(weightWindow.scrollWidth>weightWindow.clientWidth)weightWindow.scrollLeft=(component+.5)*weightWindow.scrollWidth/hd()-weightWindow.clientWidth/2;
   bindChoices('part',j=>{component=j;renderQKV()});
   bindChoices('role',j=>{projection=j;renderQKV()});
-  details('Why are there two output numbers?',`Each column of a <strong>3 × 2</strong> weight matrix makes one output. The 3 input numbers pair with the 3 weights in each column, just like Lesson 01. Applied to all six words this gives a <strong>6 × 2</strong> matrix for each job. A model learns these weights during training.`);
+  details('How many output numbers are there?',`Each column of a <strong>${cfg.d} × ${hd()}</strong> weight matrix produces one number. For each token, multiply its ${cfg.d} features by the corresponding weights, then sum. This head produces a <strong>${words.length} × ${hd()}</strong> matrix for each job. A model learns these weights during training.`);
 }
 function productLine(a,b,da,db){
   return a.map((x,i)=>`<span class="term">(<b class="a">${fmt(x,da)}</b> × <b class="b">${fmt(b[i],db)}</b>)</span>`).join(' + ');
 }
 function attention(){
   const [Q,K,V]=projected?projections:[X,X,X];
-  const scores=matmul(Q,transpose(K)),scale=projected?Math.sqrt(2):1;
+  const scores=matmul(Q,transpose(K)),scale=projected?Math.sqrt(hd()):1;
   const scaled=scores[word].map((x,i)=>causal&&i>word?-Infinity:x/scale);
   const weights=softmax(scaled);
   return {Q,K,V,scores,scaled,weights,result:matmul([weights],V)[0]};
 }
 function modePicker(mask=false){
-  return `<div class="row">${choices('mode',['Simple','With Q, K, V'],+projected,'Attention method')}${mask?`<label class="toggle"><input id="mask" type="checkbox" ${causal?'checked':''}> Hide future words</label>`:''}</div>`;
+  return `<div class="row">${choices('mode',['Simple','With Q, K, V'],+projected,'Attention method')}${projected?headPicker():''}${mask?`<label class="toggle"><input id="mask" type="checkbox" ${causal?'checked':''}> Hide future words</label>`:''}</div>`;
 }
 function linkModes(){
+  bindHead(lessons[current][3]);
   bindChoices('mode',i=>{projected=!!i;dimension=0;lessons[current][3]()});
   if($('mask')) $('mask').onchange=()=>{causal=$('mask').checked;lessons[current][3]();$('mask').focus({preventScroll:true})};
 }
 function renderScores(){
-  const {Q,K,scores}=attention(),max=Math.max(...scores.flat()),d=projected?4:2;
+  const {Q,K,scores}=attention(),max=Math.max(0.0000001,...scores.flat()),min=Math.min(0,...scores.flat()),d=projected?4:2;
   section(modePicker()+`<p>Pick a square. Read its <b class="a">row</b> for the word asking and its <b class="b">column</b> for the word being compared. Stronger shading means higher scores.</p>
-    <div class="heat" role="group" aria-label="Attention scores"><span></span>${words.map((w,i)=>`<b class="${i===other?'b':''}">${w}</b>`).join('')}
-    ${scores.map((row,i)=>`<b class="${i===word?'a':''}">${words[i]}</b>${row.map((x,j)=>`<button class="score" style="--strength:${(6+x/max*35).toFixed(1)}%" data-index="${i*6+j}" aria-label="${words[i]} and ${words[j]}, ${fmt(x)}" aria-pressed="${word===i&&other===j}">${fmt(x,2)}</button>`).join('')}`).join('')}</div>
+    <div class="scroll heatScroll"><div class="heat ${words.length<=6?'smallHeat':''}" style="--tokens:${words.length}" role="group" aria-label="Attention scores"><span></span>${words.map((w,i)=>`<b title="${w}" class="${i===other?'b':''}">${w}</b>`).join('')}
+    ${scores.map((row,i)=>`<b class="axisRow ${i===word?'a':''}" title="${words[i]}">${words[i]}</b>${row.map((x,j)=>`<button class="score ${Math.abs(x)>=10||x<0?'fiveChars':''}" style="--strength:${(6+(x-min)/(max-min)*35).toFixed(1)}%" data-index="${i*words.length+j}" aria-label="${words[i]} and ${words[j]}, ${fmt(x)}" aria-pressed="${word===i&&other===j}">${fmt(x,2)}</button>`).join('')}`).join('')}</div></div>
     <div class="centered stack"><h3><span class="a">${words[word]}</span> · <span class="b">${words[other]}</span></h3>
     <div class="math">${productLine(Q[word],K[other],d,d)} ${projected?'≈':'='} <b class="c">${fmt(scores[word][other])}</b></div></div>`,
     projected?'Use the query row and a key row from Lesson 04. Transposing K turns its rows into columns for Q × Kᵀ.':'In simple attention, both rows come directly from X. The notebook calls this X @ X.T. Turn on “With Q, K, V” to use the projected vectors from Lesson 04.');
-  bindChoices('score',n=>{word=Math.floor(n/6);other=n%6;renderScores()});linkModes();
-  details('What is a transpose?',`Transposing a matrix turns each row into a column. In simple attention <strong>X</strong> is 6 × 3, so its transpose is 3 × 6. Their product has 6 rows and 6 columns, one score for every pair of words. A high score is a strong match under this rule, not a guarantee that two words mean the same thing.`);
+  bindChoices('score',n=>{word=Math.floor(n/words.length);other=n%words.length;renderScores()});linkModes();
+  hintScroll('.heatScroll');
+  const heatWindow=document.querySelector('.heatScroll');
+  if(heatWindow.scrollWidth>heatWindow.clientWidth)heatWindow.scrollLeft=document.querySelector('.score[aria-pressed=true]').offsetLeft-heatWindow.clientWidth/2;
+  details('What is a transpose?' ,`Transposing a matrix turns each row into a column. Here the two factors have shapes <strong>${words.length} × ${projected?hd():cfg.d}</strong> and <strong>${projected?hd():cfg.d} × ${words.length}</strong>. The ${words.length} × ${words.length} result contains a score for every pair. A high score is a strong match under this rule, not a guarantee that two words mean the same thing.`);
 }
 function bar(x,color='a'){
   return `<span class="bar"><span style="width:${x*100}%;background:var(--${color})"></span></span>`;
@@ -847,8 +1040,8 @@ function renderSoftmax(){
   section(modePicker(true)+wordChoices()+`<div class="dataRows">
     <div class="dataRow hdr"><span>Word</span><span>${projected?'Scaled':'Score'}</span><span>Share of attention</span><span>Weight</span></div>
     ${weights.map((x,i)=>`<div class="dataRow ${x===0?'off':''}"><span>${words[i]}</span><span class="mono">${x===0?'−∞':fmt(scaled[i])}</span>${bar(x,i===word?'b':'a')}<b class="mono">${x===0?'0%':percent(x)}</b></div>`).join('')}</div>
-    <div class="row"><span class="muted">${causal?`${word+1} of 6 words visible`:'All 6 words visible'}</span><b class="a">Total &nbsp;100%</b></div>`,
-    `${projected?'First divide each score by √2 because each key has two numbers. ':''}${causal?`“${words[word]}” can use itself and any earlier word. Later positions receive zero weight.`:'Turn on “Hide future words” to see how GPT avoids looking ahead when predicting the next token.'}`);
+    <div class="row"><span class="muted">${words.length===1?'1 token visible':causal?`${word+1} of ${words.length} tokens visible`:`All ${words.length} tokens visible`}</span><b class="a">Total &nbsp;100%</b></div>`,
+    `${projected?`First divide each score by √${hd()}, the square root of this head’s key width. `:''}${causal?`“${words[word]}” can use itself and any earlier word. Later positions receive zero weight.`:'Turn on “Hide future words” to see how GPT avoids looking ahead when predicting the next token.'}`);
   bindChoices('word',selectWord);linkModes();
   details('How does softmax work?',`Take the exponential of each score, then divide each result by the sum of all those exponentials. This gives positive shares that add up to 1, or 100%. A masked score becomes −∞ before softmax, so its share is 0. Shown percentages are rounded independently.`);
 }
@@ -858,30 +1051,297 @@ function renderContext(){
     <div class="dataRows"><div class="dataRow hdr"><span>Word</span><span>Weight</span><span>Value ${dimension+1}</span><span>Product</span></div>
     ${weights.map((x,i)=>`<div class="dataRow ${x===0?'off':''}"><span>${words[i]}</span><span class="a mono">${fmt(x)}</span><span class="mono">× &nbsp;<b class="b">${fmt(V[i][dimension])}</b></span><b class="mono">${fmt(x*V[i][dimension])}</b></div>`).join('')}</div>
     <div class="row"><b>Context for “${words[word]}”</b><div class="vector c">${result.map((x,i)=>`<span class="${i===dimension?'highlight':''}">${fmt(x)}</span>`).join('')}</div></div>`,
-    `Add the six products to get component ${dimension+1}, approximately <b class="c">${fmt(result[dimension])}</b>. ${projected?'Values come from the value projection in Lesson 04.':'In the simple example the values are the original input vectors.'} Calculations use unrounded shares.`);
+    `Add the ${words.length} products to get component ${dimension+1}, approximately <b class="c">${fmt(result[dimension])}</b>. ${projected?'Values come from the value projection in Lesson 04.':'In the simple example the values are the original input vectors.'} Calculations use unrounded shares.`);
   bindChoices('word',selectWord);linkModes();
   bindChoices('dim',i=>{dimension=i;renderContext()});
-  details('How is this matrix multiplication?',`One attention row has six weights. Each column of the value matrix has six numbers. Their dot product gives one component. Repeat for every column and every word to calculate all the context vectors at once. The notebook writes this as <code>attn_weights @ inputs</code> for simple attention.`);
+  details('How is this matrix multiplication?',`One attention row has ${words.length} weights. Each column of the value matrix has ${words.length} numbers. Their dot product gives one component. Repeat for every column and every word to calculate all the context vectors at once. The notebook writes this as <code>attn_weights @ inputs</code> for simple attention.`);
 }
 
-const stages=[
-  ['Input','2 × 4 × 768','Two sequences, each with four tokens. Each token has 768 numbers. Save this input for the first shortcut.','x'],
-  ['Normalize','2 × 4 × 768','Layer normalization puts each token’s features on a consistent scale before attention.','norm1(x)'],
-  ['Attention','12 heads × 64','Each head can focus on different earlier words. Joining 12 sets of 64 features gives 768 features per token again.','attention(norm1(x))'],
-  ['Add input','2 × 4 × 768','Add the attention update to the saved input, number by number. A shortcut keeps the original features available.','y = x + attention(norm1(x))'],
-  ['Feed-forward','768 → 3,072 → 768','Normalize again. For each token separately, expand the vector, apply a nonlinear function called GELU, then shrink it back to 768 numbers.','ff(norm2(y))'],
-  ['Add again','2 × 4 × 768','Add the feed-forward update to the second shortcut. The output fits straight into the next block.','output = y + ff(norm2(y))']
+
+// Small examples stay fully inspectable. The separate GPT tab handles full-size shapes.
+const originals=['Your','journey','starts','with','one','step'];
+const standard=()=>({text:originals.join(' '),limit:6,d:3,width:2,heads:1,linked:false});
+const gptSmall=()=>({batch:2,seq:4,limit:1024,d:768,heads:12,layers:12,ratio:4,vocab:50257});
+let cfg=standard(),gpt=gptSmall(),head=0,settingsTab=0,returnTo=2,previewTab=0,feature=0;
+let words,rawWords,sourceTokens,keysForInput,X,W,projections,vocab,ids,table;
+const overrides=new Map();
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const count=n=>n.toLocaleString('en-US');
+const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+const divisors=n=>times(Math.min(64,n),i=>i+1).filter(i=>n%i===0);
+const within=(i,n)=>Math.max(0,Math.min(i,n-1));
+const hd=()=>cfg.width/cfg.heads;
+const defaultWeights=()=>cfg.d===3&&cfg.width===2&&cfg.heads===1;
+function demoFeature(token,j){
+  const preset=originals.findIndex(s=>s.toLowerCase()===token);
+  if(preset!==-1&&j<3)return sampleX[preset][j];
+  let n=37;
+  for(const ch of token)n=(n*131+ch.codePointAt(0))%104729;
+  return (5+Math.floor((Math.sin(n*5+j*43+77)+1)*349)%91)/100;
+}
+function demoWeight(role,j,k){
+  if(j<3&&k<2)return sampleW[role][j][k];
+  const s=Math.sin(97*(role+1)+311*(j+1)+421*(k+1))*10007;
+  return Number(((s-Math.floor(s)-.5)*1.6).toFixed(4));
+}
+function rebuild(){
+  sourceTokens=cfg.text.trim().split(/\s+/u).filter(Boolean);
+  rawWords=sourceTokens.slice(-cfg.limit);
+  words=rawWords.map(esc);
+  keysForInput=rawWords.map(t=>t.toLowerCase());
+  vocab=[...new Set(sourceTokens.map(t=>t.toLowerCase()))].sort();
+  ids=keysForInput.map(t=>vocab.indexOf(t));
+  table=vocab.map(t=>times(cfg.d,j=>overrides.get(t)?.[j]??demoFeature(t,j)));
+  X=ids.map(i=>table[i]);
+  head=within(head,cfg.heads);
+  W=times(3,r=>times(cfg.d,j=>times(hd(),k=>demoWeight(r,j,k+head*hd()))));
+  projections=W.map(w=>matmul(X,w));
+  word=within(word,words.length);other=within(other,words.length);
+  component=within(component,hd());dimension=within(dimension,projected?hd():cfg.d);
+  feature=within(feature,cfg.d);
+}
+function options(values,chosen){
+  return values.map(i=>`<option value="${i}" ${i===chosen?'selected':''}>${i}</option>`).join('');
+}
+function headPicker(){
+  return cfg.heads<2?'':`<label class="headLabel">Head <select id="head">${options(times(cfg.heads,i=>i+1),head+1)}</select> of ${cfg.heads}</label>`;
+}
+function bindHead(draw){
+  if($('head'))$('head').onchange=()=>{head=Number($('head').value)-1;rebuild();draw();$('head')?.focus({preventScroll:true})};
+}
+function rangeControl(id,label,val,min,max,hint){
+  return `<div class="knob"><label for="${id}">${label}<output id="${id}Out" for="${id}">${val}</output></label><input type="range" id="${id}" min="${min}" max="${max}" value="${val}" step="1"><p>${hint}</p></div>`;
+}
+function openParameters(){
+  if(current!==10){returnTo=current;settingsTab=current===7?1:0}
+  location.hash='parameters';
+}
+function drawParameters(){
+  $('crumb').innerHTML=`<div>Playground</div>${icon('right',14)}<span>Parameters</span>`;
+  $('heading').textContent='Model parameters';
+  document.title='Model parameters · LLM Visual Lab';
+  $('lead').textContent=settingsTab?'Explore the shapes and size of a GPT model without loading its weights.':'Change the sentence or move a slider. Follow the numbers through Lessons 02–07.';
+  $('action').innerHTML=`<button class="btn" id="defaults">${icon('reset',16)}Reset</button>`;
+  $('stage').innerHTML=`<div class="param-top">${choices('tabChoice',['Live example','GPT dimensions'],settingsTab,'Experiment')}<button class="preset" id="preset">${settingsTab?'Copy live sizes':'Try 2 heads'} ${icon('arrow',16)}</button></div><div class="studio"><div id="knobs"></div><div id="preview"></div></div>`;
+  bindChoices('tabChoice',i=>{settingsTab=i;drawParameters()});
+  on('defaults',()=>{
+    if(settingsTab)gpt=gptSmall();
+    else{cfg=standard();overrides.clear();word=1;other=2;head=feature=dimension=projection=component=previewTab=0;projected=causal=false;rebuild()}
+    drawParameters();
+  });
+  on('preset',()=>{
+    if(settingsTab){
+      gpt={...gpt,batch:1,seq:words.length,limit:cfg.limit,d:cfg.d,heads:cfg.d%cfg.heads===0?cfg.heads:1,vocab:vocab.length,layers:2,ratio:4};
+    }else{
+      Object.assign(cfg,{d:8,width:8,linked:true,heads:2});projected=true;previewTab=1;head=0;rebuild();
+    }
+    drawParameters();
+  });
+  $('footer').innerHTML=`<a href="${lessonUrl(returnTo)}">${icon('back',16)}Back to lesson ${pad(returnTo+1)}</a><a href="${settingsTab?'#block':'#embed'}">${settingsTab?'Explore block':'Explore embeddings'} ${icon('arrow',16)}</a>`;
+  if(settingsTab){renderScale();return}
+  $('knobs').innerHTML=`<label for="prompt" class="promptLabel">Input text</label><textarea id="prompt" rows="2" maxlength="240" spellcheck="false"></textarea><p class="hint" id="wordHint"></p>
+    ${rangeControl('limit','Context length',cfg.limit,1,12,'Keep the most recent words.')}
+    ${rangeControl('d','Embedding size',cfg.d,1,16,'Numbers in each word vector.')}
+    ${rangeControl('width','Attention width',cfg.width,1,16,'Features across all heads.')}
+    <label class="toggle linkSize"><input id="linkWidth" type="checkbox" ${cfg.linked?'checked':''}>Match embedding size</label>
+    <div class="numRow"><label for="heads">Attention heads</label><select id="heads"></select></div>
+    <p class="hint" id="headHint"></p>`;
+  $('prompt').value=cfg.text;
+  $('prompt').oninput=()=>{
+    const s=$('prompt').value;
+    if(!s.trim()){
+      $('prompt').setAttribute('aria-invalid','true');$('wordHint').textContent='Enter a word to update the preview. Showing the last input.';return;
+    }
+    $('prompt').removeAttribute('aria-invalid');cfg.text=s;updateExample();
+  };
+  $('prompt').onblur=()=>{if(!$('prompt').value.trim()){$('prompt').value=cfg.text;$('prompt').removeAttribute('aria-invalid');updateExample()}};
+  for(const id of ['limit','d','width','heads']){
+    $(id).oninput=()=>{
+      cfg[id]=Number($(id).value);
+      if(id==='heads'||id==='width'){projected=true;previewTab=1}
+      if(id==='d')previewTab=0;
+      if(id==='heads')head=0;
+      updateExample();
+    };
+  }
+  $('linkWidth').onchange=()=>{cfg.linked=$('linkWidth').checked;updateExample()};
+  updateExample();
+  details('How do these settings change the lessons?',`Each word is one token here. The context limit controls the number of rows, and the embedding size controls the number of columns. If the text exceeds the limit, crossed-out words fall outside the model input. Equal words share a vector. Click a number to edit it. The example starts with the notebook’s three features and two projection outputs. New words and features use repeatable sample numbers. Lessons 04–07 let you inspect a single head. The GPT dimensions tab is a separate shape calculator for Lesson 08. Lesson 01, the sampling example and the training exercises are independent. Changes last until you reload this page.`);
+}
+function updateExample(){
+  if(cfg.linked)cfg.width=cfg.d;
+  const valid=divisors(cfg.width);
+  if(!valid.includes(cfg.heads))cfg.heads=1;
+  for(const id of ['limit','d','width']){
+    $(id).value=cfg[id];$(id+'Out').textContent=cfg[id];
+  }
+  $('width').disabled=cfg.linked;
+  $('heads').innerHTML=options(valid,cfg.heads);
+  $('headHint').textContent=`${cfg.width} ÷ ${cfg.heads} = ${hd()} ${hd()===1?'feature':'features'} per head. Only equal splits are listed.`;
+  rebuild();
+  $('wordHint').textContent=`Using ${words.length} of ${sourceTokens.length} tokens. ${words.length<cfg.limit?'Add more words to fill the window.':'One word counts as one token.'}`;
+  paintPreview();
+}
+function paintPreview(){
+  const n=words.length;
+  $('preview').innerHTML=`<div class="row"><div class="eyebrow">Context window</div><b class="small a">${n} / ${cfg.limit} tokens</b></div>
+   <div class="windowTokens">${sourceTokens.map((t,i)=>i<sourceTokens.length-n?`<s>${esc(t)}</s>`:`<button data-index="${i-sourceTokens.length+n}" class="winToken" aria-pressed="${i-sourceTokens.length+n===word}">${esc(t)}</button>`).join('')}</div>
+   <div class="row diagramNav">${choices('previewChoice',['Embeddings','Attention'],previewTab,'Visualize')}${previewTab?headPicker():''}</div>
+   <div id="diagram"></div>
+   <div class="row diagramLinks"><span id="diagramNote"></span><a href="${previewTab?'#soft':'#qkv'}">${previewTab?'See weights':'See Q, K, V'} ${icon('arrow',16)}</a></div>`;
+  bindChoices('winToken',i=>{word=i;paintPreview()});
+  bindChoices('previewChoice',i=>{previewTab=i;if(i)projected=true;dimension=0;paintPreview()});
+  bindHead(paintPreview);
+  if(previewTab)paintHead();else paintInput();
+}
+function hintScroll(selector){
+  const node=document.querySelector(selector);
+  if(node&&node.scrollWidth>node.clientWidth+2){
+    node.insertAdjacentHTML('afterend','<div class="scrollHint">Scroll sideways for more columns '+icon('arrow',15)+'</div>');
+  }
+}
+function paintInput(){
+  const n=words.length,d=cfg.d;
+  $('diagram').innerHTML=`<div class="row"><h3>Input matrix X</h3><span class="shape">${n} × ${d}</span></div>
+    <div class="scroll vectorMapScroll"><div class="vectorMap" style="--cols:${d}">${X.map((v,i)=>`<b class="${i===word?'a':''}" title="${words[i]}">${words[i]}</b>${v.map((x,j)=>`<button class="entry ${word===i?'activeRow':''}" data-index="${i*d+j}" aria-pressed="${word===i&&j===feature}" aria-label="${words[i]}, feature ${j+1}, ${fmt(x,2)}" style="--strength:${5+45*x}%">${fmt(x,2)}</button>`).join('')}`).join('')}</div></div>
+    <div class="featureEdit"><label for="featureValue"><b>${words[word]}</b> · feature ${feature+1}</label><div class="buttons"><input id="featureValue" type="range" min="0" max="1" step=".01" value="${X[word][feature]}"><output id="featureOutput" for="featureValue">${fmt(X[word][feature],2)}</output></div></div>
+    <p class="hint">Choose a cell to edit its value. Stronger shading means a larger number.</p>`;
+  function focusEntry(){
+    const grid=document.querySelector('.vectorMap'),cell=grid.querySelector('[aria-pressed=true]');
+    if(cell.offsetLeft+cell.offsetWidth>grid.parentElement.clientWidth)grid.parentElement.scrollLeft=cell.offsetLeft-100;
+  }
+  bindChoices('entry',i=>{word=Math.floor(i/d);feature=i%d;paintPreview()});
+  focusEntry();hintScroll('.vectorMapScroll');
+  $('featureValue').oninput=()=>{
+    const edits=overrides.get(keysForInput[word])||[];
+    edits[feature]=Number($('featureValue').value);
+    overrides.set(keysForInput[word],edits);rebuild();
+    $('featureOutput').textContent=fmt(X[word][feature],2);
+    X.forEach((r,i)=>{
+      const el=document.querySelector('.entry[data-index="'+(i*d+feature)+'"]');
+      el.textContent=fmt(r[feature],2);el.style.setProperty('--strength',(5+45*r[feature])+'%');
+      el.setAttribute('aria-label',rawWords[i]+', feature '+(feature+1)+', '+el.textContent);
+    });
+  };
+  $('diagramNote').textContent=`${n} × ${d} = ${n*d} ${n*d===1?'number':'numbers'}`;
+}
+function paintHead(){
+  projected=true;
+  dimension=within(dimension,hd());
+  const {weights,result}=attention(),n=words.length;
+  $('diagram').innerHTML=`<div class="row"><h3>Attention from “${words[word]}”</h3><span class="shape">${hd()} features per head</span></div>
+    <div class="shortBars">${weights.map((x,i)=>`<div><span title="${words[i]}">${words[i]}</span>${bar(x,i===word?'b':'a')}<b>${percent(x)}</b></div>`).join('')}</div>
+    <label class="toggle"><input type="checkbox" id="previewMask" ${causal?'checked':''}> Hide future words</label>
+    <div class="headResult"><div class="row"><b>Context vector</b><span class="shape">1 × ${hd()}</span></div>${vec(result,4,'c')}</div>`;
+  $('previewMask').onchange=()=>{causal=$('previewMask').checked;paintHead();$('previewMask').focus({preventScroll:true})};
+  $('diagramNote').textContent=`${n} × ${n} scores per head · ${cfg.heads*n*n} across all heads`;
+}
+function summaryLink(){
+  if(current<1||current>7){$('summaryLink').hidden=true;return}
+  $('summaryLink').hidden=false;
+  const caption=current===7?`Batch ${gpt.batch} · ${gpt.seq} tokens · ${gpt.d} features · ${gpt.heads} ${gpt.heads===1?'head':'heads'}`:
+    `${words.length} / ${cfg.limit} tokens · ${cfg.d} features · ${cfg.heads} ${cfg.heads===1?'head':'heads'}`;
+  $('summaryLink').innerHTML=`<span>${caption}</span><b>${icon('sliders',16)}Adjust</b>`;
+}
+
+
+const scaleFields=[
+ ['limit','Context capacity',1,131072,'Maximum sequence length'],
+ ['seq','Tokens per sequence',1,131072,'Current input length'],
+ ['d','Embedding size',1,16384,'Features per token'],
+ ['heads','Attention heads',1,64,'Must divide the embedding size'],
+ ['batch','Batch size',1,1024,'Sequences in one batch'],
+ ['layers','Transformer blocks',1,128,'Repeated layers'],
+ ['ratio','MLP expansion',1,16,'Hidden width multiplier'],
+ ['vocab','Vocabulary size',1,1000000,'Token IDs in the model']
 ];
+const shape=(...values)=>values.map(count).join(' × ');
+const rounded=n=>n<1e6?count(n):new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2}).format(n);
+function renderScale(){
+  $('knobs').innerHTML=`<h3>Model dimensions</h3><p class="hint">Start with the notebook’s small GPT, or copy the live example’s sizes.</p><div id="scaleFields">
+    ${scaleFields.map(([id,label,min,max,hint])=>`<div><div class="numRow"><label for="g_${id}">${label}</label>${id==='heads'?`<select id="g_heads">${options(divisors(gpt.d),gpt.heads)}</select>`:`<input type="number" step="1" id="g_${id}" min="${min}" max="${max}" value="${gpt[id]}">`}</div><div class="hint">${hint}</div></div>`).join('')}</div>
+    <div class="hint" id="scaleHelp" role="status"></div>`;
+  for(const [id,,min,max] of scaleFields){
+    const control=$('g_'+id);
+    control.oninput=()=>{
+      if(!control.checkValidity()||!control.value){
+        $('scaleHelp').textContent=`Use a whole number from ${min} to ${count(max)}. Keeping the previous size.`;
+        control.setAttribute('aria-invalid','true');return;
+      }
+      control.removeAttribute('aria-invalid');
+      gpt[id]=Number(control.value);
+      let note='';
+      if(gpt.seq>gpt.limit){
+        if(id==='seq'){gpt.limit=gpt.seq;$('g_limit').value=gpt.limit;note='Capacity increased to fit the input.'}
+        else{gpt.seq=gpt.limit;$('g_seq').value=gpt.seq;note='Input shortened to fit the new capacity.'}
+      }
+      if(id==='d'){
+        const available=divisors(gpt.d);
+        if(!available.includes(gpt.heads)){gpt.heads=1;note='The old head count no longer divides this size. Choose a new count below.'}
+        $('g_heads').innerHTML=options(available,gpt.heads);
+      }
+      $('scaleHelp').textContent=note;
+      paintScale();
+    };
+    control.onblur=()=>{if(control.hasAttribute('aria-invalid')){control.value=gpt[id];control.removeAttribute('aria-invalid');$('scaleHelp').textContent=''}};
+  }
+  paintScale();
+  details('What is counted here?',`These are shape calculations. With embedding width D, capacity C, vocabulary V, expansion R and L blocks, a GPT with learned position embeddings and separate input and output weights has <strong>(2V + C)D + L[(4 + 2R)D² + (R + 6)D] + 2D</strong> trainable numbers. This assumes no query, key or value biases, a biased attention output, two biased feed-forward layers, two layer norms per block and a final layer norm. Sharing the input and output tables would save VD. The score count is the size of the full matrix before masking. Some implementations avoid storing it all at once. The live example uses its own small projection width. Copying sizes here uses a standard equal-width GPT projection and falls back to one head when needed.`);
+}
+function paintScale(){
+  const {batch:b,seq:t,limit:c,d,heads:h,layers:l,ratio:r,vocab:v}=gpt;
+  const f=r*d,weights=(2*v+c)*d+l*((4+2*r)*d*d+(r+6)*d)+2*d;
+  const rows=[
+    ['Input embeddings',shape(b,t,d),'Batch × tokens × features','a'],
+    ['Each of Q, K and V',shape(b,h,t,d/h),'Batch × heads × tokens × features per head','b'],
+    ['Attention scores',shape(b,h,t,t),'Every token compares with every token in its sequence.','b'],
+    ['Feed-forward hidden layer',shape(b,t,f),`${count(d)} features expand by ${r}× before shrinking back.`,'c'],
+    ['Block output',shape(b,t,d),`Same shape as the input. Repeat for ${l} blocks.`,'a'],
+    ['Next-token logits',shape(b,t,v),'One score per vocabulary entry at each position.','c']
+  ];
+  $('preview').innerHTML=`<div class="row"><h3>Through the model</h3><span class="shape">${l} blocks</span></div>
+    <div class="shapeSteps">${rows.map(([label,size,desc,color])=>`<div><div class="row"><b>${label}</b><span class="mono ${color}">${size}</span></div><p>${desc}</p></div>`).join('')}</div>
+    <div class="splitGraphic"><div class="row"><b>${h} ${h===1?'head':'heads'}</b><span class="mono b">${count(d)} ÷ ${h} = ${count(d/h)}</span></div><div class="stripes">${times(h,()=>'<span></span>').join('')}</div><p class="hint">Each head gets ${count(d/h)} features. Changing the head count keeps the total width fixed.</p></div>
+    <div class="scaleResults"><div><span>Parameters</span><b id="nParams" title="${count(weights)}">${rounded(weights)}</b></div><div><span>Scores per block</span><b id="nScores" title="${count(b*h*t*t)}">${rounded(b*h*t*t)}</b></div></div>
+    <p class="hint">Double the number of tokens per sequence and each attention matrix gets four times as many entries. Raising capacity alone only grows the position table.</p>
+    <a class="a" href="#block">View these dimensions in Lesson 08 ${icon('arrow',16)}</a>`;
+}
+function modelStages(){
+  const {batch:b,seq:t,d,heads:h,ratio:r}=gpt,base=shape(b,t,d);
+  return [
+    ['Input',base,`A batch contains ${b} sequence${b===1?'':'s'} of ${count(t)} token${t===1?'':'s'} each. Every token has ${count(d)} numbers. Save this input for the first shortcut.`,'x'],
+    ['Normalize',base,'Layer normalization puts each token’s features on a consistent scale before attention.','norm1(x)'],
+    ['Attention',shape(h,d/h),`Each head can focus on different earlier words. Combining ${h} sets of ${count(d/h)} features gives ${count(d)} features per token.`,'attention(norm1(x))'],
+    ['Add input',base,'Add the attention update to the saved input, number by number. A shortcut keeps the original features available.','y = x + attention(norm1(x))'],
+    ['Feed-forward',`${count(d)} → ${count(r*d)} → ${count(d)}`,'Normalize again. For each token separately, map the vector to a hidden layer, apply GELU, then map back to the original width.','ff(norm2(y))'],
+    ['Add again',base,'Add the feed-forward update to the second shortcut. The output has the original shape.','output = y + ff(norm2(y))']
+  ];
+}
+function modelCode(){
+  return `# Shape calculator. No large arrays are allocated.
+batch, tokens, capacity = ${gpt.batch}, ${gpt.seq}, ${gpt.limit}
+d, heads = ${gpt.d}, ${gpt.heads}
+layers, expansion, vocab = ${gpt.layers}, ${gpt.ratio}, ${gpt.vocab}
+assert tokens <= capacity and d % heads == 0
+print("Input", (batch, tokens, d))
+print("Q, K, V each", (batch, heads, tokens, d // heads))
+print("Scores", (batch, heads, tokens, tokens))
+print("Hidden", (batch, tokens, expansion * d))
+print("Logits", (batch, tokens, vocab))
+block = (4 + 2*expansion) * d**2 + (expansion + 6) * d
+print("Parameters", (2*vocab + capacity)*d + layers*block + 2*d)`;
+}
+
 let blockStep=0;
 function renderBlock(){
-  const [title,shape,explain,code]=stages[blockStep];
+  const stages=modelStages(),[title,shape,explain,code]=stages[blockStep];
   section(`<div class="row"><h3>Inside one block</h3><span class="shape">Step ${blockStep+1} of 6</span></div>
     <div class="flow">${stages.map(([t],i)=>`<button class="block" data-index="${i}" aria-pressed="${i===blockStep}"><span>${pad(i+1)}</span>${t}</button>`).join(icon('arrow',16))}</div>
     <div class="block-read dots stack"><div class="row"><h2>${title}</h2><span class="mono c">${shape}</span></div><p>${explain}</p>
-    <div class="stripes">${Array.from({length:blockStep===2?12:4},(_,i)=>`<span style="--i:${i}"></span>`).join('')}</div>
-    <div class="small muted">${blockStep===2?'12 parallel attention heads':'4 token positions in one sequence'}</div><code>${code}</code></div>
+    <div class="stripes">${Array.from({length:Math.min(32,blockStep===2?gpt.heads:gpt.seq)},(_,i)=>`<span style="--i:${i}"></span>`).join('')}</div>
+    <div class="small muted">${blockStep===2?`${gpt.heads} parallel attention heads`:`${count(gpt.seq)} token positions in one sequence`}${(blockStep===2?gpt.heads:gpt.seq)>32?' (first 32 shown)':''}</div><code>${code}</code></div>
     <div class="row"><button class="btn" id="before" ${blockStep===0?'disabled':''}>${icon('back',16)}Previous</button><button class="btn primary" id="after">${blockStep===5?'Start over':'Next step'}${icon('arrow',16)}</button></div>`,
-    'The notebook’s small GPT stacks 12 blocks. A final normalization and a linear layer then give each token position 50,257 possible next-token scores.');
+    `This configuration has ${gpt.layers} transformer blocks. A final normalization and a linear layer give each token position ${count(gpt.vocab)} possible next-token scores.`);
   bindChoices('block',i=>{blockStep=i;renderBlock()});
   on('before',()=>{blockStep--;renderBlock();$('before').focus({preventScroll:true})});
   on('after',()=>{blockStep=(blockStep+1)%6;renderBlock();$('after').focus({preventScroll:true})});
@@ -964,12 +1424,12 @@ const glossary=[
 const quizzes=[
  ['A 2 × 3 matrix times a 3 × 2 matrix gives what shape?',['3 × 3','2 × 2','2 × 3'],1,'The inner 3s match. The two rows of the first matrix and two columns of the second determine the answer.'],
  ['What happens if the same token appears twice in the same vocabulary?',['It has the same ID','It gets a larger ID','It disappears'],0,'The vocabulary maps each distinct token to one ID. Its position can still change.'],
- ['What does an embedding lookup return?',['The next word','A probability','A row of numbers'],2,'The token ID selects a row. In this example the row contains three numbers.'],
+ ['What does an embedding lookup return?',['The next word','A probability','A row of numbers'],2,'The token ID selects one row with as many numbers as the embedding size.'],
  ['How many outputs come from a 1 × 3 vector times a 3 × 2 matrix?',['Three','Two','Six'],1,'Each of the two columns gives one dot product.'],
  ['Why transpose the keys?',['To sort the scores','To make all scores positive','To pair each query row with each key column'],2,'Each key starts as a row. Transposing turns it into a column for multiplication.'],
  ['With the causal mask on, how much attention can “journey” give “starts”?',['0%','50%','100%'],0,'“starts” comes later in the sentence, so its weight is zero.'],
  ['Two values are 2 and 6. Their weights are 25% and 75%. What is the mix?',['4','5','8'],1,'0.25 × 2 + 0.75 × 6 = 0.5 + 4.5 = 5.'],
- ['Why return to 768 features at the end of the small block?',['To pick the next word','To hide the last token','To add the shortcut and fit the next block'],2,'Both sides of the addition need the same shape, and the next block expects that same width.'],
+ ['Why return to the input width at the end of the block?',['To pick the next word','To hide the last token','To add the shortcut and fit the next block'],2,'Both sides of the addition need the same shape, and the next block expects that same width.'],
  ['What happens when top-k is set to 1?',['Every token is equally likely','Only the top token can be drawn','The highest score is removed'],1,'Only the highest score remains, so that token receives 100% of the probability.'],
  ['What happens to cross-entropy loss as the correct answer becomes more likely?',['It decreases','It increases','It stays fixed'],0,'The negative log of a probability drops as the probability approaches 1.']
 ];
@@ -983,8 +1443,8 @@ function quiz(){
   });
 }
 function showCode(){
-  const py=JSON.stringify, imp='import torch\n',x=`X = torch.tensor(${py(X)})\n`;
-  const projectedCode='torch.manual_seed(123)\nQ = X @ torch.rand(3, 2)\nK = X @ torch.rand(3, 2)\nV = X @ torch.rand(3, 2)';
+  const py=JSON.stringify, imp='import torch\n',x=`X = torch.tensor(${py(X)}, dtype=torch.float32)\n`;
+  const projectedCode=defaultWeights()?'torch.manual_seed(123)\nQ = X @ torch.rand(3, 2)\nK = X @ torch.rand(3, 2)\nV = X @ torch.rand(3, 2)':W.map((w,i)=>`${'QKV'[i]} = X @ torch.tensor(${py(w)}, dtype=torch.float32)`).join('\n');
   const scoreCode=imp+x+(projected?projectedCode+'\nscores = Q @ K.T':'V = X\nscores = X @ X.T');
   const weightCode=scoreCode+(projected?'\nscores = scores / (K.shape[-1] ** 0.5)':'')+
     (causal?'\nmask = torch.ones_like(scores).triu(1).bool()\nscores = scores.masked_fill(mask, -torch.inf)':'')+'\nweights = torch.softmax(scores, dim=-1)';
@@ -998,21 +1458,20 @@ print(C)
 row, col = ${cellNo()>>1}, ${cellNo()%2}
 products = A[row] * B[:, col]
 print(products, products.sum())`,'@ multiplies matrices. The * in this example multiplies matching entries one by one. Python starts counting rows and columns at zero.'],
-    ['Creating token IDs',`words = "Your journey starts with one step".lower().split()
+    ['Creating token IDs',`words = ${py(sourceTokens.map(t=>t.toLowerCase()))}
 vocab = {w: i for i, w in enumerate(sorted(set(words)))}
-ids = [vocab[w] for w in words]
+ids = [vocab[w] for w in words[-${cfg.limit}:]]
 print(ids)
-print(ids[:-1], ids[1:])`,'The last line pairs each token with the word one place ahead. This is a six-word illustration.'],
+print(ids[:-1], ids[1:])`,'The last line pairs each token with the word one place ahead. Each word in this example is one token.'],
     ['Creating token embeddings',imp+x+`ids = torch.tensor(${py(ids)})
-table = torch.empty_like(X)
-table[ids] = X
+table = torch.tensor(${py(table)}, dtype=torch.float32)
 print(table[ids[${word}]])
-print(table[ids])`,'Index the table with each token ID to restore the original sentence order. The values here are fixed examples.'],
-    ['Self-attention with trainable weights',imp+x+projectedCode+`\nprint(${'QKV'[projection]}[${word}])`,'Each weight matrix maps three input features to two output features. The seed reproduces the original weights on the CPU.'],
+print(table[ids])`,'Index the table with each token ID to restore the original sentence order. This uses the current context and the latest vector edits.'],
+    ['Self-attention with trainable weights',imp+x+projectedCode+`\nprint(${'QKV'[projection]}[${word}])`,`Each weight matrix maps ${cfg.d} input features to ${hd()} outputs in the selected head.`],
     ['Attention scores',scoreCode+`\nprint(scores)\nprint(scores[${word}, ${other}])`,'The .T swaps rows and columns. The last line shows your selected square.'],
     ['Softmax and causal attention',weightCode+`\nprint(weights[${word}])`,'dim=-1 tells PyTorch to normalize along the final dimension, across each row.'],
     ['All context vectors',weightCode+`\ncontext = weights @ V\nprint(context[${word}])`,'One row of attention weights times the value matrix gives the selected context vector.'],
-    ['Transformer block · pseudocode',`# Within a block, with dropout disabled
+    ['Transformer block · pseudocode',modelCode()+`\n\n# Within a block, with dropout disabled
 shortcut = x
 x = attention(norm1(x))
 x = shortcut + x
@@ -1034,8 +1493,9 @@ with torch.no_grad():
     scores -= 0.6 * scores.grad
 print(scores.softmax(dim=0))`,'The target is the first answer in the list. This demonstration takes one more update directly on the current scores.']
   ];
-  const [name,code,note]=examples[current];
-  modal('View code',`<div class="eyebrow">Python · Lesson ${pad(current+1)}</div><h3 style="margin-top:6px">${name}</h3><pre id="python"></pre><div class="row"><span class="small muted">Based on LLM.ipynb</span><button class="btn" id="copy">Copy code</button></div><p style="margin-top:16px">${note}</p>`);
+  const playgroundCode=settingsTab?['GPT dimensions',modelCode(),'These shapes use the values on the GPT dimensions tab.']:previewTab?['Attention for one head',weightCode+`\nprint(weights[${word}])\nprint((weights @ V)[${word}])`,'The selected head uses your latest input and projection dimensions.']:examples[2];
+  const [name,code,note]=current===10?playgroundCode:examples[current];
+  modal('View code',`<div class="eyebrow">Python · ${current===10?'Parameters':'Lesson '+pad(current+1)}</div><h3 style="margin-top:6px">${name}</h3><pre id="python"></pre><div class="row"><span class="small muted">Based on LLM.ipynb</span><button class="btn" id="copy">Copy code</button></div><p style="margin-top:16px">${note}</p>`);
   $('python').textContent=code;
   on('copy',async()=>{
     try {await navigator.clipboard.writeText(code);$('copy').textContent='Copied'}
@@ -1043,11 +1503,15 @@ print(scores.softmax(dim=0))`,'The target is the first answer in the list. This 
   });
 }
 
+
 $('lessons').innerHTML=lessons.map(([key,name],i)=>
   (groups[i]?`<div class="nav-label">${groups[i]}</div>`:'')+
   `<a href="${lessonUrl(i)}">${icon(key,18)}${name}</a>`).join('');
+$('paramBtn').innerHTML=icon('sliders',17)+'<span>Parameters</span>';
+on('paramBtn',()=>{if(current===10)location.hash=lessonUrl(returnTo);else openParameters()});
+on('summaryLink',openParameters);
 $('nav').innerHTML=icon('panel',21);
-$('codeBtn').innerHTML=icon('code',17)+'View code';
+$('codeBtn').setAttribute('aria-label','View code');$('codeBtn').innerHTML=icon('code',17)+'View code';
 $('closeNav').innerHTML=$('closeDialog').innerHTML=icon('close');
 $('glossary').innerHTML=icon('book')+'Glossary';
 $('repo').innerHTML=icon('repo')+'GitHub repository'+icon('external',16);
@@ -1076,8 +1540,10 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('hashchange',navigate);
 try{setTheme(localStorage.getItem('llm-lab-theme')==='light')}catch{setTheme(false)}
+rebuild();
 navState(!narrow.matches);
 navigate();
+
 
 </script>
 </body>
