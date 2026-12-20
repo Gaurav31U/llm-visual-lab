@@ -2,11 +2,38 @@
 
 Follow one number through a matrix multiplication, then use the same operation to explore how a language model pays attention to words.
 
-**[Open the interactive guide](https://gaurav31u.github.io/llm-visual-lab/)** · **[Adjust parameters](https://gaurav31u.github.io/llm-visual-lab/#parameters)** · [Download the offline file](https://github.com/Gaurav31U/llm-visual-lab/raw/refs/heads/main/index.html)
+**[Follow a sentence](https://gaurav31u.github.io/llm-visual-lab/#flow)** · [Matrix lessons](https://gaurav31u.github.io/llm-visual-lab/) · [Adjust parameters](https://gaurav31u.github.io/llm-visual-lab/#parameters) · [Download the offline file](https://github.com/Gaurav31U/llm-visual-lab/raw/refs/heads/main/index.html)
+
+## See a complete prediction
+
+Open **Sentence flow**, type `The sky is` and press **Play flow**. Use **Next**, **Back**, the arrow keys or any of the eight steps to move at your own pace.
+
+![Sentence flow showing a six-word input, token IDs and all eight steps](flow.png)
+
+1. **Tokens** splits your text and identifies the words inside the context window.
+2. **Embeddings** looks up one row per word. You can add position signals here.
+3. **Q, K, V** shows three matrix products. Choose a head, vector and feature to inspect the arithmetic.
+4. **Attention** compares each key with the query. Inspect an earlier position to see why later words receive zero attention.
+5. **Mix values** adds weighted contributions and joins the heads.
+6. **Block** shows the projection, shortcut additions and feed-forward update.
+7. **Scores** turns the last token’s final state into one logit per candidate.
+8. **Next word** filters by top-k and converts scores to probabilities. Change the temperature, sample a word, then use **Append & continue** to make another prediction.
+
+**View code** exports a reproducible PyTorch forward pass with the current inputs and weights. Open **Practice sentences** to see the examples used to fit the model.
+
+### How the small model works
+
+The walkthrough runs a small causal decoder in your browser. It uses the live input settings, including any embedding edits. You can set 1–4 blocks and a feed-forward expansion of 1–4. The first block uses the same projections as the attention lessons. With positions off, the first block’s last row matches the projected attention example for the same head and input.
+
+The decoder uses fixed example projections, residual additions and GELU. It omits layer normalization. For each architecture, the lab fits a linear output layer from the standardized final states of practice prompts. Each candidate has a center, the average state of its prompts. Its score is proportional to the dot product with that center minus half the center’s squared length. The highest score corresponds to the closest center. Input edits affect the prediction without changing those centers.
+
+The output vocabulary contains 63 practice words. Predictions for unfamiliar inputs can sound odd. No model downloads, accounts or API calls are needed. Input stays on the page and is cleared on reload.
+
+## Explore the matrix lessons
 
 ![First lesson showing a highlighted row and column that produce the result 58](preview.png)
 
-## Try this first
+### Try this first
 
 1. Press **Play**. The first row of A pairs with the first column of B. Watch the three products appear.
 2. Pause and use the left and right arrow keys to move one step at a time.
@@ -26,7 +53,7 @@ Enter a sentence, then set **Context length** to 4 and **Embedding size** to 8. 
 
 Select **Try 2 heads**. Eight attention features split into two groups of four. Switch between heads, select a word and toggle **Hide future words**. Follow the example into Lessons 02–07 to see the calculations and updated Python snippets.
 
-The small example uses one token per whitespace-separated word, up to 12 active tokens and 16 features. If the text is longer, the most recent words stay in the window. Extra words, features and projections use deterministic sample values. Edits stay in the current browser page and disappear when you reload it. **Reset** restores the original example.
+The small example uses one token per whitespace-separated word, up to 12 active tokens and 16 features. If the text is longer, the most recent words stay in the window. Extra words, features and projections use deterministic sample values. Select **Sentence flow** to predict using these settings. The large GPT dimensions calculator is a separate shape exercise. **Reset** restores the original example.
 
 ![Editable context and embedding matrix](parameters.png)
 

@@ -688,6 +688,225 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:16p
  .largeLookup .lookupRow{grid-template-columns:20px 60px 1fr}
  .heat .fiveChars{font-size:11px}
 }
+/* One input, one forward pass */
+#lessons #flowNav{color:var(--a);border:1px solid color-mix(in srgb,var(--a) 24%,var(--line));font-weight:610}
+#flowNav svg{color:inherit}
+#flowNav svg:last-child{margin-left:auto}
+#lessons #flowNav+.nav-label{margin-top:17px}
+#lessons:has(#flowNav){padding-top:16px}
+.flowConfig{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.flowConfig .toggle{font-size:13px}
+.runSentence{padding-inline:12px;height:36px;font-size:13px}
+.onWalk main{padding-top:clamp(22px,3.5vh,40px)}
+.onWalk .intro{margin-bottom:20px}
+.walk{--pad:clamp(16px,3cqw,32px);overflow-wrap:anywhere}
+.walkTop{padding:20px var(--pad) 16px}
+.promptRun{display:flex;align-items:center;gap:12px}
+#walkText{flex:1;min-width:0;background:var(--bg);font-size:17px;font-weight:500;padding:0 16px;height:46px;border-radius:9px;border:1px solid var(--border)}
+#walkText:focus{outline:1px solid var(--a)}
+#autoFlow{height:46px;min-width:124px}
+.liveRow{font-size:13px;gap:12px;margin-top:12px;color:var(--dim)}
+#walkConfig{font-size:13px}
+#phaseRail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:17px calc(var(--pad) - 8px) 14px;background:var(--deck);border-block:1px solid var(--line)}
+.phase{display:flex;flex-direction:column;gap:7px;color:var(--dim);font-weight:520;letter-spacing:-.015em;font-size:clamp(11px,1.42cqw,14px);position:relative;line-height:1.4;z-index:0}
+.phase:after,.phase:before{content:'';position:absolute;top:18px;width:50%;border-top:2px solid var(--border);z-index:-1}
+.phase:after{right:0}.phase:before{left:0}
+.phase:first-child:before,.phase:last-child:after{display:none}
+.phase>span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--chip);border:1px solid var(--border);transition:background .24s var(--ease)}
+.phase.passed:before,.phase.passed:after,.phase[aria-current]:before{border-color:var(--a)}
+.phase.passed>span{background:var(--tintA);color:var(--a);border-color:var(--a)}
+.phase[aria-current],.phase:hover{color:var(--a);font-weight:650}
+.phase[aria-current]>span{color:var(--btnInk);background:var(--accent);border-color:transparent;animation:settle .32s var(--ease)}
+.phase:hover>span{border-color:var(--a)}
+.walkTools{display:flex;gap:10px;align-items:center;padding:14px var(--pad);border-bottom:1px solid var(--line)}
+#stepCount{font:600 14px var(--mono);color:var(--a);font-variant-numeric:tabular-nums}
+.walkTools .buttons{margin-left:auto;gap:8px}
+.walkTools .btn,.walkTools .icon-btn{height:35px;font-size:13px}
+#walkSpeed{font-size:13px;padding:5px 9px;height:34px;background:var(--deck)}
+#walkNext{color:var(--a);background:var(--tintA);border-color:transparent}
+#walkArt{padding:22px var(--pad) 26px;min-height:250px}
+.sceneHeading h2{font-size:clamp(18px,2.2cqw,22px)}
+.sceneHeading{margin-bottom:19px}
+.scene{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;font-variant-numeric:tabular-nums}
+.scene>*{min-width:0}
+.scene .shape{max-width:100%;white-space:normal}
+#walkWhy{display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.65;color:var(--dim);padding:18px var(--pad);border-top:1px solid var(--line);background:var(--deck)}
+#walkWhy>svg{color:var(--a);margin-top:2px}
+.tokenTrack,.predictionHero{border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3cqw,32px) 16px}
+.trackBoxes,.mapping,.futureWord{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.traceToken{display:grid;justify-items:center;gap:8px;min-width:clamp(75px,10cqw,104px);max-width:100%;background:var(--deck);border-radius:10px;padding:14px;border:1px solid var(--border);animation:arrive .26s var(--ease) var(--delay) both}
+.traceToken>span{font-size:clamp(14px,1.85cqw,18px);font-weight:600;min-width:0}
+.traceToken b{font:550 15px var(--mono);color:var(--a)}
+.traceToken svg,.mapping svg{color:var(--faint)}
+.traceToken[aria-pressed=true]{border-color:var(--a);color:var(--a);background:var(--tintA)}
+.traceToken:hover{border-color:var(--a)}
+.futureWord{color:var(--c)}
+.futureWord b{display:grid;place-items:center;width:44px;height:44px;border:1px dashed currentColor;border-radius:9px;background:var(--tintC);font:600 22px var(--mono)}
+.omitted{font-size:13px;color:var(--dim);text-align:center;margin-bottom:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.mapping{font-size:15px;margin-block:5px;color:var(--dim)}
+.mapping .a{font-weight:600}
+.embedTable{display:grid;grid-template-columns:110px 42px repeat(var(--ncols),minmax(62px,1fr));gap:5px;align-items:center;font:500 15px var(--mono);padding:4px}
+.embedTable>span,.embedTable>b{text-align:center;font:530 13px Inter;color:var(--dim);padding-block:4px}
+.embedNumber{background:color-mix(in srgb,var(--a) var(--sat),var(--deck));padding:9px 4px;text-align:center;border:1px solid transparent;border-radius:6px}
+.embedNumber.picked{border-color:var(--a)}
+.pickEmbedding{padding:8px;border-radius:6px;font:540 14px Inter;justify-content:flex-start}
+.pickEmbedding[aria-pressed=true],.pickEmbedding:hover{color:var(--a);background:var(--tintA)}
+.traceRow{display:grid;grid-template-columns:minmax(120px,22%) 1fr;gap:14px;align-items:center;font-size:14px;color:var(--dim)}
+.traceRow .vector,.pickRole .vector,.allHeads .vector{font-size:clamp(14px,1.74cqw,18px)}
+.scene .vector span{padding:7px 10px}
+.projectionStack,.blockMath,.logitList{display:grid;gap:8px}
+.pickRole,.logitPick{background:var(--deck);border:1px solid var(--line);padding:10px 14px;border-radius:9px;display:grid;text-align:left;grid-template-columns:1fr 1.5fr 3fr;gap:12px;font-size:14px}
+.pickRole[aria-pressed=true],.logitPick[aria-pressed=true]{border-color:var(--b)}
+.pickRole:hover,.logitPick:hover{border-color:var(--dim)}
+.pickRole .vector{justify-content:flex-end}
+.projectionName{font-weight:600}
+.projectionName b{color:var(--b);margin-left:6px;font-family:var(--mono)}
+.mathPanel{background:var(--deck);padding:14px 18px;font-size:14px;border-radius:10px;display:grid;gap:10px}
+.mathPanel .math{font-size:clamp(14px,1.7cqw,18px)}
+.traceScore,.contrib{display:grid;align-items:center;grid-template-columns:1.25fr 1fr 1fr 2.4fr .8fr;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line);font:500 15px var(--mono)}
+.contrib{grid-template-columns:1.4fr repeat(3,1fr)}
+.traceScore>span:first-child,.contrib>span:first-child{font:500 14px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.traceScore.hdr,.contrib.hdr,.traceScore.hdr span:first-child,.contrib.hdr span:first-child{font:540 13px Inter;color:var(--dim)}
+.traceScore>*:last-child,.contrib>*:last-child{text-align:right}
+.traceScore.masked{color:var(--faint)}
+.sumLine{margin-top:12px;font-size:14px}
+.allHeads{display:flex;gap:10px;flex-wrap:wrap}
+.allHeads>div{display:grid;gap:8px;padding:12px 15px;border-radius:9px;background:var(--deck);min-width:0}
+.allHeads b{font-size:13px}
+.walkArrow{display:flex;align-items:center;gap:8px;color:var(--b);margin-block:4px;font-size:13px;font-weight:560}
+.blockMath .traceRow{padding:4px 0}
+.logitPick{grid-template-columns:minmax(76px,1fr) 4fr minmax(72px,1fr);font-weight:550}
+.logitPick .mono{text-align:right}
+.logitPick .bar{height:10px}
+.predictionHero{display:grid;gap:17px;text-align:center}
+.predictionHero .buttons{justify-content:center}
+#pickLabel{color:var(--c)}
+#continuation b{display:inline-block;background:var(--tintC);padding:2px 9px;border-radius:7px;animation:arrive .3s var(--ease)}
+#walkChances .bar span{animation:none}
+#walkChances .dataRow{padding:8px 0}
+.sampleLines{display:grid;gap:5px;margin-top:16px}
+.sampleLines button{justify-content:space-between;text-align:left;border-radius:6px;padding:10px 12px;background:var(--deck);font-weight:480;font-size:14px}
+.sampleLines button:hover{background:var(--chip)}
+@container(max-width:740px){
+ .traceToken{min-width:68px;padding:11px}
+ .trackBoxes{gap:8px}
+ .phase{font-size:11px}
+ .phase>span{width:34px;height:34px}
+ .phase:after,.phase:before{top:16px}
+ .embedTable{grid-template-columns:91px 32px repeat(var(--ncols),minmax(54px,1fr))}
+ .traceScore,.contrib{font-size:14px;gap:8px}
+ .mathPanel{padding:12px}
+ .traceRow{grid-template-columns:130px 1fr}
+ .pickRole{grid-template-columns:1fr 1.4fr 2fr}
+ .pickRole .small{font-size:12px}
+}
+@container(max-width:600px){
+ #phaseRail{grid-template-columns:repeat(4,1fr);gap:10px 0}
+ .phase:nth-child(4):after,.phase:nth-child(5):before{display:none}
+ .walkTools{gap:6px}
+ .walkTools .btn{padding-inline:10px;height:38px}
+ .walkTools .buttons{gap:6px}
+ #walkSpeed{padding-inline:5px;font-size:12px}
+ #walkPrev span{display:none}
+ #walkPrev{width:38px}
+ .liveRow{gap:9px;font-size:12px}
+ #walkText{padding:0 10px;font-size:16px}
+ #autoFlow{padding:0 11px;min-width:98px;font-size:13px;gap:6px}
+ .promptRun{gap:8px}
+ #walkArt{padding-block:18px}
+ .embedTable{grid-template-columns:72px 23px repeat(var(--ncols),minmax(44px,1fr));font-size:13px;gap:4px}
+ .pickEmbedding{font-size:12px;padding:6px}
+ .traceRow{grid-template-columns:1fr;gap:7px}
+ .traceScore{grid-template-columns:minmax(48px,1fr) 54px 55px 1fr 48px}
+ .contrib{grid-template-columns:minmax(42px,1fr) 53px 72px 62px}
+ .traceScore,.contrib{gap:5px;font-size:12px}
+ .traceScore.hdr,.traceScore.hdr span:first-child,.contrib.hdr,.contrib.hdr span:first-child{font-size:11px}
+ .traceScore>span:first-child,.contrib>span:first-child{font-size:12px}
+ .scene .headLabel{max-width:100%}
+ #rowPick{max-width:140px}
+ .pickRole{grid-template-columns:1fr 1.2fr}
+ .pickRole .vector{grid-column:1/-1;justify-content:flex-start}
+ .scene .vector span{padding:6px 8px}
+ .mapping{font-size:13px;gap:6px}
+ .traceToken{min-width:72px;gap:6px}
+ .traceToken b{font-size:13px}
+ .logitPick{padding:10px;font-size:13px;gap:6px}
+ .predictionHero,.tokenTrack{padding:18px 10px}
+ .walkTop{padding-block:15px}
+ .scene .sliders{gap:16px}
+ .param-top>.buttons{width:100%;justify-content:space-between}
+}
+@container(max-width:400px){
+ .walk{--pad:12px}
+ #walkSpeed{max-width:68px}
+ .walkTools{gap:4px}
+ #walkReset{width:30px}
+ #stepCount{font-size:12px}
+ .walkTools .btn{height:35px;padding-inline:8px}
+ #walkPrev{width:31px}
+ #walkNext{gap:4px}
+ .traceScore .bar{display:none}
+ .traceScore.hdr span:nth-child(4){display:none}
+ .traceScore{grid-template-columns:minmax(46px,1.5fr) 1fr 1fr 46px}
+ .projectionName{font-size:13px}
+ .phase{font-size:10px}
+ .walkTop .promptRun{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ #walkText{width:100%}
+ #walkWhy{font-size:13px;gap:8px}
+ .liveRow #walkSize{font-size:11px}
+ .mapping{font-size:12px}
+ .mapping svg{width:13px}
+ .embedTable{grid-template-columns:65px 22px repeat(var(--ncols),minmax(41px,1fr))}
+ .runSentence{padding-inline:9px;font-size:12px}
+ .param-top .preset{font-size:12px}
+}
+@media(max-width:620px){
+ .intro:has(a[href="#flow"]) #action{margin-top:12px}
+ .onWalk h1{font-size:clamp(21px,6.3vw,29px)}
+}
+
+.keyInspect{font:540 14px Inter;display:block;text-align:left;color:var(--dim);border-radius:5px;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.keyInspect:hover,.keyInspect[aria-pressed=true]{background:var(--tintB);color:var(--b)}
+.traceScore{padding-block:7px}
+@container(max-width:600px){
+ .keyInspect{font-size:12px;padding-inline:3px}
+ .traceScore .bar{display:block}
+ .traceScore.hdr span:nth-child(4){display:block}
+ .traceScore{grid-template-columns:minmax(46px,1.2fr) .9fr .9fr minmax(46px,1.5fr) 46px}
+ .traceScore .bar{height:9px}
+ .traceScore.hdr span:nth-child(4){font-size:10px}
+ .traceScore span,.traceScore b,.contrib span,.contrib b{min-width:0}
+ .projectionStack,.blockMath,.logitList{grid-template-columns:minmax(0,1fr)}
+}
+@container(max-width:370px){
+ .traceScore{grid-template-columns:minmax(40px,1.2fr) 48px 48px minmax(35px,1fr) 41px;gap:4px;font-size:11px}
+ .traceScore.hdr span:nth-child(4){font-size:0}
+ .traceScore.hdr span:nth-child(4):before{content:"Mix";font-size:11px}
+ .walkTools .buttons{gap:4px}
+ #walkSpeed{max-width:58px;font-size:11px;padding-left:2px}
+ #walkPrev{width:30px}
+ .mapping{flex-wrap:wrap}
+ .walk .shape{font-size:12px}
+}
+@media(max-width:500px){
+ .onWalk #crumb{font-size:0}
+}
+textarea#walkText{font-family:inherit;resize:vertical;line-height:1.45;padding:10px 14px;min-height:46px;height:auto;max-height:120px;field-sizing:content}
+#stepCount{white-space:nowrap}
+.walkTools .buttons{flex-wrap:nowrap}
+@container(max-width:380px){
+ #stepCount{font-size:11px}
+ .walkTools{gap:3px}
+ #walkSpeed{max-width:51px;padding:3px}
+ #walkReset{width:26px}
+ #walkNext{font-size:12px;gap:3px;padding:0 6px}
+ #autoFlow{min-width:88px;padding:0 9px}
+ textarea#walkText{padding:8px 10px}
+ .liveRow #walkSize{line-height:1.6}
+}
+@container(max-width:345px){
+ #walkNext svg{display:none}
+}
 
 </style>
 </head>
@@ -772,7 +991,7 @@ const lessons = [
   ['train','Training & fine-tuning','Training adjusts numbers in a model so it gives better answers on examples.',renderTraining]
 ];
 const groups = {0:'Foundations',3:'Self-attention',7:'The language model'};
-const lessonUrl = i => '#'+lessons[i][0];
+const lessonUrl = i => i===11?'#flow':'#'+lessons[i][0];
 const group = i => groups[i>=7?7:i>=3?3:0];
 const pad = n => String(n).padStart(2,'0');
 let current = 0;
@@ -780,7 +999,7 @@ function details(title,content,open=false){
   $('under').innerHTML=`<details class="info" ${open?'open':''}><summary>${icon('bulb',20)}${title}${icon('down',18)}</summary><div class="info-body">${content}</div></details>`;
 }
 function modal(title,body){
-  stop();
+  stop();walkStop();
   $('dialogTitle').textContent=title;
   $('dialogBody').innerHTML=body;
   $('dialog').showModal();
@@ -796,13 +1015,15 @@ function navState(show){
   if(show && mobile) $('closeNav').focus();
 }
 function navigate(){
-  stop();
+  stop();walkStop();
   if($('dialog').open) $('dialog').close();
-  current=location.hash==='#parameters'?10:Math.max(0,lessons.findIndex(l=>l[0]===location.hash.slice(1)));
+  current=location.hash==='#flow'?11:location.hash==='#parameters'?10:Math.max(0,lessons.findIndex(l=>l[0]===location.hash.slice(1)));
   if(matchMedia('(max-width:950px)').matches) navState(false);
-  all('#lessons a').forEach((el,i)=>i===current?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));
+  all('#lessons a').forEach(el=>el.hash===location.hash||(!location.hash&&el.hash==='#matrix')?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));
   summaryLink();
   $('paramBtn').classList.toggle('selected',current===10);
+  document.body.classList.toggle('onWalk',current===11);
+  if(current===11){drawWalk();window.scrollTo(0,0);return}
   if(current===10){drawParameters();window.scrollTo(0,0);return}
   const [,name,description,render]=lessons[current];
   document.title=name+' · LLM Visual Lab';
@@ -814,6 +1035,7 @@ function navigate(){
   $('footer').innerHTML=`<button id="quiz">${icon('quiz',18)}Quick quiz</button><a href="${lessonUrl((current+1)%lessons.length)}">${current===9?'Back to the start':`<span>Next<span class="nextName"> · ${lessons[current+1][1]}</span></span>`} ${icon('arrow')}</a>`;
   on('quiz',quiz);
   render();
+  if(current===8)$('action').innerHTML=`<a class="btn" href="#flow">Try your sentence ${icon('arrow',16)}</a>`;
   window.scrollTo(0,0);
   $('announce').textContent='Lesson '+(current+1)+'. '+name;
 }
@@ -1122,11 +1344,11 @@ function drawParameters(){
   document.title='Model parameters · LLM Visual Lab';
   $('lead').textContent=settingsTab?'Explore the shapes and size of a GPT model without loading its weights.':'Change the sentence or move a slider. Follow the numbers through Lessons 02–07.';
   $('action').innerHTML=`<button class="btn" id="defaults">${icon('reset',16)}Reset</button>`;
-  $('stage').innerHTML=`<div class="param-top">${choices('tabChoice',['Live example','GPT dimensions'],settingsTab,'Experiment')}<button class="preset" id="preset">${settingsTab?'Copy live sizes':'Try 2 heads'} ${icon('arrow',16)}</button></div><div class="studio"><div id="knobs"></div><div id="preview"></div></div>`;
+  $('stage').innerHTML=`<div class="param-top">${choices('tabChoice',['Live example','GPT dimensions'],settingsTab,'Experiment')}<div class="buttons"><button class="preset" id="preset">${settingsTab?'Copy live sizes':'Try 2 heads'} ${icon('arrow',16)}</button>${settingsTab?'':`<a class="btn primary runSentence" href="#flow">${icon('play',15)}Sentence flow</a>`}</div></div><div class="studio"><div id="knobs"></div><div id="preview"></div></div>`;
   bindChoices('tabChoice',i=>{settingsTab=i;drawParameters()});
   on('defaults',()=>{
     if(settingsTab)gpt=gptSmall();
-    else{cfg=standard();overrides.clear();word=1;other=2;head=feature=dimension=projection=component=previewTab=0;projected=causal=false;rebuild()}
+    else{cfg=standard();Object.assign(flowCfg,{blocks:1,expand:2,position:false});temperature=1;topK=9;overrides.clear();word=1;other=2;head=feature=dimension=projection=component=previewTab=0;projected=causal=false;rebuild()}
     drawParameters();
   });
   on('preset',()=>{
@@ -1137,7 +1359,7 @@ function drawParameters(){
     }
     drawParameters();
   });
-  $('footer').innerHTML=`<a href="${lessonUrl(returnTo)}">${icon('back',16)}Back to lesson ${pad(returnTo+1)}</a><a href="${settingsTab?'#block':'#embed'}">${settingsTab?'Explore block':'Explore embeddings'} ${icon('arrow',16)}</a>`;
+  $('footer').innerHTML=`<a href="${lessonUrl(returnTo)}">${icon('back',16)}${returnTo===11?'Back to sentence flow':'Back to lesson '+pad(returnTo+1)}</a><a href="${settingsTab?'#block':'#embed'}">${settingsTab?'Explore block':'Explore embeddings'} ${icon('arrow',16)}</a>`;
   if(settingsTab){renderScale();return}
   $('knobs').innerHTML=`<label for="prompt" class="promptLabel">Input text</label><textarea id="prompt" rows="2" maxlength="240" spellcheck="false"></textarea><p class="hint" id="wordHint"></p>
     ${rangeControl('limit','Context length',cfg.limit,1,12,'Keep the most recent words.')}
@@ -1145,7 +1367,17 @@ function drawParameters(){
     ${rangeControl('width','Attention width',cfg.width,1,16,'Features across all heads.')}
     <label class="toggle linkSize"><input id="linkWidth" type="checkbox" ${cfg.linked?'checked':''}>Match embedding size</label>
     <div class="numRow"><label for="heads">Attention heads</label><select id="heads"></select></div>
-    <p class="hint" id="headHint"></p>`;
+    <p class="hint" id="headHint"></p>
+    <div class="flowConfig"><h3>Sentence flow</h3>
+     <div class="numRow"><label for="liveBlocks">Blocks</label><select id="liveBlocks">${options([1,2,3,4],flowCfg.blocks)}</select></div>
+     <div class="numRow"><label for="liveExpand">Feed-forward expansion</label><select id="liveExpand">${options([1,2,3,4],flowCfg.expand)}</select></div>
+     <label class="toggle"><input id="livePosition" type="checkbox" ${flowCfg.position?'checked':''}>Add position signals</label>
+     <p class="hint">These settings apply to the full sentence flow. The attention lessons show the first block without position signals.</p>
+     <a class="btn" href="#flow">Follow this sentence ${icon('arrow',16)}</a>
+    </div>`;
+  $('liveBlocks').onchange=()=>flowCfg.blocks=+$('liveBlocks').value;
+  $('liveExpand').onchange=()=>flowCfg.expand=+$('liveExpand').value;
+  $('livePosition').onchange=()=>flowCfg.position=$('livePosition').checked;
   $('prompt').value=cfg.text;
   $('prompt').oninput=()=>{
     const s=$('prompt').value;
@@ -1166,7 +1398,7 @@ function drawParameters(){
   }
   $('linkWidth').onchange=()=>{cfg.linked=$('linkWidth').checked;updateExample()};
   updateExample();
-  details('How do these settings change the lessons?',`Each word is one token here. The context limit controls the number of rows, and the embedding size controls the number of columns. If the text exceeds the limit, crossed-out words fall outside the model input. Equal words share a vector. Click a number to edit it. The example starts with the notebook’s three features and two projection outputs. New words and features use repeatable sample numbers. Lessons 04–07 let you inspect a single head. The GPT dimensions tab is a separate shape calculator for Lesson 08. Lesson 01, the sampling example and the training exercises are independent. Changes last until you reload this page.`);
+  details('How do these settings change the lessons?',`Each word is one token here. The context limit controls the number of rows, and the embedding size controls the number of columns. If the text exceeds the limit, crossed-out words fall outside the model input. Equal words share a vector. Click a number to edit it. The example starts with the notebook’s three features and two projection outputs. New words and features use repeatable sample numbers. Lessons 04–07 let you inspect a single head. The GPT dimensions tab is a separate shape calculator for Lesson 08. The sentence flow runs all heads and uses the same temperature and top-k controls as Lesson 09. The large GPT calculator does not change its weights. Lesson 01 and the training exercises are independent. Changes last until you reload this page.`);
 }
 function updateExample(){
   if(cfg.linked)cfg.width=cfg.d;
@@ -1399,6 +1631,470 @@ function renderTraining(){
   details('What does loss measure?',`Cross-entropy loss for one target is <strong>−log(probability of the correct answer)</strong>. Giving it 50% probability costs about 0.693. Giving it 90% costs about 0.105. A lower loss on this one example does not tell you how the model performs on new examples. That is why the notebook also uses a validation set.`);
 }
 
+// A compact causal decoder for the walkthrough. Each line is one teaching
+// example. The last word is the target. No prompt or edit leaves the page.
+const practiceText=`your journey starts with one step toward
+your journey starts with one step toward success
+one step at a
+one step at a time
+every effort moves you forward
+we move forward together
+the sky is blue
+the grass is green
+the sun rises in the east
+the sun sets in the west
+the moon shines at night
+the stars shine brightly
+the cat sat on the mat
+the dog chased the ball
+the bird flew away
+the fish swims in water
+the rain is falling
+it is raining outside
+the weather is sunny
+the ocean is deep
+the earth goes around the sun
+i love music
+i am happy
+i like to read
+i want to learn
+i am learning python
+machine learning is fun
+i am going to school
+i went to the store
+my favorite color is red
+my name is alex
+hello world
+how are you today
+how are you
+thank you very much
+good morning
+good morning everyone
+have a nice day
+once upon a time there
+once upon a time there was
+there was a little
+there was a little house
+we are going home
+the children play games
+a cup of tea
+i drink coffee
+she is reading a book
+the capital of france is paris
+the capital of india is delhi
+two plus two equals four
+practice makes perfect
+a language model predicts the next
+a language model predicts the next word
+attention mixes information
+tokens become vectors
+the next word is unknown
+we can build a model
+let us learn together
+the quick brown fox jumps
+the quick brown fox jumps over
+the quick brown fox jumps over the lazy
+the quick brown fox jumps over the lazy dog
+i want to learn more
+we learn by doing`;
+const flowExamples=practiceText.split('\n').map(line=>{
+  const input=line.split(' '),target=input.pop();
+  return {input,target};
+});
+const flowVocab=[...new Set(flowExamples.map(ex=>ex.target))].sort();
+const flowCfg={blocks:1,expand:2,position:false};
+const lastOf=a=>a[a.length-1];
+const plus=(a,b)=>a.map((x,j)=>x+b[j]);
+const gelu=x=>.5*x*(1+Math.tanh(Math.sqrt(2/Math.PI)*(x+.044715*x**3)));
+function makeBlock(layer){
+  const {d,width:w}=cfg,hidden=flowCfg.expand*d;
+  function matrix(role,rows,cols){
+    return times(rows,j=>times(cols,k=>{
+      if(!layer&&role<3)return demoWeight(role,j,k);
+      const u=Math.sin((role+1)*137+(j+1)*773+(k+1)*233+layer*937)*10079;
+      return ((u-Math.floor(u))*2-1)*Math.sqrt(2/rows);
+    }));
+  }
+  return {qkv:times(3,i=>matrix(i,d,w)),out:matrix(3,w,d),up:matrix(4,d,hidden),down:matrix(5,hidden,d)};
+}
+function decode(input,blocks){
+  const n=input.length,positions=input.map((r,i)=>r.map((_,j)=>{
+    if(!flowCfg.position)return 0;
+    const phase=i/Math.pow(10000,2*Math.floor(j/2)/cfg.d);
+    return .15*(j%2?Math.cos(phase):Math.sin(phase));
+  }));
+  let rows=input.map((r,i)=>plus(r,positions[i]));
+  const initial=rows,trace=[];
+  for(const block of blocks){
+    const projections=block.qkv.map(w=>matmul(rows,w));
+    const heads=times(cfg.heads,h=>{
+      const [Q,K,V]=projections.map(a=>a.map(r=>r.slice(h*hd(),(h+1)*hd())));
+      const raw=matmul(Q,transpose(K));
+      const scaled=raw.map((r,i)=>r.map((x,j)=>j>i?-Infinity:x/Math.sqrt(hd())));
+      const weights=scaled.map(softmax);
+      const context=matmul(weights,V);
+      return {Q,K,V,raw,scaled,weights,context};
+    });
+    const joined=times(n,i=>heads.flatMap(a=>a.context[i]));
+    const update=matmul(joined,block.out);
+    const residual=rows.map((r,i)=>plus(r,update[i]));
+    const hidden=matmul(residual,block.up).map(r=>r.map(gelu));
+    const change=matmul(hidden,block.down);
+    const output=residual.map((r,i)=>plus(r,change[i]));
+    trace.push({rows,heads,joined,update,residual,hidden,change,output});
+    rows=output;
+  }
+  return {positions,initial,trace,final:lastOf(rows)};
+}
+// Fit one linear classifier per candidate from the mean standardized state
+// of its examples. Dot product plus bias implements nearest-centroid scoring.
+let fitted;
+function fitDecoder(){
+  const {limit,d,width,heads}=cfg;
+  const key=JSON.stringify([limit,d,width,heads,flowCfg]);
+  if(fitted?.key===key)return fitted;
+  const blocks=times(flowCfg.blocks,makeBlock);
+  const features=flowExamples.map(({input})=>{
+    const data=input.slice(-limit).map(t=>times(d,j=>demoFeature(t,j)));
+    return decode(data,blocks).final;
+  });
+  const average=a=>a.reduce((s,v)=>s+v,0)/a.length;
+  const mean=times(d,j=>average(features.map(r=>r[j])));
+  const std=mean.map((m,j)=>Math.sqrt(average(features.map(r=>(r[j]-m)**2))+1e-6));
+  const normal=r=>r.map((x,j)=>(x-mean[j])/std[j]);
+  const data=features.map(normal),scale=8/d;
+  const centroids=flowVocab.map(t=>{
+    const rows=data.filter((_,i)=>flowExamples[i].target===t);
+    return times(d,j=>average(rows.map(r=>r[j])));
+  });
+  const weights=centroids.map(c=>c.map(x=>scale*x));
+  const bias=centroids.map(c=>-.5*scale*dot(c,c));
+  return fitted={key,blocks,mean,std,weights,bias,normal};
+}
+function runSentence(){
+  const model=fitDecoder(),output=decode(X,model.blocks),state=model.normal(output.final);
+  const scores=model.weights.map((w,i)=>dot(state,w)+model.bias[i]);
+  const order=scores.map((_,i)=>i).sort((a,b)=>scores[b]-scores[a]||a-b);
+  return {...output,model,state,scores,order};
+}
+function decodeDistribution(run){
+  const kept=new Set(run.order.slice(0,topK));
+  return softmax(run.scores.map((x,i)=>kept.has(i)?x/temperature:-Infinity));
+}
+// Export the actual small model used for this sentence, with no training dependency.
+function sentencePython(run){
+  const json=JSON.stringify;
+  return `import torch
+import torch.nn.functional as F
+torch.set_default_dtype(torch.float64)
+words = ${json(rawWords)}
+ids = ${json(ids)}
+table = torch.tensor(${json(table)}, dtype=torch.float64)
+x = table[ids]
+positions = torch.tensor(${json(run.positions)}, dtype=torch.float64)
+x = x + positions
+n, d = x.shape
+heads, width_per_head = ${cfg.heads}, ${hd()}
+blocks = ${json(run.model.blocks)}
+for layer in blocks:
+    q, k, v = [
+        (x @ torch.tensor(w)).view(n, heads, width_per_head).transpose(0, 1)
+        for w in layer["qkv"]
+    ]
+    scores = q @ k.transpose(-1, -2) / width_per_head**0.5
+    future = torch.ones(n, n, dtype=torch.bool).triu(1)
+    attention = scores.masked_fill(future, -torch.inf).softmax(-1)
+    joined = (attention @ v).transpose(0, 1).reshape(n, -1)
+    x = x + joined @ torch.tensor(layer["out"])
+    hidden = F.gelu(x @ torch.tensor(layer["up"]), approximate="tanh")
+    x = x + hidden @ torch.tensor(layer["down"])
+    print("Final position, all heads", attention[:, -1])
+
+# Frozen output layer fitted from the built-in practice sentences
+mean = torch.tensor(${json(run.model.mean)})
+std = torch.tensor(${json(run.model.std)})
+state = (x[-1] - mean) / std
+candidates = ${json(flowVocab)}
+weights = torch.tensor(${json(run.model.weights)}, dtype=torch.float64)
+bias = torch.tensor(${json(run.model.bias)}, dtype=torch.float64)
+logits = weights @ state + bias
+order = torch.argsort(logits, descending=True, stable=True)
+keep = order[:${topK}]
+probabilities = (logits[keep] / ${temperature}).softmax(0)
+for i, p in zip(keep, probabilities):
+    print(candidates[i.item()], round(100 * p.item(), 3))
+print("Most likely", candidates[keep[0].item()])`;
+}
+
+const phases=['Tokens','Embeddings','Q, K, V','Attention','Mix values','Block','Scores','Next word'];
+const phaseIcons=['tokens','embed','qkv','score','context','block','predict','play'];
+let walkStep=0,walkKeyRow=0,walkLayer=0,walkFocus=0,walkColumn=0,walkRole=0,walkRank=0,walkTimer=null,walkDelay=5500,walkRun,walkSample=null,walkKey='';
+const lastIndex=()=>words.length-1;
+const activeLayer=()=>walkRun.trace[walkLayer];
+const activeHead=()=>activeLayer().heads[head];
+function syncWalk(){
+  const key=JSON.stringify([cfg,X,flowCfg]);
+  if(walkKey!==key){
+    walkKey=key;walkStep=walkLayer=walkColumn=walkRole=walkRank=0;
+    walkFocus=walkKeyRow=lastIndex();walkSample=null;
+    walkRun=runSentence();
+  }
+}
+function walkStop(){
+  clearTimeout(walkTimer);walkTimer=null;
+  if($('autoFlow')) labelAuto();
+}
+function labelAuto(){
+  $('autoFlow').innerHTML=icon(walkTimer?'pause':'play',17)+(walkTimer?'Pause':walkStep===7?'Replay':'Play flow');
+}
+function walkSchedule(){
+  clearTimeout(walkTimer);
+  if(walkStep===7){walkStop();return}
+  walkTimer=setTimeout(()=>{goStep(walkStep+1,true);walkSchedule()},walkDelay);
+  labelAuto();
+}
+function autoFlow(){
+  if(walkTimer){walkStop();return}
+  if(walkStep===7)walkReset();
+  walkSchedule();
+  if($('walkArt').getBoundingClientRect().top>innerHeight*.51)$('stage').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+}
+function goStep(i,auto=false){
+  if(!auto)walkStop();
+  const next=within(i,phases.length);
+  if(next!==walkStep){
+    walkColumn=walkRank=0;
+    if(next!==1||walkStep!==0)walkFocus=lastIndex();
+    walkKeyRow=lastIndex();
+    if(next<=1)walkLayer=0;
+  }
+  walkStep=next;paintWalk();
+}
+function walkReset(){
+  walkStop();walkLayer=walkColumn=walkRole=walkRank=walkStep=0;
+  walkFocus=walkKeyRow=lastIndex();walkSample=null;paintWalk();
+}
+function drawWalk(){
+  syncWalk();walkSample=null;
+  $('crumb').innerHTML=`<div>Playground</div>${icon('right',14)}<span>Sentence flow</span>`;
+  $('heading').textContent='From sentence to next word';
+  $('lead').textContent='Follow a tiny model from your input to a prediction. It can choose from '+flowVocab.length+' practice words.';
+  $('action').replaceChildren();
+  document.title='Sentence flow · LLM Visual Lab';
+  $('stage').innerHTML=`<div class="walk">
+   <div class="walkTop">
+     <div class="promptRun"><label class="sr" for="walkText">Your sentence</label><textarea id="walkText" rows="1" maxlength="240" placeholder="Type a sentence…" autocomplete="off"></textarea><button id="autoFlow" class="btn primary"></button></div>
+     <div class="row liveRow"><span id="walkSize"></span><button id="walkConfig" class="a">${icon('sliders',16)}Adjust parameters</button></div>
+   </div>
+   <nav id="phaseRail" aria-label="Prediction steps">${phases.map((name,i)=>`<button class="phase" data-index="${i}" aria-label="Step ${i+1} of 8, ${name}"><span>${icon(phaseIcons[i],18)}</span>${name}</button>`).join('')}</nav>
+   <div class="walkTools"><span id="stepCount"></span>${button('walkReset','reset','Restart at tokens')}<select aria-label="Playback speed" id="walkSpeed"><option value="9000">Slow</option><option value="5500">1×</option><option value="2700">Fast</option></select>
+     <div class="buttons"><button class="btn" id="walkPrev" aria-label="Previous step">${icon('back',16)}<span>Back</span></button><button class="btn" id="walkNext">Next ${icon('arrow',16)}</button></div>
+   </div>
+   <div id="walkArt"></div>
+   <div id="walkWhy"></div>
+   </div>`;
+  $('walkText').value=cfg.text.replace(/\s+/gu,' ');
+  $('walkText').maxLength=Math.max(240,cfg.text.length);
+  $('walkSpeed').value=walkDelay;
+  $('walkSpeed').onchange=()=>{walkDelay=Number($('walkSpeed').value);if(walkTimer)walkSchedule()};
+  $('walkText').oninput=()=>{
+    walkStop();const value=$('walkText').value;
+    if(!value.trim()){
+      $('walkText').setAttribute('aria-invalid','true');
+      $('walkSize').textContent='Type at least one word to begin.';
+      $('autoFlow').disabled=true;all('.phase,#walkPrev,#walkNext,#walkReset').forEach(b=>b.disabled=true);
+      $('walkArt').innerHTML='<p>Try “The sky is” or “The cat sat on the”.</p>';$('walkWhy').replaceChildren();return;
+    }
+    $('walkText').removeAttribute('aria-invalid');$('autoFlow').disabled=false;
+    all('.phase,#walkReset').forEach(b=>b.disabled=false);
+    cfg.text=value;rebuild();syncWalk();walkReset();
+  };
+  $('walkText').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if($('walkText').value.trim())autoFlow()}};
+  on('autoFlow',autoFlow);on('walkConfig',openParameters);
+  on('walkPrev',()=>goStep(walkStep-1));
+  on('walkNext',()=>goStep(walkStep+1));on('walkReset',walkReset);
+  bindChoices('phase',goStep);
+  $('footer').innerHTML=`<button id="trainingText">${icon('book',18)}Practice sentences</button><a id="openParams" href="#parameters">Live settings ${icon('arrow',16)}</a>`;
+  on('openParams',e=>{e.preventDefault();openParameters()});
+  on('trainingText',showPractice);
+  details('What model makes the prediction?',`This small teaching model uses your live context, embedding values, attention width, head count and flow settings. It looks only at the words in the current window. Its causal mask prevents earlier words from seeing later ones. The mask makes no difference to the last row because it already has no future words.
+    <br><br>The attention and feed-forward weights are fixed examples. For each of ${flowVocab.length} candidate words, the lab averages the final states of practice prompts ending just before that word. A linear output layer rewards states close to that average. The lab recalculates this layer for each architecture. Editing an input cell changes your sentence alone. Unknown words use repeatable sample embeddings.
+    <br><br>This simplified decoder skips layer normalization and uses optional position signals. Its small practice set limits what it can predict. Large GPT dimensions remain a separate shape calculator. Your text stays in this page until you reload it.`);
+  paintWalk();
+}
+function showPractice(){
+  modal('Practice sentences',`<p>Click a row to try its prompt. The gold word is the target used to fit the output layer. Your model may choose another word.</p><div class="sampleLines">${flowExamples.map(({input,target},i)=>`<button data-index="${i}"><span>${input.join(' ')}</span> <b class="c">${target}</b></button>`).join('')}</div>`);
+  all('.sampleLines button').forEach(el=>el.onclick=()=>{
+    $('dialog').close();$('walkText').value=flowExamples[+el.dataset.index].input.join(' ');$('walkText').oninput();
+    $('walkText').focus();
+  });
+}
+function paintWalk(){
+  if(!$('walkArt'))return;
+  $('walkSize').textContent=`${words.length}/${cfg.limit} tokens · ${cfg.d} features · ${cfg.heads} ${cfg.heads===1?'head':'heads'} × ${hd()} features · ${flowCfg.blocks} block${flowCfg.blocks===1?'':'s'}`;
+  all('.phase').forEach((btn,i)=>{
+    if(i===walkStep)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');
+    btn.classList.toggle('passed',i<walkStep);
+    btn.querySelector('span').innerHTML=icon(i<walkStep?'check':phaseIcons[i],18);
+  });
+  $('stepCount').textContent=`Step ${walkStep+1} of 8`;$('walkPrev').disabled=walkStep===0;
+  $('walkNext').disabled=walkStep===7;labelAuto();
+  const render=[tokenTrace,embedTrace,projectTrace,weightTrace,mixTrace,blockTrace,logitTrace,nextTrace][walkStep];
+  render();
+  $('announce').textContent=`Step ${walkStep+1}. ${$('walkArt').querySelector('h2').textContent}`;
+}
+function scene(title,body,why,controls=''){
+  $('walkArt').innerHTML=`<div class="row sceneHeading"><h2>${title}</h2>${controls}</div><div class="scene arrive">${body}</div>`;
+  $('walkWhy').innerHTML=icon('bulb',19)+`<div>${why}</div>`;
+}
+function inspectWalk(cls,fn){
+  bindChoices(cls,i=>{walkStop();fn(i);paintWalk()});
+}
+function blockControls(showHead=true){
+  return `<div class="buttons">${flowCfg.blocks>1?`<label class="headLabel">Block <select id="inspectLayer">${options(times(flowCfg.blocks,i=>i+1),walkLayer+1)}</select></label>`:''}${showHead?headPicker():''}</div>`;
+}
+function connectBlock(){
+  if($('inspectLayer'))$('inspectLayer').onchange=()=>{walkStop();walkLayer=Number($('inspectLayer').value)-1;paintWalk();$('inspectLayer').focus({preventScroll:true})};
+  bindHead(()=>{walkStop();paintWalk()});
+}
+function traceRow(label,values,color='a',active=-1,digits=3){
+  return `<div class="traceRow"><span>${label}</span>${vec(values,digits,color,active)}</div>`;
+}
+function componentPicker(n){
+  return n===1?'':`<label class="headLabel">Feature <select id="walkCol">${options(times(n,i=>i+1),walkColumn+1)}</select></label>`;
+}
+function bindComponent(){
+  if($('walkCol'))$('walkCol').onchange=()=>{walkStop();walkColumn=+$('walkCol').value-1;paintWalk();$('walkCol').focus({preventScroll:true})};
+}
+function tokenTrace(){
+  const cut=sourceTokens.length-words.length;
+  scene('Split the sentence into tokens',`<div class="tokenTrack dots">
+     ${cut?`<div class="omitted"><span>Outside the window</span><s>${sourceTokens.slice(0,cut).map(esc).join(' ')}</s></div>`:''}
+     <div class="trackBoxes">${words.map((w,i)=>`<button class="traceToken ${i===lastIndex()?'lastToken':''}" data-index="${i}" aria-pressed="${walkFocus===i}" style="--delay:${i*30}ms"><span>${w}</span>${icon('south',17)}<b>ID ${ids[i]}</b></button>`).join('')}<span class="futureWord">${icon('arrow',18)}<b>?</b></span></div>
+    </div>
+    <div class="mapping"><span class="a">${words[walkFocus]}</span>${icon('arrow',16)}<span>Token ID <b class="a">${ids[walkFocus]}</b></span>${icon('arrow',16)}<span>Table row <b class="c">${ids[walkFocus]}</b></span></div>`,
+    `One space-separated word is one token here. Lowercase words get IDs in alphabetical order, starting at 0. An ID tells us which row to copy next. ${cut?`Only the latest ${cfg.limit} tokens enter the model.`:'The question mark is the next word we want to predict.'}`,
+    `<span class="shape">${words.length} active · ${vocab.length} unique in input</span>`);
+  inspectWalk('traceToken',i=>walkFocus=i);
+}
+function embedTrace(){
+  const width=cfg.d;
+  scene('Look up one vector per token',`<div class="scroll traceTable"><div class="embedTable" style="--ncols:${width}">
+    <span>Token</span><span>ID</span>${times(width,i=>`<span>F${i+1}</span>`).join('')}
+    ${X.map((row,i)=>`<button data-index="${i}" class="pickEmbedding" aria-pressed="${i===walkFocus}">${words[i]}</button><b>${ids[i]}</b>${row.map(x=>`<div class="embedNumber ${i===walkFocus?'picked':''}" style="--sat:${6+x*43}%">${fmt(x,2)}</div>`).join('')}`).join('')}
+   </div></div>
+   ${flowCfg.position?traceRow('Position signal',walkRun.positions[walkFocus],'b'):''}
+   ${traceRow(`Input for “${words[walkFocus]}”`,walkRun.initial[walkFocus],'a',-1,flowCfg.position?3:2)}`,
+   `Every row comes from the embedding table. ${flowCfg.position?'Adding a small position signal lets identical words at different locations have different inputs.':'Identical words share a vector. Turn on positions to include their order.'} The last row will supply the query for the next word.`,
+   `<div class="buttons"><span class="shape">${words.length} × ${width}</span><label class="toggle"><input id="walkPosition" type="checkbox" ${flowCfg.position?'checked':''}>Add positions</label></div>`);
+  hintScroll('.traceTable');
+  inspectWalk('pickEmbedding',i=>walkFocus=i);
+  $('walkPosition').onchange=()=>{
+    walkStop();const selected=walkFocus;flowCfg.position=$('walkPosition').checked;syncWalk();
+    walkStep=1;walkFocus=selected;paintWalk();$('walkPosition').focus({preventScroll:true});
+  };
+}
+function projectTrace(){
+  const src=lastOf(activeLayer().rows),h=activeHead(),target=[h.Q,h.K,h.V][walkRole];
+  const mat=walkRun.model.blocks[walkLayer].qkv[walkRole];
+  const col=mat.map(r=>r[head*hd()+walkColumn]);
+  scene(`Make a query, a key and a value`,`
+    ${traceRow(`Last token · ${lastOf(words)}`,src)}
+    <div class="projectionStack">${[h.Q,h.K,h.V].map((matrix,i)=>`<button class="pickRole" data-index="${i}" aria-pressed="${walkRole===i}"><span class="projectionName">${roles[i]} <b>${'QKV'[i]}</b></span><span class="small muted">${['Find a match','Offer a match','Provide information'][i]}</span>${vec(lastOf(matrix),3,['a','b','c'][i],i===walkRole?walkColumn:-1)}</button>`).join('')}</div>
+    <div class="mathPanel"><div class="row"><b>${roles[walkRole]} · column ${walkColumn+1}</b>${componentPicker(hd())}</div><div class="math">${productLine(src,col,3,3)} ≈ <b class="c">${fmt(lastOf(target)[walkColumn])}</b></div></div>`,
+    `Each head multiplies every token by three different weight matrices. Pick a row above to see the input numbers in <b class="a">teal</b> and one column of weights in <b class="b">purple</b>. The calculation keeps more digits than it shows.`,blockControls());
+  inspectWalk('pickRole',i=>walkRole=i);bindComponent();connectBlock();
+}
+function weightTrace(){
+  const h=activeHead(),i=walkFocus;
+  scene('Decide how much each word contributes',`<div class="row"><span class="small muted">Query from <b class="a">${words[i]}</b></span><label class="headLabel">Inspect position <select id="rowPick">${words.map((w,j)=>`<option value="${j}" ${j===i?'selected':''}>${j+1} · ${w}</option>`).join('')}</select></label></div>
+    <div class="walkTable">
+    <div class="traceScore hdr"><span>Key</span><span>Q · K</span><span>÷ √${hd()}</span><span>Attention</span><span>Share</span></div>
+    ${h.weights[i].map((x,j)=>`<div class="traceScore ${j>i?'masked':''}"><button data-index="${j}" class="keyInspect" title="${words[j]}" aria-pressed="${j===walkKeyRow}">${words[j]}</button><span>${fmt(h.raw[i][j],3)}</span><span>${j>i?'−∞':fmt(h.scaled[i][j],3)}</span>${bar(x,i===j?'b':'a')}<b>${j>i?'0%':percent(x)}</b></div>`).join('')}</div>
+    <div class="row small"><span>${i===lastIndex()?'The final word can look at every input token.':'Future tokens are masked. Continue to return to the last word.'}</span><b class="a">Total 100%</b></div>
+    <div class="mathPanel"><b><span class="a">${words[i]} query</span> · <span class="b">${words[walkKeyRow]} key</span></b>
+    <div class="math">${productLine(h.Q[i],h.K[walkKeyRow],3,3)} ≈ <b class="c">${fmt(h.raw[i][walkKeyRow],4)}</b></div></div>`,
+    `Pick a key to see the dot product. Divide each score by the square root of the head width and hide future positions. Softmax converts the remaining scores to shares. ${i===lastIndex()?'The next step uses these shares to mix the values.':'This inspection does not change the prediction.'}`,blockControls());
+  inspectWalk('keyInspect',j=>walkKeyRow=j);
+  $('rowPick').onchange=()=>{walkStop();walkFocus=+$('rowPick').value;walkKeyRow=walkFocus;paintWalk();$('rowPick').focus({preventScroll:true})};connectBlock();
+}
+function mixTrace(){
+  const h=activeHead(),weights=lastOf(h.weights),values=h.V.map(row=>row[walkColumn]),context=lastOf(h.context);
+  scene('Mix the values and join the heads',`<div class="row"><b>${lastOf(words)} · head ${head+1}</b>${componentPicker(hd())}</div>
+    <div class="walkTable">
+      <div class="contrib hdr"><span>Word</span><span>Share</span><span>Value ${walkColumn+1}</span><span>Product</span></div>
+      ${weights.map((x,i)=>`<div class="contrib"><span title="${words[i]}">${words[i]}</span><span class="a">${fmt(x,4)}</span><span class="b">× ${fmt(values[i],4)}</span><b>${fmt(values[i]*x,4)}</b></div>`).join('')}
+      <div class="row sumLine"><span>Sum of products</span><b class="c mono">${fmt(context[walkColumn])}</b></div>
+    </div>
+    <div class="allHeads">${activeLayer().heads.map((g,i)=>`<div><b>Head ${i+1}</b>${vec(lastOf(g.context),4,i===head?'c':'',i===head?walkColumn:-1)}</div>`).join('')}</div>`,
+    `Multiply each value by its share of attention and add down the column. Do this for every feature. ${cfg.heads===1?'This head gives the complete attention vector.':`Join all ${cfg.heads} head vectors end to end to get ${cfg.width} numbers. Switching heads only changes which calculation you inspect.`}`,blockControls());
+  bindComponent();connectBlock();
+}
+function blockTrace(){
+  const layer=activeLayer(),next=walkLayer+1<flowCfg.blocks;
+  scene(`Update the last token · block ${walkLayer+1} of ${flowCfg.blocks}`,`
+    <div class="blockMath">
+      ${traceRow('Joined heads',lastOf(layer.joined),'b')}
+      <div class="walkArrow">${icon('south',16)} Project from ${cfg.width} to ${cfg.d} features</div>
+      ${traceRow('Attention update',lastOf(layer.update),'a')}
+      ${traceRow('+ Original input',lastOf(layer.rows),'')}
+      ${traceRow('= First shortcut',lastOf(layer.residual),'c')}
+      <div class="walkArrow">${icon('south',16)} Feed-forward · ${cfg.d} → ${cfg.d*flowCfg.expand} → ${cfg.d}</div>
+      ${traceRow('Network update',lastOf(layer.change),'a')}
+      ${traceRow('+ First shortcut',lastOf(layer.residual),'')}
+      ${traceRow('= Block output',lastOf(layer.output),'c')}
+    ${walkRun.trace.slice(walkLayer+1).map((layer,j)=>`<div class="walkArrow">${icon('south',16)} Repeat attention and feed-forward</div>${traceRow('Block '+(walkLayer+j+2)+' output',lastOf(layer.output),'c')}`).join('')}
+    </div>${next?`<button id="inspectNext" class="a">Inspect block ${walkLayer+2} ${icon('arrow',16)}</button>`:''}`,
+    `The feed-forward network expands each row, applies a curve called GELU, then maps it back. Each shortcut adds its two rows feature by feature. ${next?'The next block receives this output. The scores step uses the final block.':'The final row now contains information from the earlier tokens.'}`,blockControls(false));
+  connectBlock();
+  if(next)on('inspectNext',()=>{walkStop();walkLayer++;paintWalk()});
+}
+function logitTrace(){
+  const {scores,order,model,state}=walkRun;
+  const pick=order[walkRank],max=Math.max(...scores),min=Math.min(...scores);
+  scene('Give each possible word a score',`
+    ${traceRow('Final token state',walkRun.final,'a')}
+    ${traceRow('After standardizing',state,'b')}
+    <div class="row small"><b>Highest scores</b><span class="muted">5 of ${flowVocab.length} words · before sampling</span></div>
+    <div class="logitList">${order.slice(0,5).map((j,i)=>`<button data-index="${i}" class="logitPick" aria-pressed="${i===walkRank}"><span>${flowVocab[j]}</span>${bar((scores[j]-min)/(max-min||1),i===walkRank?'b':'a')}<span class="mono">${fmt(scores[j],3)}</span></button>`).join('')}</div>
+    <div class="mathPanel"><b>Score for “${flowVocab[pick]}”</b><div class="math">${productLine(state,model.weights[pick],3,3)} + (${fmt(model.bias[pick],3)}) ≈ <b class="c">${fmt(scores[pick],3)}</b></div></div>`,
+    `Each feature is centered and scaled using the practice examples. A dot product with a word’s weights, plus a bias, produces its score (logit). Bars show scores relative to the lowest one. These are not probabilities yet.`);
+  inspectWalk('logitPick',i=>walkRank=i);
+}
+function nextTrace(){
+  scene('Predict the next word',`<div class="predictionHero dots"><div id="pickLabel" class="eyebrow"></div><div class="sentence" id="continuation" aria-live="polite"></div><div class="buttons"><button class="btn" id="randomWord">Sample a word</button><button class="btn primary" id="appendWord">Append & continue ${icon('arrow',16)}</button></div></div>
+    <div class="sliders"><label>Temperature <output for="flowTemp" id="tempOut"></output><input type="range" id="flowTemp" value="${temperature}" min=".1" max="5" step=".1"></label>
+    <label>Top-k <output id="kOut" for="flowK"></output><input id="flowK" type="range" min="1" max="9" value="${topK}"></label></div>
+    <div id="walkChances"></div>`,
+    `This teaching model can choose from ${flowVocab.length} practice words. It keeps the top k, divides scores by temperature and applies softmax. The highest probability wins by default. Sampling draws from these probabilities. Append a word to run the updated sentence through the same steps again.`);
+  function refresh(){
+    const {order,scores}=walkRun,p=decodeDistribution(walkRun),pick=walkSample??order[0];
+    $('tempOut').textContent=fmt(temperature,1);$('kOut').textContent=topK;
+    $('pickLabel').textContent=`${walkSample===null?'Most likely':'Sampled'} · ${percent(p[pick])}${topK===1?' after filtering':''}`;
+    $('continuation').innerHTML=`${esc(cfg.text.trim())} <b class="c">${flowVocab[pick]}</b>`;
+    $('walkChances').innerHTML=`<div class="dataRow hdr"><span>Word</span><span>Logit</span><span>Probability</span><span>Chance</span></div>${order.slice(0,topK).map(j=>`<div class="dataRow"><b class="${pick===j?'c':''}">${flowVocab[j]}</b><span class="mono">${fmt(scores[j],2)}</span>${bar(p[j],pick===j?'c':'a')}<span class="mono">${percent(p[j])}</span></div>`).join('')}`;
+  }
+  $('flowTemp').oninput=$('flowK').oninput=()=>{
+    temperature=+$('flowTemp').value;topK=+$('flowK').value;walkSample=null;refresh();
+  };
+  on('randomWord',()=>{
+    const p=decodeDistribution(walkRun);let r=Math.random();
+    walkSample=walkRun.order[0];
+    for(const j of walkRun.order.slice(0,topK)){r-=p[j];if(r<=0){walkSample=j;break}}
+    refresh();
+  });
+  on('appendWord',()=>{
+    const t=flowVocab[walkSample??walkRun.order[0]];
+    const full=cfg.text.trim()+' '+t;
+    $('walkText').maxLength=Math.max(240,full.length);
+    $('walkText').value=full;$('walkText').oninput();
+    $('walkText').scrollIntoView({block:'center'});
+    $('announce').textContent=`Added ${t}. The new input is ready.`;
+  });
+  refresh();
+}
+
+
 const glossary=[
  ['Attention','A way for one token to gather information from other tokens by giving each of them a weight.'],
  ['Causal mask','A rule that hides later tokens so the model cannot peek at the answer.'],
@@ -1494,8 +2190,8 @@ with torch.no_grad():
 print(scores.softmax(dim=0))`,'The target is the first answer in the list. This demonstration takes one more update directly on the current scores.']
   ];
   const playgroundCode=settingsTab?['GPT dimensions',modelCode(),'These shapes use the values on the GPT dimensions tab.']:previewTab?['Attention for one head',weightCode+`\nprint(weights[${word}])\nprint((weights @ V)[${word}])`,'The selected head uses your latest input and projection dimensions.']:examples[2];
-  const [name,code,note]=current===10?playgroundCode:examples[current];
-  modal('View code',`<div class="eyebrow">Python · ${current===10?'Parameters':'Lesson '+pad(current+1)}</div><h3 style="margin-top:6px">${name}</h3><pre id="python"></pre><div class="row"><span class="small muted">Based on LLM.ipynb</span><button class="btn" id="copy">Copy code</button></div><p style="margin-top:16px">${note}</p>`);
+  const [name,code,note]=current===11?['Full forward pass',sentencePython(walkRun),'The snippet includes this run’s exact weights and inputs. It reproduces the ranked probabilities in PyTorch. A random sample may differ from the most likely word.']:current===10?playgroundCode:examples[current];
+  modal('View code',`<div class="eyebrow">Python · ${current===11?'Sentence flow':current===10?'Parameters':'Lesson '+pad(current+1)}</div><h3 style="margin-top:6px">${name}</h3><pre id="python"></pre><div class="row"><span class="small muted">${current===11?'Tiny teaching model':'Based on LLM.ipynb'}</span><button class="btn" id="copy">Copy code</button></div><p style="margin-top:16px">${note}</p>`);
   $('python').textContent=code;
   on('copy',async()=>{
     try {await navigator.clipboard.writeText(code);$('copy').textContent='Copied'}
@@ -1504,7 +2200,7 @@ print(scores.softmax(dim=0))`,'The target is the first answer in the list. This 
 }
 
 
-$('lessons').innerHTML=lessons.map(([key,name],i)=>
+$('lessons').innerHTML=`<a href="#flow" id="flowNav">${icon('play',18)}Sentence flow ${icon('arrow',15)}</a>`+lessons.map(([key,name],i)=>
   (groups[i]?`<div class="nav-label">${groups[i]}</div>`:'')+
   `<a href="${lessonUrl(i)}">${icon(key,18)}${name}</a>`).join('');
 $('paramBtn').innerHTML=icon('sliders',17)+'<span>Parameters</span>';
@@ -1533,11 +2229,16 @@ all('#lessons a').forEach(a=>a.onclick=()=>{if(narrow.matches)navState(false)});
 document.addEventListener('keydown',e=>{
   if($('dialog').open||e.altKey||e.ctrlKey||e.metaKey)return;
   if(e.key==='Escape'&&document.body.classList.contains('nav-open')){navState(false);$('nav').focus();return}
+  if(current===11 && !document.body.classList.contains('nav-open') && !e.target.closest('input,select,textarea,summary') && $('walkText').value.trim()){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();goStep(walkStep+(e.key==='ArrowRight'?1:-1))}
+    if(e.code==='Space'&&e.target===document.body){e.preventDefault();autoFlow()}
+    return;
+  }
   if(current!==0 || document.body.classList.contains('nav-open') || e.target.closest('input,select,textarea,summary'))return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
   if(e.code==='Space'&&e.target===document.body){e.preventDefault();togglePlay()}
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();walkStop()}});
 window.addEventListener('hashchange',navigate);
 try{setTheme(localStorage.getItem('llm-lab-theme')==='light')}catch{setTheme(false)}
 rebuild();
