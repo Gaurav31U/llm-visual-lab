@@ -2,7 +2,24 @@
 
 Follow one number through a matrix multiplication, then use the same operation to explore how a language model pays attention to words.
 
-**[Follow a sentence](https://gaurav31u.github.io/llm-visual-lab/#flow)** · [Matrix lessons](https://gaurav31u.github.io/llm-visual-lab/) · [Adjust parameters](https://gaurav31u.github.io/llm-visual-lab/#parameters) · [Download the offline file](https://github.com/Gaurav31U/llm-visual-lab/raw/refs/heads/main/index.html)
+**[Open the diagrams](https://gaurav31u.github.io/llm-visual-lab/#diagram)** · [Follow a sentence](https://gaurav31u.github.io/llm-visual-lab/#flow) · [Matrix lessons](https://gaurav31u.github.io/llm-visual-lab/) · [Adjust parameters](https://gaurav31u.github.io/llm-visual-lab/#parameters) · [Download the offline file](https://github.com/Gaurav31U/llm-visual-lab/raw/refs/heads/main/index.html)
+
+## Start with four diagrams
+
+Open **Model diagrams** and type `The sky is`. Select a box, then choose **See calculation** to open the same step in Sentence flow. The [four-page printable guide](llm-diagrams.pdf) uses this sentence with the default settings.
+
+![The eight steps from The sky is to a prediction of blue, with attention selected](diagram.png)
+
+| Diagram | What to look for |
+| --- | --- |
+| Whole model | Follow the numbered arrows from token IDs to the most likely next word. |
+| Multiply | Match the teal row with a purple column. The three products add up to about 0.3565 for column 1. Switch to column 2 and see which numbers change. |
+| Attention | Watch how the query and keys set the shares. Follow the gold line to see where the values enter the mix. |
+| Block | Follow the two purple shortcuts to see why each update gets added to an earlier row. |
+
+In the example, “is” gives “sky” 42.2% of its attention. The model assigns “blue” an 11.9% chance of coming next. The first percentage describes how input words share information. The second compares possible outputs.
+
+Choose **Adjust** to change the sentence, context length, embedding size, attention width, heads or blocks. Return with **Diagrams**. All four views use the same calculation. **Save SVG** downloads the current view as a scalable image, including a preview of the active text.
 
 ## See a complete prediction
 

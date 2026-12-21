@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore matrix multiplication, attention and next-token prediction in ten interactive lessons.">
+<meta name="description" content="Explore matrix multiplication, attention and next-token prediction with four interactive diagrams and ten lessons.">
 <title>LLM Visual Lab</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1421'/%3E%3Cpath fill='%234ce1c4' d='M16 4 29 11 16 18 3 11Z M3 15 16 22 29 15V19L16 26 3 19Z'/%3E%3C/svg%3E">
 <style>
@@ -908,6 +908,70 @@ textarea#walkText{font-family:inherit;resize:vertical;line-height:1.45;padding:1
  #walkNext svg{display:none}
 }
 
+/* Responsive diagram canvas and native hit targets */
+.onDiagram main{padding-top:clamp(22px,3.5vh,40px)}
+.onDiagram .intro{margin-bottom:20px}
+.mapBar,.mapExplain{padding:20px clamp(16px,2.8cqw,28px)}
+.mapBar{padding-bottom:15px}
+.mapInput{display:flex;gap:12px;align-items:center}
+#mapText{min-width:0;flex:1;font:500 17px/1.45 Inter,sans-serif;background:var(--bg);border:1px solid var(--border);color:var(--fg);border-radius:9px;min-height:44px;max-height:110px;resize:vertical;field-sizing:content;padding:9px 15px}
+#mapSettings{height:44px}
+.mapSwitch{gap:10px;margin-top:14px;flex-wrap:wrap}
+.mapSwitch .choices{flex-wrap:wrap}
+#mapScope{gap:12px;flex-wrap:wrap}
+.showDiagram{font-size:13px;height:36px;padding-inline:12px}
+#mapInfo,#mapCount,.mapKey{font-size:13px;color:var(--dim)}
+#mapCanvas{background:var(--deck);border-top:1px solid var(--line)}
+#mapFigure{position:relative;margin:auto}
+#mapFigure>svg{display:block;width:100%;height:auto}
+.mapHit{position:absolute;border-radius:12px}
+.mapHit:hover{box-shadow:inset 0 0 0 2px var(--a);background:color-mix(in srgb,var(--a) 5%,transparent)}
+.mapHit:focus-visible{outline-offset:3px}
+.mapKey{background:var(--deck);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:0 16px 14px;gap:8px 20px;flex-wrap:wrap;font-size:12px}
+.mapKey span{display:inline-flex;align-items:center;gap:7px}
+.mapKey i{width:10px;height:10px;border-radius:2px;background:var(--a)}
+.mapKey span:nth-child(2) i{background:var(--b)}
+.mapExplain{padding-top:12px;overflow-wrap:anywhere}
+.mapExplain .buttons{gap:4px;flex-wrap:nowrap}
+.mapExplain .icon-btn{border:1px solid var(--border)}
+#mapCount{min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+#mapNote{margin:7px 0 14px;max-width:90ch}
+#mapMath{color:var(--a);font-size:15px;overflow-wrap:anywhere}
+.mapEq{gap:12px;flex-wrap:wrap}
+#mapEmpty{padding:24px}
+@keyframes mapTrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){
+ .mapTrace{stroke-dasharray:1;animation:mapTrace .46s var(--ease) both}
+}
+@container (max-width:739px){
+ #mapFigure{max-width:490px}
+ .mapKey{row-gap:4px}
+ .mapExplain{font-size:14px}
+ #mapInfo{font-size:12px}
+ .mapExplain h2{font-size:18px}
+}
+@container (max-width:510px){
+ .mapInput{gap:8px}
+ .mapSwitch .choices{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .mapChoice{padding:0 6px!important;font-size:13px!important;min-height:38px}
+ #mapText{font-size:16px;padding:9px 10px}
+ .mapExplain .icon-btn{width:36px;height:36px}
+ #mapCount{min-width:40px}
+ #mapMath{font-size:14px}
+ .mapKey{padding-bottom:12px}
+ .mapExplain .row{gap:8px}
+ #mapOpen{width:100%;height:42px}
+}
+@container (max-width:350px){
+ #mapSettings span{display:none}
+ .mapExplain h2{font-size:16px}
+}
+@media(max-width:680px){
+ .onDiagram #action,.onWalk #action{margin-top:12px}
+}
+
+
+
 </style>
 </head>
 <body>
@@ -991,7 +1055,7 @@ const lessons = [
   ['train','Training & fine-tuning','Training adjusts numbers in a model so it gives better answers on examples.',renderTraining]
 ];
 const groups = {0:'Foundations',3:'Self-attention',7:'The language model'};
-const lessonUrl = i => i===11?'#flow':'#'+lessons[i][0];
+const lessonUrl = i => i===12?'#diagram':i===11?'#flow':'#'+lessons[i][0];
 const group = i => groups[i>=7?7:i>=3?3:0];
 const pad = n => String(n).padStart(2,'0');
 let current = 0;
@@ -1017,12 +1081,15 @@ function navState(show){
 function navigate(){
   stop();walkStop();
   if($('dialog').open) $('dialog').close();
-  current=location.hash==='#flow'?11:location.hash==='#parameters'?10:Math.max(0,lessons.findIndex(l=>l[0]===location.hash.slice(1)));
+  stopMap();
+  current=location.hash==='#diagram'?12:location.hash==='#flow'?11:location.hash==='#parameters'?10:Math.max(0,lessons.findIndex(l=>l[0]===location.hash.slice(1)));
   if(matchMedia('(max-width:950px)').matches) navState(false);
   all('#lessons a').forEach(el=>el.hash===location.hash||(!location.hash&&el.hash==='#matrix')?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));
   summaryLink();
   $('paramBtn').classList.toggle('selected',current===10);
   document.body.classList.toggle('onWalk',current===11);
+  document.body.classList.toggle('onDiagram',current===12);
+  if(current===12){drawDiagram();window.scrollTo(0,0);return}
   if(current===11){drawWalk();window.scrollTo(0,0);return}
   if(current===10){drawParameters();window.scrollTo(0,0);return}
   const [,name,description,render]=lessons[current];
@@ -1044,6 +1111,7 @@ function setTheme(light){
   $('theme').innerHTML=icon(light?'moon':'sun',21);
   $('theme').title='Switch to '+(light?'dark':'light')+' mode';
   $('theme').setAttribute('aria-label',$('theme').title);
+  if(current===12)paintMap();
   try{localStorage.setItem('llm-lab-theme',light?'light':'dark')}catch{}
 }
 function button(id,which,label){
@@ -1344,7 +1412,7 @@ function drawParameters(){
   document.title='Model parameters · LLM Visual Lab';
   $('lead').textContent=settingsTab?'Explore the shapes and size of a GPT model without loading its weights.':'Change the sentence or move a slider. Follow the numbers through Lessons 02–07.';
   $('action').innerHTML=`<button class="btn" id="defaults">${icon('reset',16)}Reset</button>`;
-  $('stage').innerHTML=`<div class="param-top">${choices('tabChoice',['Live example','GPT dimensions'],settingsTab,'Experiment')}<div class="buttons"><button class="preset" id="preset">${settingsTab?'Copy live sizes':'Try 2 heads'} ${icon('arrow',16)}</button>${settingsTab?'':`<a class="btn primary runSentence" href="#flow">${icon('play',15)}Sentence flow</a>`}</div></div><div class="studio"><div id="knobs"></div><div id="preview"></div></div>`;
+  $('stage').innerHTML=`<div class="param-top">${choices('tabChoice',['Live example','GPT dimensions'],settingsTab,'Experiment')}<div class="buttons"><button class="preset" id="preset">${settingsTab?'Copy live sizes':'Try 2 heads'} ${icon('arrow',16)}</button>${settingsTab?'':`<a class="btn showDiagram" href="#diagram">${icon('map',16)} Diagrams</a><a class="btn primary runSentence" href="#flow">${icon('play',15)}Sentence flow</a>`}</div></div><div class="studio"><div id="knobs"></div><div id="preview"></div></div>`;
   bindChoices('tabChoice',i=>{settingsTab=i;drawParameters()});
   on('defaults',()=>{
     if(settingsTab)gpt=gptSmall();
@@ -1359,7 +1427,7 @@ function drawParameters(){
     }
     drawParameters();
   });
-  $('footer').innerHTML=`<a href="${lessonUrl(returnTo)}">${icon('back',16)}${returnTo===11?'Back to sentence flow':'Back to lesson '+pad(returnTo+1)}</a><a href="${settingsTab?'#block':'#embed'}">${settingsTab?'Explore block':'Explore embeddings'} ${icon('arrow',16)}</a>`;
+  $('footer').innerHTML=`<a href="${lessonUrl(returnTo)}">${icon('back',16)}${returnTo===12?'Back to diagrams':returnTo===11?'Back to sentence flow':'Back to lesson '+pad(returnTo+1)}</a><a href="${settingsTab?'#block':'#embed'}">${settingsTab?'Explore block':'Explore embeddings'} ${icon('arrow',16)}</a>`;
   if(settingsTab){renderScale();return}
   $('knobs').innerHTML=`<label for="prompt" class="promptLabel">Input text</label><textarea id="prompt" rows="2" maxlength="240" spellcheck="false"></textarea><p class="hint" id="wordHint"></p>
     ${rangeControl('limit','Context length',cfg.limit,1,12,'Keep the most recent words.')}
@@ -1475,7 +1543,6 @@ function summaryLink(){
     `${words.length} / ${cfg.limit} tokens · ${cfg.d} features · ${cfg.heads} ${cfg.heads===1?'head':'heads'}`;
   $('summaryLink').innerHTML=`<span>${caption}</span><b>${icon('sliders',16)}Adjust</b>`;
 }
-
 
 const scaleFields=[
  ['limit','Context capacity',1,131072,'Maximum sequence length'],
@@ -1879,7 +1946,8 @@ function drawWalk(){
   $('crumb').innerHTML=`<div>Playground</div>${icon('right',14)}<span>Sentence flow</span>`;
   $('heading').textContent='From sentence to next word';
   $('lead').textContent='Follow a tiny model from your input to a prediction. It can choose from '+flowVocab.length+' practice words.';
-  $('action').replaceChildren();
+  $('action').innerHTML=`<a id="walkMap" class="btn" href="#diagram">${icon('map',17)}View diagram</a>`;
+  on('walkMap',()=>{mapView=0;mapStep=walkStep;mapLayer=walkLayer});
   document.title='Sentence flow · LLM Visual Lab';
   $('stage').innerHTML=`<div class="walk">
    <div class="walkTop">
@@ -2095,6 +2163,432 @@ function nextTrace(){
 }
 
 
+
+// Model diagrams read the exact forward pass used in Sentence flow.
+icons.map='<rect x="2" y="4" width="7" height="6" rx="1.5"/><rect x="15" y="14" width="7" height="6" rx="1.5"/><path d="M9 7h8q2 0 2 2v2m-4 6H7q-2 0-2-2v-2"/>';
+icons.download='<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>';
+const mapTitles=['Whole model','Attention','Block','Multiply'];
+let mapView=0,mapStep=0,mapLayer=0,mapObserver;
+function stopMap(){mapObserver?.disconnect()}
+function mapFacts(){
+  if(mapView===3)return mapMultiplyCards();
+  const layer=walkRun.trace[mapLayer],h=layer.heads[head],n=words.length,d=cfg.d,w=hd();
+  const last=words[n-1],id=ids[n-1],j=walkRun.order[0],best=flowVocab[j],p=decodeDistribution(walkRun);
+  const shape=(r,c)=>r+' × '+c,first=a=>fmt(lastOf(a)[0],3);
+  const row=lastOf(h.weights),peak=row.indexOf(Math.max(...row));
+  const q=lastOf(h.Q),k=h.K[peak];
+  const term=(a,b)=>a.length>4?null:a.map((v,i)=>'('+fmt(v,4)+' × '+fmt(b[i],4)+')').join(' + ');
+  const at=`block ${mapLayer+1}, head ${head+1}`;
+  const focus=`“${last}”`,target=`“${words[peak]}” (position ${peak+1})`;
+  const node=(label,sub,kind,step,note,math='',role=0)=>({label,sub,kind,step,note,math,role});
+  const grid=(values,mask=false)=>({values,mask});
+  const pick=(a)=>grid([lastOf(a)]);
+  const slots=`${n} of ${cfg.limit} slots`;
+  const inputs=`The model splits your text into words. The numbers in the box are token IDs. ${sourceTokens.length>n?'Only the last '+n+' tokens fit in the context window. ':''}The last token, ${focus}, has ID ${id}. Repeated words share an ID.`;
+  const embed=`Each ID selects a row of ${d} number${d===1?'':'s'}. ${flowCfg.position?'This run also adds a position signal. ':''}One row represents one token, so ${n} row${n===1?'':'s'} hold${n===1?'s':''} ${n*d} number${n*d===1?'':'s'}.`;
+  const compare=`In ${at}, the last query compares ${focus} with every key. Its largest attention share goes to ${target}, with ${percent(row[peak])}.${n===1?' With only one token it has no other choice.':''}`;
+  const mix=`Each share multiplies a value vector. Adding the products gives one new row for ${focus} in this head. The first number is ${first(h.context)}.`;
+  const mixEq=`${n<=4?row.map((v,i)=>fmt(v,4)+' × ('+fmt(h.V[i][0],4)+')').join(' + '):'Sum of '+n+' weighted values'} ≈ ${first(h.context)}`;
+  const sourceName=mapLayer?'Block '+mapLayer+' output':'Embeddings';
+  const source=mapLayer?'The output of the previous block becomes this block’s input.':'Each word starts as an embedding'+(flowCfg.position?' plus a position signal.':'.');
+  const multi=flowCfg.blocks>1;
+  const nextLayer=mapLayer+1<flowCfg.blocks;
+  const size=shape(n,d),proj=shape(n,w);
+  const norm=`${n} × ${n}`;
+  const updates=`The model ${cfg.heads===1?'projects the head’s output':'joins all '+cfg.heads+' heads and projects the result'} back to ${d} features. Two additions keep earlier information as the model updates each row.`;
+  const attentionEq=`(${shape(n,w)}) × (${shape(w,n)}) → ${norm} scores`;
+  const stepMath=(a,b,c)=>`${first(a)} + (${first(b)}) ≈ ${first(c)}`;
+  if(mapView===0)return [
+    node('Tokens',slots,'ids',0,inputs,`${sourceTokens.length} entered → ${n} in use`),
+    node('Embeddings',size,grid(walkRun.initial),1,embed,`${n} × ${d} = ${n*d} entries`),
+    node('Projections',proj+' each','qkv',2,`Three multiplications give each word a query (what to look for), a key (what it matches) and a value (what to pass on). The shapes show one head in ${at}.`,`(${size}) × (${shape(d,w)}) → ${proj}`),
+    node('Attention',norm+' shares',grid(h.weights,true),3,compare,attentionEq),
+    node('Mix values',proj,grid(h.context),4,mix,mixEq),
+    node('Block update',multi?flowCfg.blocks+' blocks':size,'add',5,updates+(multi?' Steps 3–6 repeat in each block. The last block feeds the word scores.':''),`${cfg.width} → ${d} features per row`),
+    node('Word scores',flowVocab.length+' words','rank',6,`The last block’s final row represents ${focus} in context. The output layer standardizes that row and scores each candidate. The highest score belongs to “${best}”.`,`Top score ≈ ${fmt(walkRun.scores[j],3)}`),
+    node('Next word',percent(p[j])+' chance',{best},7,`The model keeps the top ${topK} candidate${topK===1?'':'s'} and converts scores to probabilities at temperature ${fmt(temperature,1)}. “${best}” is most likely. Open this step to sample a word or append it.`,`“${rawWords[n-1]}” → “${best}”`)
+  ];
+  if(mapView===1)return [
+    node('Input',size,grid(layer.rows),mapLayer?2:1,source+' Each row goes into three different multiplications. Follow the three arrows.',`(${size}) × (${shape(d,w)}) → ${proj}`),
+    node('Query · Q',proj,grid(h.Q),2,`A query represents what a word looks for. For ${focus}, multiply its input row by the query weights. The first component is ${first(h.Q)}.`,'Q = X × Wq',0),
+    node('Key · K',proj,grid(h.K),2,`Every word offers a key. The last query compares with each one. The first component of the key for ${target} is ${fmt(k[0],3)}.`,'K = X × Wk',1),
+    node('Value · V',proj,grid(h.V),2,'Values carry the information to mix. Follow the gold arrow. These numbers wait until the attention shares are ready.','V = X × Wv',2),
+    node('Scores',norm,grid(h.raw),3,`Multiply matching entries of the last query and the key at ${target}, then add. This dot product gives one score. Repeat for each token pair.`,`${term(q,k)||'Q row '+n+' · K row '+(peak+1)} ≈ ${fmt(lastOf(h.raw)[peak],3)}`),
+    node('Shares','100% per row',grid(h.weights,true),3,`Divide scores by √${w}, hide future positions and apply softmax. Each row now shares 100% among visible words. ${compare}`,`${fmt(lastOf(h.raw)[peak],3)} ÷ √${w} → softmax over row → ${percent(row[peak])}`),
+    node('Weighted sum',proj,grid(h.context),4,mix,mixEq)
+  ];
+  return [
+    node('Input',first(layer.rows),pick(layer.rows),mapLayer?2:1,source+` Follow feature 1 of ${focus}. The purple line carries a copy of the input directly to the first addition.`,`${sourceName} → ${first(layer.rows)}`),
+    node('Attention',first(layer.update),pick(layer.update),5,`Attention mixes information from visible words. Joining the heads and multiplying by an output matrix gives an update with the same shape as the input.`,`(${shape(n,cfg.width)}) × (${shape(cfg.width,d)}) → ${size}`),
+    node('Add 1',first(layer.residual),'plus',5,`Add the original row to the attention update, one number at a time. This shortcut lets the old value contribute directly. The result also takes the next shortcut.`,stepMath(layer.rows,layer.update,layer.residual)),
+    node('Feed-forward',first(layer.change),'network',5,`A small network processes each word separately. It expands the row to ${d*flowCfg.expand} features, applies a curved function called GELU and maps back to ${d}.`,`${d} → ${d*flowCfg.expand} → ${d} features`),
+    node('Add 2',first(layer.output),'plus',5,`Add the feed-forward update to the row from Add 1. Look at feature 1 of ${focus} to see how the two paths combine.`,stepMath(layer.residual,layer.change,layer.output)),
+    node('Output',size,grid(layer.output),5,`Every token has an updated row of ${d} numbers. ${nextLayer?'This whole matrix becomes the input to block '+(mapLayer+2)+'.':'The output layer reads the last row to predict the next word.'}`,`Feature 1 of “${rawWords[n-1]}” ≈ ${first(layer.output)}`)
+  ];
+}
+
+
+
+// Dot a token row with a single column of the query matrix.
+let mapColumn=0;
+function mapFactors(){
+  const layer=walkRun.trace[mapLayer];
+  const weight=walkRun.model.blocks[mapLayer].qkv[0].map(row=>row.slice(head*hd(),(head+1)*hd()));
+  const result=layer.heads[head].Q;
+  const x=lastOf(layer.rows),w=weight.map(row=>row[mapColumn]);
+  return {matrices:[layer.rows,weight,result],x,w,y:lastOf(result)[mapColumn]};
+}
+function mapMultiplyCards(){
+  const {matrices,x,w,y}=mapFactors(),n=words.length,col=mapColumn+1;
+  const desc=[
+    `Read across the teal row. Each number describes one feature of the last token, “${lastOf(words)}”. Its row contains ${x.length} number${x.length===1?'':'s'}.`,
+    `Read down purple column ${col}. It has one weight for each input feature. Pair each teal number with the purple number in the same position.`,
+    `Multiply each pair, then add all ${x.length} product${x.length===1?'':'s'}. This gives the gold cell in the query for “${lastOf(words)}”. Each output column uses its own weights.`
+  ];
+  const math=[`Input row ${n} → ${x.length} features`,`${x.length} inputs × ${hd()} output columns`,`Q[${n}, ${col}] ≈ ${fmt(y,4)}`];
+  return matrices.map((m,i)=>({label:['Input · X','Weights','Query · Q'][i],sub:m.length+' × '+m[0].length,step:2,kind:'matrix',role:0,note:desc[i],math:math[i]}));
+}
+function mapProductLayout(small){
+  const cols=Math.min(cfg.d,small?2:4);
+  const rows=Math.ceil(cfg.d/cols);
+  const top=small?172:236;
+  return {nodes:times(3,i=>{
+    const w=small?112:268,h=small?136:196,x=small?4+i*140:32+i*334,y=small?12:20;
+    return {x,y,w,h,cx:x+w/2,cy:y+h/2};
+  }),links:[],labels:[],width:small?400:1000,height:top+rows*74+64,cols,top};
+}
+function mapProductArt(layout,rect,textAt){
+  const {matrices,x,w,y}=mapFactors(),{nodes,width,cols,top}=layout;
+  const small=width===400;
+  let out='';
+  const number=v=>Math.abs(v)>=1000?v.toExponential(1):fmt(v,4);
+  matrices.forEach((m,index)=>{
+    const {x,y,cx,cy,w,h}=nodes[index];
+    const hue=['a','b','c'][index],tint=['tintA','tintB','tintC'][index];
+    const nr=m.length,nc=m[0].length;
+    const dx=Math.min(73,(w-(small?14:30))/nc),dy=Math.min(34,(h-(small?78:76))/nr);
+    const gap=Math.min(4,dx*.16,dy*.16);
+    const show=dx>=52&&dy>=21;
+    if(index)out+=textAt(x-(small?14:33),cy+8,index===1?'×':'=','dim',small?22:32,560);
+    m.forEach((row,i)=>row.forEach((v,j)=>{
+      const selected=(index===1||i===nr-1)&&(index===0||j===mapColumn);
+      const a=cx+dx*(j-(nc-1)/2),b=cy+dy*(i-(nr-1)/2)+3;
+      out+=rect(a-(dx-gap)/2,b-(dy-gap)/2,dx-gap,dy-gap,selected?(show?tint:hue):'cell',Math.min(4,dx/6,dy/6),1,show&&selected?hue:'none',1.3);
+      if(show)out+=textAt(a,b+5,number(v),selected?hue:'dim',Math.min(14,Math.floor((dx-5)/number(v).length*1.52)),600,true);
+    }));
+  });
+  const dx=Math.min((width-20)/cols,small?190:242);
+  x.forEach((v,i)=>{
+    const row=Math.floor(i/cols),count=Math.min(cols,x.length-row*cols);
+    const cx=width/2+(i%cols-(count-1)/2)*dx,cy=top+row*74;
+    const sz=small?14:17;
+    const a=number(v),b=number(w[i]);
+    const scale=Math.min(sz,(dx-42)/Math.max(a.length,b.length)/1.32);
+    out+=rect(cx-dx/2+9,cy,dx-18,62,'panel',8);
+    out+=textAt(cx-14,cy+24,a,'a',scale,620,true,'end')+textAt(cx,cy+24,'×','dim',sz,550)+textAt(cx+14,cy+24,b,'b',scale,620,true,'start');
+    out+=textAt(cx,cy+48,'≈ '+number(v*w[i]),'fg',sz,600,true);
+    if(i%cols)out+=textAt(cx-dx/2,cy+37,'+','dim',17,600);
+    else if(i)out+=textAt(width/2,cy-1,'+','dim',14,650);
+  });
+  out+=textAt(width/2,layout.height-30,'Sum of products ≈ '+fmt(y,4),'c',small?17:21,650,true);
+  return out;
+}
+
+
+
+// All routes have explicit attachment points. Narrow screens use their own graph.
+function mapLayout(small){
+  if(mapView===3)return mapProductLayout(small);
+  const nodes=[],links=[],labels=[];
+  const box=(x,y,w,h)=>nodes.push({x,y,w,h,cx:x+w/2,cy:y+h/2});
+  const wire=(to,points,color='bracket')=>links.push({to,points,color});
+  const tag=(x,y,t,color)=>labels.push({x,y,t,color});
+  const horizontal=(i,j)=>{
+    const a=nodes[i],b=nodes[j],right=a.x<b.x;
+    wire(j,[[a.x+(right?a.w:0),a.cy],[b.x+(right?-6:b.w+6),b.cy]]);
+  };
+  const down=(i,j)=>wire(j,[[nodes[i].cx,nodes[i].y+nodes[i].h],[nodes[j].cx,nodes[j].y-6]]);
+  let width=small?400:1000,height;
+  if(mapView===0){
+    const cols=small?2:4,step=small?204:248,margin=small?12:28,dx=small?172:200;
+    const top=small?16:24,gap=small?144:168,bh=small?108:124;
+    height=2*top+gap*(8/cols-1)+bh;
+    for(let i=0;i<8;i++){
+      const row=Math.floor(i/cols),col=row%2?cols-1-i%cols:i%cols;
+      box(margin+step*col,top+gap*row,dx,bh);
+      if(!i)continue;
+      if(i%cols)horizontal(i-1,i);
+      else if(i!==4)down(i-1,i);
+    }
+    const a=nodes[2],b=nodes[3],mix=nodes[4],dir=small?-1:1;
+    const vx=a.cx+dir*44,tx=mix.cx-dir*56,mid=(mix.y+b.y+bh)/2;
+    wire(4,[[b.cx+dir*32,b.y+bh],[b.cx+dir*32,mix.y-6]]);
+    wire(4,[[vx,a.y+bh],[vx,mid],[tx,mid],[tx,mix.y-6]],'c');
+    tag((vx+tx)/2,mid,'V','c');
+    tag(b.cx-dir*10,mid,'shares','dim');
+    if(flowCfg.blocks>1&&!small)tag(472,mid,'3–6 × '+flowCfg.blocks,'b');
+  }else if(mapView===1){
+    if(!small){
+      height=396;
+      box(24,140,152,116);
+      for(let i=0;i<3;i++)box(224,20+i*128,156,100);
+      box(428,80,148,108);box(620,80,152,108);box(820,140,156,116);
+      wire(1,[[176,166],[200,166],[200,70],[218,70]]);
+      horizontal(0,2);
+      wire(3,[[176,230],[200,230],[200,326],[218,326]],'c');
+      wire(4,[[380,70],[404,70],[404,112],[422,112]]);
+      wire(4,[[380,198],[404,198],[404,156],[422,156]]);
+      horizontal(4,5);
+      wire(6,[[772,134],[796,134],[796,172],[814,172]]);
+      wire(6,[[380,326],[898,326],[898,262]],'c');
+      tag(633,326,'V carries the information','c');
+      tag(600,238,'Q × Kᵀ → scale → mask → softmax','dim');
+    }else{
+      height=544;
+      box(116,12,168,96);
+      for(let i=0;i<3;i++)box(8+i*132,152,120,92);
+      box(24,280,176,104);box(24,422,176,104);box(232,422,156,104);
+      wire(1,[[148,108],[148,128],[68,128],[68,146]]);
+      down(0,2);
+      wire(3,[[252,108],[252,128],[332,128],[332,146]],'c');
+      wire(4,[[68,244],[68,274]]);
+      wire(4,[[200,244],[200,262],[160,262],[160,274]]);
+      down(4,5);
+      horizontal(5,6);
+      wire(6,[[332,244],[332,416]],'c');
+      tag(332,332,'Value','c');
+      tag(164,403,'softmax','dim');
+    }
+  }else{
+    if(!small){
+      height=312;
+      for(let i=0;i<6;i++)box(16+168*i,124,128,128);
+      for(let i=1;i<6;i++)horizontal(i-1,i);
+      for(let i=0;i<2;i++){
+        const x=80+i*336;
+        wire(2+i*2,[[x+24,124],[x+24,48],[x+312,48],[x+312,118]],'b');
+        tag(x+168,48,'Shortcut '+(i+1),'b');
+      }
+    }else{
+      height=424;
+      for(let i=0;i<6;i++)box(8+(i<3?i:5-i)*130,i<3?76:230,110,118);
+      horizontal(0,1);horizontal(1,2);down(2,3);horizontal(3,4);horizontal(4,5);
+      wire(2,[[63,76],[63,32],[323,32],[323,70]],'b');
+      tag(200,32,'Shortcut 1','b');
+      wire(4,[[378,135],[392,135],[392,392],[193,392],[193,354]],'b');
+      tag(286,392,'Shortcut 2','b');
+    }
+  }
+  return {nodes,links,labels,width,height};
+}
+function mapLine(points){
+  let d='M '+points[0].join(' ');
+  const towards=(a,b,r)=>a.map((v,i)=>v+Math.sign(b[i]-v)*r);
+  for(let i=1;i<points.length-1;i++){
+    const p=points[i],a=points[i-1],b=points[i+1];
+    const r=Math.min(8,Math.hypot(a[0]-p[0],a[1]-p[1])/2,Math.hypot(b[0]-p[0],b[1]-p[1])/2);
+    d+=' L '+towards(p,a,r).join(' ')+' Q '+p.join(' ')+' '+towards(p,b,r).join(' ');
+  }
+  return d+' L '+lastOf(points).join(' ');
+}
+function mapSvg(data,layout,selected=-1,moving=false){
+  const {nodes,links,labels,width,height}=layout;
+  const prefix=['model','attention','residual','product'][mapView];
+  const styles=getComputedStyle(document.documentElement);
+  const colors=Object.fromEntries(['a','b','c','fg','dim','bracket','panel','deck','dot','border','cell','tintA','tintB','tintC','blue'].map(k=>[k,styles.getPropertyValue('--'+k).trim()]));
+  const ink=k=>colors[k];
+  const rect=(x,y,w,h,fill,r=4,opacity=1,stroke='none',sw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${ink(fill)}" fill-opacity="${opacity}" stroke="${ink(stroke)||'none'}" stroke-width="${sw}"/>`;
+  const textAt=(x,y,t,c='fg',sz=16,weight=550,mono=false,anchor='middle')=>`<text x="${x}" y="${y}" fill="${ink(c)}" text-anchor="${anchor}" font-size="${sz}" font-weight="${weight}"${mono?' font-family="Consolas, monospace"':''}>${esc(t)}</text>`;
+  const mark=c=>`<marker id="${prefix}-tip-${c}" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="${ink(c)}"/></marker>`;
+  const body=links.map(({to,points,color})=>{
+    const active=to===selected,c=active&&color==='bracket'?'a':color;
+    return `<path class="${active&&moving?'mapTrace':''}" d="${mapLine(points)}" pathLength="1" stroke="${ink(c)}" stroke-width="${active?3:2.3}" stroke-linejoin="round" fill="none" marker-end="url(#${prefix}-tip-${c})"/>`;
+  }).join('');
+  const notes=labels.map(({x,y,t,color})=>{
+    const w=t.length*8.1+18;
+    return rect(x-w/2,y-12,w,24,'deck',6)+textAt(x,y+5,t,color,14,600);
+  }).join('');
+  function mini(kind,x,y,w,h){
+    let r='';
+    if(kind.values){
+      const rows=kind.values,cols=rows[0].length;
+      const dx=Math.min(26,w/cols),dy=Math.min(17,h/rows.length);
+      const max=Math.max(.0001,...rows.flat().map(Math.abs));
+      rows.forEach((row,i)=>row.forEach((v,j)=>{
+        if(kind.mask&&j>i)return;
+        const pad=Math.min(dx,dy)*.15;
+        const opacity=kind.mask ? .22+.78*Math.sqrt(v) : .18+Math.abs(v)/max*.82;
+        r+=rect(+(x+(j-cols/2)*dx+pad/2).toFixed(2),+(y+(i-rows.length/2)*dy+pad/2).toFixed(2),+(dx-pad).toFixed(2),+(dy-pad).toFixed(2),v===0?'dim':v<0?'b':'a',Math.min(2,dx/4,dy/4),+opacity.toFixed(3));
+      }));
+    }else if(kind==='ids'){
+      const list=ids.length>4?['…',...ids.slice(-3)]:ids;
+      const step=Math.min(34,w/list.length);
+      list.forEach((v,i)=>{
+        const cx=x+step*(i-(list.length-1)/2);
+        r+=rect(cx-step/2+2,y-14,step-4,28,selected===0?'panel':'tintA',5)+textAt(cx,y+5,v,'a',v>=100?12:16,600,true);
+      });
+    }else if(kind==='qkv'){
+      ['Q','K','V'].forEach((v,i)=>{
+        const cx=x+38*(i-1);
+        r+=rect(cx-16,y-16,32,32,['tintA','tintB','tintC'][i],7)+textAt(cx,y+6,v,['a','b','c'][i],18,670);
+      });
+    }else if(kind==='rank'){
+      const vals=walkRun.order.slice(0,3).map(i=>walkRun.scores[i]);
+      const max=Math.max(.00001,...vals.map(Math.abs));
+      vals.forEach((v,i)=>{
+        const len=Math.abs(v)/max*54;
+        r+=rect(x-55,y-15+i*12,110,7,'cell',3);
+        if(len>0)r+=rect(v<0?x-len:x,y-15+i*12,len,7,i?'a':'c',3);
+      });
+      r+=rect(x-.75,y-19,1.5,38,'dim',0);
+    }else if(kind==='network'){
+      const dims=[2,4,2],cy=(i,n)=>y+(i-(n-1)/2)*11;
+      dims.slice(0,2).forEach((n,l)=>times(n,i=>times(dims[l+1],j=>{
+        r+=`<path d="M ${x+(l-1)*32} ${cy(i,n)} L ${x+l*32} ${cy(j,dims[l+1])}" stroke="${ink('bracket')}" stroke-width="1.4" fill="none"/>`;
+      })));
+      dims.forEach((n,l)=>times(n,i=>{r+=`<circle cx="${x+(l-1)*32}" cy="${cy(i,n)}" r="4" fill="${ink(l===1?'b':'a')}"/>`}));
+    }else if(kind==='plus'){
+      r=`<circle cx="${x}" cy="${y}" r="17" fill="${ink('tintB')}" stroke="${ink('b')}" stroke-width="1.5"/>`+textAt(x,y+8,'+','b',25,500);
+    }else if(kind==='add'){
+      const third=lastOf(walkRun.trace[mapLayer].output)[0];
+      r=rect(x-58,y-13,30,26,'tintB',5)+textAt(x-43,y+6,'X','b',16,650)+textAt(x-17,y+6,'+','dim',18)+rect(x-3,y-13,30,26,'tintA',5)+textAt(x+12,y+6,'Δ','a',16,650)+textAt(x+49,y+6,'×2','dim',14);
+    }else if(kind.best)r=textAt(x,y+8,kind.best,'c',Math.min(26,220/kind.best.length),720);
+    return r;
+  }
+  const cards=nodes.map(({x,y,w,h,cx,cy},i)=>{
+    const {label,sub,kind}=data[i],active=selected===i,final=i===nodes.length-1;
+    const small=w<160,compact=w<137;
+    const outline=active?'a':final?'c':'border';
+    const titleSize=compact?14:small?16:18;
+    const position=y+(h<110?23:30);
+    const index=mapView===0?pad(i+1):'';
+    const face=rect(x,y,w,h,active&&mapView!==3?'tintA':'panel',12,1,outline,active?2.6:1.6);
+    const name=textAt(cx+(index?12:0),position,label,active?'a':'fg',titleSize,640);
+    const badge=index?textAt(x+21,position-1,index,active?'a':'dim',14,600,true):'';
+    const caption=textAt(cx,y+h-(h<110?12:16),sub,final?'c':'dim',compact?14:15,500,true);
+    return `<g id="${prefix}-node-${i+1}">${face}${badge}${name}${mini(kind,cx,cy+2,Math.min(w-28,136),Math.min(48,h-56))}${caption}</g>`;
+  }).join('');
+  const arithmetic=mapView===3?mapProductArt(layout,rect,textAt):'';
+  const description=[
+    'Read across the first row, then follow the arrows. Queries and keys set attention shares. Values go directly into the weighted sum. The last row of the final block sets word scores.',
+    'Three branches split the input into queries, keys and values. Query and key scores become attention shares. Multiplying shares by values gives the weighted sum.',
+    'One shortcut adds the block input to the attention update. Another adds that result to the feed-forward update. The numbers track feature one of the last token.',
+    'The last input row times the selected weight column gives the gold query cell. Multiply each pair and add the products.'
+  ][mapView];
+  return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${prefix}-title ${prefix}-desc" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" font-family="Inter, Segoe UI, Arial, sans-serif"><title id="${prefix}-title">${mapTitles[mapView]} · LLM Visual Lab</title><desc id="${prefix}-desc">${esc(description+' '+data.map(a=>a.label+' '+a.sub).join('. '))}</desc><defs>${['a','b','c','bracket'].map(mark).join('')}<pattern id="${prefix}-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".95" fill="${ink('dot')}"/></pattern></defs>${rect(0,0,width,height,'deck',0)}<rect width="${width}" height="${height}" fill="url(#${prefix}-dots)"/>${body}${notes}${cards}${arithmetic}</svg>`;
+}
+
+
+
+function drawDiagram(){
+  syncWalk();
+  mapLayer=within(mapLayer,flowCfg.blocks);mapColumn=within(mapColumn,hd());
+  $('crumb').innerHTML=`<div>Playground</div>${icon('right',14)}<span>Model diagrams</span>`;
+  $('heading').textContent='Model diagrams';
+  $('lead').textContent='Enter a sentence, then select any step to see how it works.';
+  $('action').innerHTML=`<button id="mapSave" class="btn">${icon('download',17)}Save SVG</button>`;
+  document.title='Model diagrams · LLM Visual Lab';
+  $('stage').innerHTML=`<div class="mapBar"><div class="mapInput">
+    <label for="mapText" class="sr">Your sentence</label><textarea rows="1" id="mapText" maxlength="240" placeholder="Try The sky is" autocomplete="off"></textarea>
+    <button id="mapSettings" class="btn" aria-label="Adjust model parameters">${icon('sliders',16)}<span>Adjust</span><span class="sr"> model parameters</span></button></div>
+    <div class="row mapSwitch">${choices('mapChoice',mapTitles,mapView,'Diagram view')}<div class="buttons" id="mapScope"></div></div>
+    </div><div id="mapEmpty" role="status" hidden>Type at least one word to draw the diagram.</div>
+    <div id="mapResult"><div id="mapCanvas"><div id="mapFigure"></div></div>
+    <div class="mapKey"><span><i></i><span id="keyOne"></span></span><span><i></i><span id="keyTwo"></span></span><span id="mapLegend"></span></div>
+    <div class="mapExplain"><div class="row">
+    <h2 id="mapLabel"></h2><div class="buttons">${button('mapPrev','back','Previous diagram step')}<span id="mapCount"></span>${button('mapNext','arrow','Next diagram step')}</div></div>
+    <p id="mapNote"></p><div class="row mapEq"><span id="mapMath" class="mono"></span>
+    <button id="mapOpen" class="btn primary">See calculation ${icon('arrow',16)}</button></div></div></div>`;
+  const tabs=document.querySelector('.mapSwitch .choices');
+  tabs.insertBefore(tabs.lastElementChild,tabs.children[1]);
+  $('mapText').value=cfg.text.replace(/\s+/gu,' ');
+  $('mapText').maxLength=Math.max(240,cfg.text.length);
+  $('mapText').oninput=()=>{
+    const value=$('mapText').value;
+    const empty=!value.trim();
+    $('mapResult').hidden=$('mapSave').disabled=empty;
+    $('mapEmpty').hidden=!empty;
+    $('mapText').setAttribute('aria-invalid',String(empty));
+    if(empty)return;
+    cfg.text=value;rebuild();syncWalk();paintMap();
+  };
+  on('mapSettings',openParameters);
+  on('mapSave',saveMap);
+  on('mapPrev',()=>selectMapStep(mapStep-1));
+  on('mapNext',()=>selectMapStep(mapStep+1));
+  on('mapOpen',()=>{
+    const item=mapFacts()[mapStep],row=lastOf(walkRun.trace[mapLayer].heads[head].weights);
+    walkStep=item.step;walkLayer=item.step<2?0:mapLayer;
+    walkFocus=lastIndex();walkKeyRow=row.indexOf(Math.max(...row));
+    walkColumn=mapView===3?mapColumn:0;walkRank=0;walkRole=item.role;
+    location.hash='flow';
+  });
+  bindChoices('mapChoice',i=>{
+    mapView=i;mapStep=0;
+    all('.mapChoice').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.index===i));
+    mapScope();paintMap();
+  });
+  $('footer').innerHTML=`<a href="#matrix">${icon('matrix',17)} Matrix lesson</a><a href="#flow">Sentence flow ${icon('arrow',16)}</a>`;
+  details('How to read the diagrams',`Read a matrix size as rows × columns. Each small square represents one number. Within a matrix, stronger color means a larger magnitude. In attention shares, blank cells are future tokens, which the model hides. The score bars show the top three raw scores from a common zero. Gold highlights the best score and the predicted word. <br><br>In <b>Multiply</b>, teal and purple mark the selected row and column. For larger matrices, the grid shows positions and the numbers appear below it. The lab uses full precision for the sum.<br><br>In <b>Attention</b>, the gold route carries values directly to the mix. In <b>Block</b>, purple shortcuts carry earlier rows into the additions. Each number under a block operation tracks the first feature of the last word. The network drawing illustrates the operation. Its exact sizes appear when you select it.<br><br>This is a small teaching model with ${flowVocab.length} possible outputs. It uses fixed projection matrices, two residual additions per block and a classifier fitted on practice prompts. Predictions can be odd for new sentences. Inputs stay on your device. Save SVG creates a static copy of the current diagram. It includes a preview of the active words. Reloading resets your settings.`);
+  mapScope();paintMap();
+  mapObserver=new ResizeObserver(()=>{if($('mapFigure')&&$('mapFigure').clientWidth&&mapNarrow()!==($('mapFigure').dataset.narrow==='true'))paintMap()});
+  mapObserver.observe($('mapFigure'));
+}
+function mapScope(){
+  $('mapScope').innerHTML=`${flowCfg.blocks>1?`<label class="headLabel">Block <select id="mapBlock">${options(times(flowCfg.blocks,i=>i+1),mapLayer+1)}</select></label>`:''}${mapView!==2?headPicker():''}${mapView===3?`<label class="headLabel">Column <select id="mapCol">${options(times(hd(),i=>i+1),mapColumn+1)}</select></label>`:'<span id="mapInfo"></span>'}`;
+  if($('mapCol'))$('mapCol').onchange=()=>{mapColumn=+$('mapCol').value-1;selectMapStep(2)};
+  if($('mapBlock'))$('mapBlock').onchange=()=>{mapLayer=+$('mapBlock').value-1;paintMap()};
+  bindHead(()=>{syncWalk();paintMap()});
+}
+function selectMapStep(i){
+  mapStep=within(i,mapFacts().length);
+  paintMap(true);
+  const note=$('mapNote').getBoundingClientRect(),card=all('.mapHit')[mapStep].getBoundingClientRect();
+  if(note.bottom>innerHeight && note.bottom-card.top<innerHeight-40){
+    window.scrollBy({top:note.bottom-innerHeight+16,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+  }
+}
+const mapNarrow=()=>$('mapFigure').clientWidth<740;
+function paintMap(moving=false){
+  if(!$('mapFigure')||$('mapResult').hidden)return;
+  const small=mapNarrow(),data=mapFacts(),layout=mapLayout(small),item=data[mapStep];
+  const focus=document.activeElement.closest('.mapHit')!==null;
+  const fig=$('mapFigure');
+  fig.dataset.narrow=String(small);
+  fig.innerHTML=mapSvg(data,layout,mapStep,moving)+layout.nodes.map(({x,y,w,h},i)=>
+    `<button class="mapHit" data-index="${i}" aria-label="${i+1}. ${esc(data[i].label)}, ${esc(data[i].sub)}" aria-pressed="${i===mapStep}" style="left:${x/layout.width*100}%;top:${y/layout.height*100}%;width:${w/layout.width*100}%;height:${h/layout.height*100}%"></button>`).join('');
+  bindChoices('mapHit',selectMapStep);
+  if(focus)all('.mapHit')[mapStep].focus({preventScroll:true});
+  $('mapLabel').textContent=item.label;
+  $('mapNote').innerHTML=item.note;
+  $('mapMath').textContent=item.math;
+  $('mapCount').textContent=`${mapStep+1} / ${data.length}`;
+  $('mapPrev').disabled=mapStep===0;$('mapNext').disabled=mapStep===data.length-1;
+  if($('mapInfo'))$('mapInfo').textContent=`${cfg.d} feature${cfg.d===1?'':'s'}${cfg.heads===1?' · 1 head':mapView===2?' · '+cfg.heads+' heads':''}`;
+  $('keyOne').textContent=mapView===3?'Input row':'Positive';
+  $('keyTwo').textContent=mapView===3?'Weight column':'Negative';
+  $('mapLegend').textContent=['Sizes show rows × columns','Blank cells hide future words','Numbers track feature 1 of the last token','Gold marks the answer · Numbers are rounded'][mapView];
+  $('announce').textContent=mapTitles[mapView]+'. '+item.label+'. '+$('mapNote').textContent;
+}
+function mapExport(){
+  const layout=mapLayout(false),data=mapFacts(),svg=mapSvg(data,layout);
+  const cs=getComputedStyle(document.documentElement),get=k=>cs.getPropertyValue('--'+k).trim();
+  const h=layout.height+148;
+  const raw=rawWords.join(' '),short=[...raw].length>38?'…'+[...raw].slice(-37).join(''):raw;
+  const name=['From sentence to next word','How attention mixes information','Two shortcuts in a transformer block','One matrix product, one cell at a time'][mapView];
+  const legend=['Read across, then back. Shapes show rows × columns. The gold line carries the values.','Each row of shares adds to 100%. Blank cells hide future positions.','Each number tracks feature 1 of the last word. The purple lines carry a copy into each addition.','Pair teal with purple. Add the products to get the gold cell. Values are rounded.'][mapView];
+  const top=`<rect width="1000" height="${h}" fill="${get('panel')}"/><text x="28" y="40" font-size="25" font-weight="700" fill="${get('fg')}">${name}</text><text x="972" y="38" text-anchor="end" font-size="17" fill="${get('a')}" font-weight="650">LLM Visual Lab</text><text x="28" y="74" font-size="16" fill="${get('dim')}">${esc(short)}</text><text x="972" y="74" font-size="15" text-anchor="end" fill="${get('dim')}">Block ${mapLayer+1} / ${flowCfg.blocks}${mapView!==2?'  ·  Head '+(head+1)+' / '+cfg.heads:''}</text>`;
+  const foot=`<text x="28" y="${h-22}" font-size="16" fill="${get('dim')}">${legend}</text>`;
+  return svg.replace('0 0 1000 '+layout.height,'0 0 1000 '+h).replace('height="'+layout.height+'"','height="'+h+'"').replace('</defs>',()=>'</defs>'+top+'<g transform="translate(0,96)">').replace('</svg>','</g>'+foot+'</svg>');
+}
+function saveMap(){
+  const url=URL.createObjectURL(new Blob([mapExport()],{type:'image/svg+xml;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url;a.download='llm-'+['model','attention','block','multiply'][mapView]+'.svg';
+  a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+
 const glossary=[
  ['Attention','A way for one token to gather information from other tokens by giving each of them a weight.'],
  ['Causal mask','A rule that hides later tokens so the model cannot peek at the answer.'],
@@ -2190,8 +2684,8 @@ with torch.no_grad():
 print(scores.softmax(dim=0))`,'The target is the first answer in the list. This demonstration takes one more update directly on the current scores.']
   ];
   const playgroundCode=settingsTab?['GPT dimensions',modelCode(),'These shapes use the values on the GPT dimensions tab.']:previewTab?['Attention for one head',weightCode+`\nprint(weights[${word}])\nprint((weights @ V)[${word}])`,'The selected head uses your latest input and projection dimensions.']:examples[2];
-  const [name,code,note]=current===11?['Full forward pass',sentencePython(walkRun),'The snippet includes this run’s exact weights and inputs. It reproduces the ranked probabilities in PyTorch. A random sample may differ from the most likely word.']:current===10?playgroundCode:examples[current];
-  modal('View code',`<div class="eyebrow">Python · ${current===11?'Sentence flow':current===10?'Parameters':'Lesson '+pad(current+1)}</div><h3 style="margin-top:6px">${name}</h3><pre id="python"></pre><div class="row"><span class="small muted">${current===11?'Tiny teaching model':'Based on LLM.ipynb'}</span><button class="btn" id="copy">Copy code</button></div><p style="margin-top:16px">${note}</p>`);
+  const [name,code,note]=current>=11?['Full forward pass',sentencePython(walkRun),'The snippet includes this run’s exact weights and inputs. It reproduces the ranked probabilities in PyTorch. A random sample may differ from the most likely word.']:current===10?playgroundCode:examples[current];
+  modal('View code',`<div class="eyebrow">Python · ${current>=11?'Sentence flow':current===10?'Parameters':'Lesson '+pad(current+1)}</div><h3 style="margin-top:6px">${name}</h3><pre id="python"></pre><div class="row"><span class="small muted">${current>=11?'Tiny teaching model':'Based on LLM.ipynb'}</span><button class="btn" id="copy">Copy code</button></div><p style="margin-top:16px">${note}</p>`);
   $('python').textContent=code;
   on('copy',async()=>{
     try {await navigator.clipboard.writeText(code);$('copy').textContent='Copied'}
@@ -2200,7 +2694,7 @@ print(scores.softmax(dim=0))`,'The target is the first answer in the list. This 
 }
 
 
-$('lessons').innerHTML=`<a href="#flow" id="flowNav">${icon('play',18)}Sentence flow ${icon('arrow',15)}</a>`+lessons.map(([key,name],i)=>
+$('lessons').innerHTML=`<a href="#diagram" id="mapNav">${icon('map',18)}Model diagrams</a><a href="#flow" id="flowNav">${icon('play',18)}Sentence flow ${icon('arrow',15)}</a>`+lessons.map(([key,name],i)=>
   (groups[i]?`<div class="nav-label">${groups[i]}</div>`:'')+
   `<a href="${lessonUrl(i)}">${icon(key,18)}${name}</a>`).join('');
 $('paramBtn').innerHTML=icon('sliders',17)+'<span>Parameters</span>';
