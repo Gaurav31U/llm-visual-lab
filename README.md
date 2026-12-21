@@ -4,11 +4,20 @@ Follow one number through a matrix multiplication, then use the same operation t
 
 **[Open the diagrams](https://gaurav31u.github.io/llm-visual-lab/#diagram)** · [Follow a sentence](https://gaurav31u.github.io/llm-visual-lab/#flow) · [Matrix lessons](https://gaurav31u.github.io/llm-visual-lab/) · [Adjust parameters](https://gaurav31u.github.io/llm-visual-lab/#parameters) · [Download the offline file](https://github.com/Gaurav31U/llm-visual-lab/raw/refs/heads/main/index.html)
 
-## Start with four diagrams
+## Watch the numbers move
 
-Open **Model diagrams** and type `The sky is`. Select a box, then choose **See calculation** to open the same step in Sentence flow. The [four-page printable guide](llm-diagrams.pdf) uses this sentence with the default settings.
+Open **Model diagrams**, type `The sky is`, choose **Whole model** and press **Play**. Follow the last word through every block. The diagram follows selected entries from the current head, while the prediction uses all the entries and heads. With the default settings you can follow 27 calculations from the first token to “blue”.
 
-![The eight steps from The sky is to a prediction of blue, with attention selected](diagram.png)
+![Paused during attention mixing. The share for sky multiplies its first value, and the product joins a running total.](diagram.png)
+
+- **Pause** freezes the moving numbers. **Resume** continues from the same point.
+- Change **Speed** from 0.25× to 3× at any time. Try **0.5×** for your first run.
+- Drag the timeline or use the step buttons beside Play to review one calculation at a time. The circular arrow replays from the beginning.
+- Select a diagram box to inspect that stage. Choose **See calculation** for the detailed tables in Sentence flow.
+
+When the player has focus, use the left and right arrows to step, Home or End to jump and R to replay. With reduced motion enabled, the calculations advance without moving labels. The [four-page printable guide](llm-diagrams.pdf) uses the same example.
+
+## Explore four animated diagrams
 
 | Diagram | What to look for |
 | --- | --- |
@@ -19,7 +28,7 @@ Open **Model diagrams** and type `The sky is`. Select a box, then choose **See c
 
 In the example, “is” gives “sky” 42.2% of its attention. The model assigns “blue” an 11.9% chance of coming next. The first percentage describes how input words share information. The second compares possible outputs.
 
-Choose **Adjust** to change the sentence, context length, embedding size, attention width, heads or blocks. Return with **Diagrams**. All four views use the same calculation. **Save SVG** downloads the current view as a scalable image, including a preview of the active text.
+Choose **Adjust** to change the sentence, context length, embedding size, attention width, heads or blocks. Return with **Diagrams**. All four views use the same calculation. **Save SVG** downloads the complete static diagram, including a preview of the active text. Save the HTML file for offline playback.
 
 ## See a complete prediction
 

@@ -972,6 +972,84 @@ textarea#walkText{font-family:inherit;resize:vertical;line-height:1.45;padding:1
 
 
 
+/* A seekable timeline. All movement is tied to one playhead, including pauses. */
+#mapPlayer{--sidePad:clamp(12px,2.8cqw,28px);border-top:1px solid var(--line);background:var(--panel)}
+.transport{display:flex;align-items:center;gap:5px;padding:10px var(--sidePad)}
+.transport .icon-btn{width:42px;height:44px}
+#mapPlay{height:42px;min-width:111px;margin-right:6px}
+.mapSpeed{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:8px}
+#mapSpeed{background:var(--deck);color:var(--fg);padding:7px 8px;border-radius:8px;height:38px;font-size:14px;min-width:78px}
+.mapScrub{display:flex;align-items:center;gap:14px;flex:1;min-width:0;margin:0 clamp(8px,2cqw,22px) 0 10px}
+#mapTimeline{min-width:0;flex:1;height:36px;margin:0;cursor:pointer;accent-color:var(--a)}
+#elapsed{font:13px var(--mono);color:var(--dim);white-space:nowrap}
+#numberStage{padding:9px var(--sidePad) 12px;border-top:1px solid var(--line);background:var(--deck)}
+.sceneTitle{display:flex;align-items:baseline;gap:13px;font-size:14px;min-height:29px}
+.sceneTitle strong{color:var(--a);font-weight:650;flex:none}
+.sceneTitle span{color:var(--fg);overflow-wrap:anywhere}
+.numberTrack{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2.6cqw,30px);margin:6px auto 8px}
+.numberTrack>b{color:var(--faint);font-weight:450;font-size:23px}
+.numberSlot{flex:1;min-width:0;max-width:215px;text-align:center;display:grid;grid-template-columns:minmax(0,1fr);padding:7px 8px 9px;border-radius:9px;gap:1px;background:var(--tintA);color:var(--a)}
+.numberSlot.factorB{background:var(--tintB);color:var(--b)}
+.numberSlot.factorY{background:var(--tintC);color:var(--c)}
+.numberSlot span,.numberSlot strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.numberSlot span{font-size:13px;font-weight:530;color:var(--fg)}
+.numberSlot strong{line-height:1.25;font-family:var(--mono);font-size:clamp(17px,2.5cqw,25px);font-weight:620;opacity:var(--reveal,1);transform:translateX(calc((1 - var(--reveal,1)) * -20px))}
+.numberSlot.factorY{position:relative}
+.numberSlot.factorY strong{transform:translateY(calc((1 - var(--reveal,1)) * 10px))}
+.numberSlot.factorY::after{content:'?';position:absolute;bottom:9px;left:0;right:0;font:600 clamp(15px,2.3cqw,23px)/1.25 var(--mono);opacity:calc(.7 * (1 - var(--reveal,1)))}
+.numberTail .nextProduct{color:var(--c)}
+.numberTail{display:flex;justify-content:safe center;align-items:center;gap:8px;font-size:13px;min-height:26px;color:var(--dim);overflow:auto;scrollbar-width:thin;white-space:nowrap}
+.numberTail b{font:550 14px/1.4 var(--mono);color:var(--fg)}
+.numberTail em{font-style:normal;color:var(--c);font-weight:650}
+.numberTail .tourSentence{font:600 16px/1.4 Inter,sans-serif}
+.tourShare{flex:none;font-size:13px;padding:2px 8px;background:var(--chip);border-radius:5px}
+.currentToken{color:var(--a);background:var(--tintA);font-weight:650}
+.transfer{pointer-events:none}
+.movingValue rect{fill:var(--bg);stroke:currentColor;stroke-width:1.6}
+.movingValue text{font-family:var(--mono);fill:currentColor}
+#mapFigure .pairedCell{stroke:var(--c);stroke-width:2.5}
+#mapResult[data-frame="playing"] #mapFigure .mapHit:not([aria-pressed=true]):hover{box-shadow:none}
+@container (max-width:739px){
+ .transport{flex-wrap:wrap;gap:4px 5px;padding:8px var(--sidePad) 4px}
+ .mapScrub{order:1;flex:0 0 100%;margin:0;gap:10px}
+ .mapSpeed{margin-left:auto}
+ #mapPlay{min-width:100px;margin-right:0;padding:0 10px}
+ .sceneTitle{display:block;min-height:52px;line-height:1.42}
+ .sceneTitle strong{display:block;margin-bottom:3px}
+ .numberSlot{padding:6px 4px 7px}
+ .numberSlot span{font-size:12px}
+ .numberTrack{gap:9px}
+ .numberTail b{font-size:13px}
+}
+@container (max-width:450px){
+ #mapPlayer{--sidePad:10px}
+ .transport{justify-content:space-between;gap:0}
+ .transport .icon-btn{width:38px}
+ .mapSpeed{margin-left:0}
+ .mapSpeed span{display:none}
+ #mapSpeed{min-width:64px;font-size:13px;padding-inline:4px}
+ .sceneTitle{font-size:13px;min-height:58px}
+ .numberTrack{gap:5px}
+ .numberTrack>b{font-size:17px}
+ .numberSlot strong{font-size:clamp(13px,4.45cqw,17px)}
+ .numberSlot span{font-size:11px}
+ .numberTail{font-size:12px}
+ .numberTail b{font-size:12px}
+ #elapsed{font-size:12px}
+}
+@container (max-width:330px){
+ #mapPlay{min-width:83px;padding:0 5px;gap:4px;font-size:13px}
+ .transport .icon-btn{width:34px}
+ #mapSpeed{min-width:60px;padding-inline:2px}
+ .numberTrack{gap:3px}
+ .numberSlot{padding-inline:2px}
+}
+@media print{
+ #mapPlayer,.transfer{display:none!important}
+ #mapFigure .pairedCell{stroke-width:1}
+}
+
+
 </style>
 </head>
 <body>
@@ -1063,7 +1141,7 @@ function details(title,content,open=false){
   $('under').innerHTML=`<details class="info" ${open?'open':''}><summary>${icon('bulb',20)}${title}${icon('down',18)}</summary><div class="info-body">${content}</div></details>`;
 }
 function modal(title,body){
-  stop();walkStop();
+  stop();walkStop();pauseTour();
   $('dialogTitle').textContent=title;
   $('dialogBody').innerHTML=body;
   $('dialog').showModal();
@@ -1076,7 +1154,7 @@ function navState(show){
   $('nav').setAttribute('aria-expanded',show);
   $('sidebar').inert=!show;
   $('app').inert=mobile&&show;
-  if(show && mobile) $('closeNav').focus();
+  if(show && mobile){pauseTour();$('closeNav').focus()}
 }
 function navigate(){
   stop();walkStop();
@@ -1111,7 +1189,7 @@ function setTheme(light){
   $('theme').innerHTML=icon(light?'moon':'sun',21);
   $('theme').title='Switch to '+(light?'dark':'light')+' mode';
   $('theme').setAttribute('aria-label',$('theme').title);
-  if(current===12)paintMap();
+  if(current===12){paintMap(false,true);refreshTravel()}
   try{localStorage.setItem('llm-lab-theme',light?'light':'dark')}catch{}
 }
 function button(id,which,label){
@@ -2063,13 +2141,13 @@ function embedTrace(){
   };
 }
 function projectTrace(){
-  const src=lastOf(activeLayer().rows),h=activeHead(),target=[h.Q,h.K,h.V][walkRole];
+  const src=activeLayer().rows[walkFocus],h=activeHead(),target=[h.Q,h.K,h.V][walkRole];
   const mat=walkRun.model.blocks[walkLayer].qkv[walkRole];
   const col=mat.map(r=>r[head*hd()+walkColumn]);
   scene(`Make a query, a key and a value`,`
-    ${traceRow(`Last token · ${lastOf(words)}`,src)}
-    <div class="projectionStack">${[h.Q,h.K,h.V].map((matrix,i)=>`<button class="pickRole" data-index="${i}" aria-pressed="${walkRole===i}"><span class="projectionName">${roles[i]} <b>${'QKV'[i]}</b></span><span class="small muted">${['Find a match','Offer a match','Provide information'][i]}</span>${vec(lastOf(matrix),3,['a','b','c'][i],i===walkRole?walkColumn:-1)}</button>`).join('')}</div>
-    <div class="mathPanel"><div class="row"><b>${roles[walkRole]} · column ${walkColumn+1}</b>${componentPicker(hd())}</div><div class="math">${productLine(src,col,3,3)} ≈ <b class="c">${fmt(lastOf(target)[walkColumn])}</b></div></div>`,
+    ${traceRow(`${walkFocus===lastIndex()?'Last token':'Token '+(walkFocus+1)} · ${words[walkFocus]}`,src)}
+    <div class="projectionStack">${[h.Q,h.K,h.V].map((matrix,i)=>`<button class="pickRole" data-index="${i}" aria-pressed="${walkRole===i}"><span class="projectionName">${roles[i]} <b>${'QKV'[i]}</b></span><span class="small muted">${['Find a match','Offer a match','Provide information'][i]}</span>${vec(matrix[walkFocus],3,['a','b','c'][i],i===walkRole?walkColumn:-1)}</button>`).join('')}</div>
+    <div class="mathPanel"><div class="row"><b>${roles[walkRole]} · column ${walkColumn+1}</b>${componentPicker(hd())}</div><div class="math">${productLine(src,col,3,3)} ≈ <b class="c">${fmt(target[walkFocus][walkColumn])}</b></div></div>`,
     `Each head multiplies every token by three different weight matrices. Pick a row above to see the input numbers in <b class="a">teal</b> and one column of weights in <b class="b">purple</b>. The calculation keeps more digits than it shows.`,blockControls());
   inspectWalk('pickRole',i=>walkRole=i);bindComponent();connectBlock();
 }
@@ -2169,7 +2247,7 @@ icons.map='<rect x="2" y="4" width="7" height="6" rx="1.5"/><rect x="15" y="14" 
 icons.download='<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>';
 const mapTitles=['Whole model','Attention','Block','Multiply'];
 let mapView=0,mapStep=0,mapLayer=0,mapObserver;
-function stopMap(){mapObserver?.disconnect()}
+function stopMap(){mapObserver?.disconnect();clearTour()}
 function mapFacts(){
   if(mapView===3)return mapMultiplyCards();
   const layer=walkRun.trace[mapLayer],h=layer.heads[head],n=words.length,d=cfg.d,w=hd();
@@ -2273,7 +2351,8 @@ function mapProductArt(layout,rect,textAt){
     m.forEach((row,i)=>row.forEach((v,j)=>{
       const selected=(index===1||i===nr-1)&&(index===0||j===mapColumn);
       const a=cx+dx*(j-(nc-1)/2),b=cy+dy*(i-(nr-1)/2)+3;
-      out+=rect(a-(dx-gap)/2,b-(dy-gap)/2,dx-gap,dy-gap,selected?(show?tint:hue):'cell',Math.min(4,dx/6,dy/6),1,show&&selected?hue:'none',1.3);
+      const cell=rect(a-(dx-gap)/2,b-(dy-gap)/2,dx-gap,dy-gap,selected?(show?tint:hue):'cell',Math.min(4,dx/6,dy/6),1,show&&selected?hue:'none',1.3);
+      out+=selected?cell.replace('<rect ',`<rect data-operand="${index}-${index===0?j:index===1?i:0}" `):cell;
       if(show)out+=textAt(a,b+5,number(v),selected?hue:'dim',Math.min(14,Math.floor((dx-5)/number(v).length*1.52)),600,true);
     }));
   });
@@ -2284,7 +2363,7 @@ function mapProductArt(layout,rect,textAt){
     const sz=small?14:17;
     const a=number(v),b=number(w[i]);
     const scale=Math.min(sz,(dx-42)/Math.max(a.length,b.length)/1.32);
-    out+=rect(cx-dx/2+9,cy,dx-18,62,'panel',8);
+    out+=rect(cx-dx/2+9,cy,dx-18,62,'panel',8).replace('<rect ',`<rect data-term="${i}" `);
     out+=textAt(cx-14,cy+24,a,'a',scale,620,true,'end')+textAt(cx,cy+24,'×','dim',sz,550)+textAt(cx+14,cy+24,b,'b',scale,620,true,'start');
     out+=textAt(cx,cy+48,'≈ '+number(v*w[i]),'fg',sz,600,true);
     if(i%cols)out+=textAt(cx-dx/2,cy+37,'+','dim',17,600);
@@ -2485,7 +2564,7 @@ function drawDiagram(){
   mapLayer=within(mapLayer,flowCfg.blocks);mapColumn=within(mapColumn,hd());
   $('crumb').innerHTML=`<div>Playground</div>${icon('right',14)}<span>Model diagrams</span>`;
   $('heading').textContent='Model diagrams';
-  $('lead').textContent='Enter a sentence, then select any step to see how it works.';
+  $('lead').textContent='Enter a sentence and press Play to follow the numbers. Select any box to explore it.';
   $('action').innerHTML=`<button id="mapSave" class="btn">${icon('download',17)}Save SVG</button>`;
   document.title='Model diagrams · LLM Visual Lab';
   $('stage').innerHTML=`<div class="mapBar"><div class="mapInput">
@@ -2493,7 +2572,7 @@ function drawDiagram(){
     <button id="mapSettings" class="btn" aria-label="Adjust model parameters">${icon('sliders',16)}<span>Adjust</span><span class="sr"> model parameters</span></button></div>
     <div class="row mapSwitch">${choices('mapChoice',mapTitles,mapView,'Diagram view')}<div class="buttons" id="mapScope"></div></div>
     </div><div id="mapEmpty" role="status" hidden>Type at least one word to draw the diagram.</div>
-    <div id="mapResult"><div id="mapCanvas"><div id="mapFigure"></div></div>
+    <div id="mapResult">${transport()}<div id="mapCanvas"><div id="mapFigure"></div></div>
     <div class="mapKey"><span><i></i><span id="keyOne"></span></span><span><i></i><span id="keyTwo"></span></span><span id="mapLegend"></span></div>
     <div class="mapExplain"><div class="row">
     <h2 id="mapLabel"></h2><div class="buttons">${button('mapPrev','back','Previous diagram step')}<span id="mapCount"></span>${button('mapNext','arrow','Next diagram step')}</div></div>
@@ -2506,50 +2585,64 @@ function drawDiagram(){
   $('mapText').oninput=()=>{
     const value=$('mapText').value;
     const empty=!value.trim();
+    if(mapView===0)mapStep=mapLayer=0;
+    if($('mapBlock'))$('mapBlock').value=mapLayer+1;
+    clearTour();
     $('mapResult').hidden=$('mapSave').disabled=empty;
     $('mapEmpty').hidden=!empty;
     $('mapText').setAttribute('aria-invalid',String(empty));
     if(empty)return;
-    cfg.text=value;rebuild();syncWalk();paintMap();
+    cfg.text=value;rebuild();syncWalk();paintMap();prepareTour();
   };
   on('mapSettings',openParameters);
-  on('mapSave',saveMap);
+  on('mapSave',()=>{pauseTour();saveMap()});
   on('mapPrev',()=>selectMapStep(mapStep-1));
   on('mapNext',()=>selectMapStep(mapStep+1));
   on('mapOpen',()=>{
+    pauseTour();
     const item=mapFacts()[mapStep],row=lastOf(walkRun.trace[mapLayer].heads[head].weights);
     walkStep=item.step;walkLayer=item.step<2?0:mapLayer;
-    walkFocus=lastIndex();walkKeyRow=row.indexOf(Math.max(...row));
-    walkColumn=mapView===3?mapColumn:0;walkRank=0;walkRole=item.role;
+    const frame=player.open?player.frames[player.index]:null;
+    walkFocus=frame?.focus??(item.step===0?frame?.token:null)??lastIndex();walkKeyRow=row.indexOf(Math.max(...row));
+    walkColumn=mapView===3?mapColumn:0;walkRank=0;walkRole=frame?.role??item.role;
     location.hash='flow';
   });
+  bindTransport();
   bindChoices('mapChoice',i=>{
     mapView=i;mapStep=0;
     all('.mapChoice').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.index===i));
-    mapScope();paintMap();
+    mapScope();paintMap();prepareTour();
   });
   $('footer').innerHTML=`<a href="#matrix">${icon('matrix',17)} Matrix lesson</a><a href="#flow">Sentence flow ${icon('arrow',16)}</a>`;
-  details('How to read the diagrams',`Read a matrix size as rows × columns. Each small square represents one number. Within a matrix, stronger color means a larger magnitude. In attention shares, blank cells are future tokens, which the model hides. The score bars show the top three raw scores from a common zero. Gold highlights the best score and the predicted word. <br><br>In <b>Multiply</b>, teal and purple mark the selected row and column. For larger matrices, the grid shows positions and the numbers appear below it. The lab uses full precision for the sum.<br><br>In <b>Attention</b>, the gold route carries values directly to the mix. In <b>Block</b>, purple shortcuts carry earlier rows into the additions. Each number under a block operation tracks the first feature of the last word. The network drawing illustrates the operation. Its exact sizes appear when you select it.<br><br>This is a small teaching model with ${flowVocab.length} possible outputs. It uses fixed projection matrices, two residual additions per block and a classifier fitted on practice prompts. Predictions can be odd for new sentences. Inputs stay on your device. Save SVG creates a static copy of the current diagram. It includes a preview of the active words. Reloading resets your settings.`);
-  mapScope();paintMap();
-  mapObserver=new ResizeObserver(()=>{if($('mapFigure')&&$('mapFigure').clientWidth&&mapNarrow()!==($('mapFigure').dataset.narrow==='true'))paintMap()});
+  details('How to read the diagrams',`<b>Play</b> follows the last word through the selected diagram. Whole model repeats the middle steps for every block and tracks the selected head. You’ll see representative numbers from each vector. The model computes every entry. All sums use full precision before rounding for display.<br><br>Pause to freeze the numbers. Drag the timeline or use the two step buttons next to Play to review each calculation. The circular arrow replays from the start. With the playback controls focused, press ← or → to step, R to replay, or Home and End to jump. Reduced motion keeps the calculations and skips moving numbers.<br><br>Read a matrix size as rows × columns. Each small square represents one number. Within a matrix, stronger color means a larger magnitude. In attention shares, blank cells are future tokens, which the model hides. The score bars show the top three raw scores from a common zero. Gold highlights the best score and the predicted word. <br><br>In <b>Multiply</b>, teal and purple mark the selected row and column. For larger matrices, the grid shows positions and the numbers appear below it. The lab uses full precision for the sum.<br><br>In <b>Attention</b>, the gold route carries values directly to the mix. In <b>Block</b>, purple shortcuts carry earlier rows into the additions. Each number under a block operation tracks the first feature of the last word. The network drawing illustrates the operation. Its exact sizes appear when you select it.<br><br>This is a small teaching model with ${flowVocab.length} possible outputs. It uses fixed projection matrices, two residual additions per block and a classifier fitted on practice prompts. Predictions can be odd for new sentences. Inputs stay on your device. Save SVG creates a static copy of the current diagram. It includes a preview of the active words. Reloading resets your settings.`);
+  mapScope();paintMap();prepareTour();
+  mapObserver=new ResizeObserver(()=>{if($('mapFigure')&&$('mapFigure').clientWidth&&mapNarrow()!==($('mapFigure').dataset.narrow==='true')){paintMap(false,true);refreshTravel()}});
   mapObserver.observe($('mapFigure'));
 }
 function mapScope(){
   $('mapScope').innerHTML=`${flowCfg.blocks>1?`<label class="headLabel">Block <select id="mapBlock">${options(times(flowCfg.blocks,i=>i+1),mapLayer+1)}</select></label>`:''}${mapView!==2?headPicker():''}${mapView===3?`<label class="headLabel">Column <select id="mapCol">${options(times(hd(),i=>i+1),mapColumn+1)}</select></label>`:'<span id="mapInfo"></span>'}`;
-  if($('mapCol'))$('mapCol').onchange=()=>{mapColumn=+$('mapCol').value-1;selectMapStep(2)};
-  if($('mapBlock'))$('mapBlock').onchange=()=>{mapLayer=+$('mapBlock').value-1;paintMap()};
-  bindHead(()=>{syncWalk();paintMap()});
+  if($('mapCol'))$('mapCol').onchange=()=>{clearTour();mapColumn=+$('mapCol').value-1;selectMapStep(2)};
+  if($('mapBlock'))$('mapBlock').onchange=()=>{mapLayer=+$('mapBlock').value-1;if(mapView===0)mapStep=2;paintMap();prepareTour(true)};
+  bindHead(()=>{syncWalk();paintMap();prepareTour()});
 }
 function selectMapStep(i){
   mapStep=within(i,mapFacts().length);
-  paintMap(true);
+  if(player.open){
+    haltTour();
+    const at=startForNode(mapStep);
+    const frame=player.frames.find(f=>f.start===at);
+    player.index=-1;
+    paintMap(false,true);seekTour(at+frame.ms*.85);announceTour();
+    return;
+  }
+  paintMap(true);prepareTour(true);
   const note=$('mapNote').getBoundingClientRect(),card=all('.mapHit')[mapStep].getBoundingClientRect();
   if(note.bottom>innerHeight && note.bottom-card.top<innerHeight-40){
     window.scrollBy({top:note.bottom-innerHeight+16,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
   }
 }
 const mapNarrow=()=>$('mapFigure').clientWidth<740;
-function paintMap(moving=false){
+function paintMap(moving=false,quiet=false){
   if(!$('mapFigure')||$('mapResult').hidden)return;
   const small=mapNarrow(),data=mapFacts(),layout=mapLayout(small),item=data[mapStep];
   const focus=document.activeElement.closest('.mapHit')!==null;
@@ -2568,7 +2661,7 @@ function paintMap(moving=false){
   $('keyOne').textContent=mapView===3?'Input row':'Positive';
   $('keyTwo').textContent=mapView===3?'Weight column':'Negative';
   $('mapLegend').textContent=['Sizes show rows × columns','Blank cells hide future words','Numbers track feature 1 of the last token','Gold marks the answer · Numbers are rounded'][mapView];
-  $('announce').textContent=mapTitles[mapView]+'. '+item.label+'. '+$('mapNote').textContent;
+  if(!quiet)$('announce').textContent=mapTitles[mapView]+'. '+item.label+'. '+$('mapNote').textContent;
 }
 function mapExport(){
   const layout=mapLayout(false),data=mapFacts(),svg=mapSvg(data,layout);
@@ -2587,6 +2680,436 @@ function saveMap(){
   a.href=url;a.download='llm-'+['model','attention','block','multiply'][mapView]+'.svg';
   a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
+
+
+
+// Build the playback from the same unrounded arrays as the diagram and Python export.
+// Each calculation names the operands, the result, and any values carried by an edge.
+function numberScenes(){
+  const scenes=[],whole=mapView===0,attentionView=mapView===1;
+  const end=lastIndex(),label=i=>{
+    const word=Array.from(rawWords[i]);
+    return word.length>12?word.slice(0,11).join('')+'…':rawWords[i];
+  };
+  const focus=label(end),num=v=>Math.abs(v)>=1000?v.toExponential(2):fmt(v,4);
+  const cell=(name,v)=>[name,typeof v==='number'?num(v):v];
+  const part=(r,c=0)=>lastOf(r)[c];
+  const formula=(a,b)=>{
+    const term=(v,i)=>fmt(v,3)+' × ('+fmt(b[i],3)+')';
+    return a.length<=4?a.map(term).join(' + '):term(a[0],0)+' + '+(a.length-1)+' more products';
+  };
+  const f=(node,action,left,op,right,out,extra={})=>{
+    const frame={node,layer,action,left,op,right,out,ms:3400,...extra};
+    if(frame.carry)frame.carry=frame.carry.map(v=>typeof v==='number'?num(v):v);
+    scenes.push(frame);
+  };
+  let layer=whole?0:mapLayer;
+  function pairs(node,a,b,how,target,{mix=false,product=false,carry=[]}={}){
+    let sum=0;
+    a.forEach((v,i)=>{
+      const next=v*b[i],before=sum;
+      sum+=next;
+      const pairName=mix?'Share · '+label(i):'Feature '+(i+1);
+      f(node,(mix?percent(v)+' of the value for “'+label(i)+'”':how)+' · '+(i+1)+' of '+a.length,
+        cell(pairName,mix?num(v):v),'×',cell(mix?'Value 1':'Weight '+(i+1),b[i]),cell('Product',next),
+        {ms:2650,carry:mix?[percent(v),b[i]]:i===0?carry:[],total:[before,next,sum].map(num),
+         pair:product?i:null,token:mix?i:null});
+    });
+    f(node,(a.length===1?'One product gives ':'Add all '+a.length+' products to get ')+target+'.',
+      cell('Earlier sum',sum-lastOf(a)*lastOf(b)),'+',cell('Last product',lastOf(a)*lastOf(b)),cell(target,sum),
+      {ms:2700,collect:product,hint:'One row and one column give one number.'});
+  }
+  if(whole){
+    rawWords.forEach((_,i)=>f(0,i===end?'Follow the last word through the model.':'Split the sentence into words and look up each ID.',
+      cell('Word '+(i+1),label(i)),'→',null,cell('Token ID',String(ids[i])),
+      {ms:i===end?2500:1250,token:i}));
+    f(1,'ID '+ids[end]+' selects a row of '+cfg.d+' number'+(cfg.d===1?'':'s')+'. Follow its first feature.',
+      cell('Token ID',String(ids[end])),'→',null,cell('Feature 1',part(X)),{carry:[String(ids[end])],vector:lastOf(X)});
+    if(flowCfg.position)f(1,'Add a signal for the word’s position.',
+      cell('Embedding',part(X)),'+',cell('Position',part(walkRun.positions)),cell('Input',part(walkRun.initial)),{vector:lastOf(walkRun.initial)});
+  }
+  if(mapView===3){
+    const {x,w,y}=mapFactors();
+    f(0,'Read across the last input row.',cell('Last word',focus),'→',null,cell('First entry',x[0]),{vector:x});
+    f(1,'Read down column '+(mapColumn+1)+' of the query weights.',cell('Column',String(mapColumn+1)),'→',null,cell('First weight',w[0]),{vector:w});
+    pairs(2,x,w,'Multiply each matching pair','Q['+(end+1)+', '+(mapColumn+1)+']',{product:true});
+    return scenes;
+  }
+  for(;layer<(whole?flowCfg.blocks:mapLayer+1);layer++){
+    const l=walkRun.trace[layer],h=l.heads[head],block=walkRun.model.blocks[layer];
+    const row=lastOf(l.rows),weights=lastOf(h.weights),key=weights.indexOf(Math.max(...weights));
+    const q=lastOf(h.Q),k=h.K[key],v=h.V[key],w=hd(),a=lastOf(h.raw)[key],scaled=lastOf(h.scaled)[key];
+    const peak=label(key),flow=whole?3:4,mix=whole?4:6;
+    const col=(m,i)=>m.map(r=>r[i]);
+    if(!whole)f(0,'Follow feature 1 of the last word into block '+(layer+1)+'.',cell('Last word',focus),'→',null,cell('Input',row[0]),{vector:row});
+    if(whole||attentionView){
+      if(whole){
+        const queryWeights=col(block.qkv[0],head*w);
+        pairs(2,row,queryWeights,'Build the query for “'+focus+'”','Query 1',{carry:[row[0]]});
+      }else{
+        f(1,'Multiply the input row by the query weights.',cell('Word',focus),'→',null,cell('Query 1',q[0]),{vector:q,carry:[row[0]]});
+      }
+      f(2,'Make a key for “'+peak+'”, the strongest match.',cell('Input row',peak),'→',null,cell('Key 1',k[0]),
+        {hint:formula(l.rows[key],col(block.qkv[1],head*w)),carry:whole?[]:[l.rows[key][0]],role:1,focus:key});
+      f(whole?2:3,'Make a value for “'+peak+'”. It will enter the mix later.',cell('Input row',peak),'→',null,cell('Value 1',v[0]),
+        {hint:formula(l.rows[key],col(block.qkv[2],head*w)),carry:whole?[]:[l.rows[key][0]],role:2,focus:key});
+      let partial=0;
+      q.forEach((x,i)=>{
+        const before=partial;partial+=x*k[i];
+        f(flow,'Compare “'+focus+'” with “'+peak+'” · pair '+(i+1)+' of '+q.length,
+          cell('Query '+(i+1),x),'×',cell('Key '+(i+1),k[i]),cell('Product',x*k[i]),
+          {ms:2650,carry:i?[]:whole?[q[0]]:[q[0],k[0]],total:[before,x*k[i],partial].map(num)});
+      });
+      f(whole?3:5,'Divide the sum by the square root of the head width.',
+        cell('Match score',a),'÷',cell('√'+w,Math.sqrt(w)),cell('Scaled score',scaled),{carry:whole?[]:[a],hint:'Only current and earlier words can contribute to each row.'});
+      f(whole?3:5,'Softmax turns all visible scores into shares that sum to 100%.',
+        cell('Score · '+peak,scaled),'→',null,cell('Share · '+peak,percent(weights[key])),{shares:weights});
+      pairs(mix,weights,col(h.V,0),'Weight the values','Mix 1',{mix:true});
+    }
+    if(whole||mapView===2){
+      const node=whole?5:1;
+      f(node,cfg.heads>1?'Join all heads and project the row back to '+cfg.d+' features.':'Project the mix back to the input width.',
+        cell(cfg.heads>1?'Joined row':'Mix',cfg.width+(cfg.width===1?' entry':' entries')),'→',null,cell('Update 1',part(l.update)),{hint:formula(lastOf(l.joined),col(block.out,0)),carry:[whole?part(h.context):row[0]]});
+      f(whole?5:2,'Shortcut 1 keeps a copy of the input.',cell('Input',row[0]),'+',cell('Update',part(l.update)),cell('Sum',part(l.residual)),
+        {vector:lastOf(l.residual),carry:whole?[]:[part(l.update),row[0]]});
+      const hiddenDot=dot(lastOf(l.residual),col(block.up,0));
+      f(whole?5:3,'Apply the feed-forward weights and the GELU curve.',cell('Weighted sum',hiddenDot),'→',null,cell('Hidden 1',part(l.hidden)),
+        {carry:whole?[]:[part(l.residual)],hint:'GELU adjusts the weighted sum before the next multiplication.'});
+      f(whole?5:3,'Combine the '+l.hidden[0].length+' hidden features to make a new update.',cell('Hidden row',l.hidden[0].length+' entries'),'→',null,cell('Update 1',part(l.change)),
+        {hint:formula(lastOf(l.hidden),col(block.down,0))});
+      f(whole?5:4,'Shortcut 2 adds the earlier sum to the new update.',cell('Earlier sum',part(l.residual)),'+',cell('Update',part(l.change)),cell('Output 1',part(l.output)),
+        {vector:lastOf(l.output),carry:whole?[]:[part(l.change),part(l.residual)]});
+      if(!whole)f(5,layer+1<flowCfg.blocks?'Pass the whole matrix to the next block.':'Use the last row to score possible next words.',
+        cell('Last word',focus),'→',null,cell('Output 1',part(l.output)),{vector:lastOf(l.output),carry:[part(l.output)]});
+    }
+  }
+  if(whole){
+    layer=flowCfg.blocks-1;
+    const run=walkRun,j=run.order[0],best=flowVocab[j],chance=decodeDistribution(run)[j];
+    f(6,'Standardize the last row using the practice examples.',cell('Final feature',run.final[0]),'→',null,cell('Standardized',run.state[0]),{carry:[run.final[0]],hint:'('+num(run.final[0])+' − '+num(run.model.mean[0])+') ÷ '+num(run.model.std[0])});
+    f(6,'Score each candidate. “'+best+'” has the highest score.',cell('Dot product',dot(run.model.weights[j],run.state)),'+',cell('Bias',run.model.bias[j]),cell('Score · '+best,run.scores[j]),{hint:'Dot product = '+formula(run.state,run.model.weights[j])});
+    f(7,'Keep the top '+topK+' and divide their scores by temperature.',cell('Top score',run.scores[j]),'÷',cell('Temperature',fmt(temperature,1)),cell('Scaled score',run.scores[j]/temperature),{carry:[run.scores[j]],hint:'Lower temperatures favor the highest scores.'});
+    f(7,'Softmax gives the next-word probabilities. Pick the highest.',cell('Scaled score',run.scores[j]/temperature),'→',cell('Probability',percent(chance)),cell('Next word',best),
+      {sentence:[...sourceTokens,best].join(' '),ms:3700});
+  }
+  return scenes;
+}
+
+
+
+// Add a removable layer to the live SVG. Exports always use the full static diagram.
+function setTravel(f){
+  const svg=document.querySelector('#mapFigure > svg'),small=mapNarrow();
+  const layout=mapLayout(small),node=layout.nodes[f.node];
+  const {width,height}=layout;
+  svg.querySelector('.transfer')?.remove();
+  svg.querySelectorAll('.pairedCell').forEach(el=>el.classList.remove('pairedCell'));
+  player.flights=[];player.answer=null;
+  if(calmMap.matches)return;
+  const ns='http://www.w3.org/2000/svg';
+  function add(parent,type,attrs){
+    const el=document.createElementNS(ns,type);
+    for(const k in attrs)el.setAttribute(k,attrs[k]);
+    parent.appendChild(el);return el;
+  }
+  const overlay=add(svg,'g',{class:'transfer','aria-hidden':'true',focusable:'false'});
+  function chip(str,color){
+    const size=small?14:15;
+    const box=Math.max(42,[...str].length*size*.63+16);
+    const g=add(overlay,'g',{class:'movingValue '+color,opacity:0});
+    add(g,'rect',{x:-box/2,y:-14,width:box,height:28,rx:7});
+    add(g,'text',{x:0,y:5,'text-anchor':'middle','font-size':size,'font-weight':680}).textContent=str;
+    return {g,box};
+  }
+  function fly(d,text,color,start=.05,end=.49){
+    const {g,box}=chip(text,color);
+    const path=document.createElementNS(ns,'path');
+    path.setAttribute('d',d);
+    player.flights.push({el:g,path,start,end,length:path.getTotalLength(),min:box/2+2,max:width-box/2-2});
+  }
+  const mark=selector=>{
+    const elt=svg.querySelector(selector);
+    if(!elt)return;
+    elt.classList.add('pairedCell');
+    const r=elt.getBBox();
+    return [r.x+r.width/2,r.y+r.height/2];
+  };
+  if(mapView===3){
+    if(f.pair!=null){
+      const id=f.pair;
+      const term=mark('[data-term="'+id+'"]');
+      for(let a=0;a<2;a++){
+        const from=mark('[data-operand="'+a+'-'+id+'"]');
+        const x=term[0]+(a?1:-1)*(small?39:53),y=term[1]-10;
+        const mid=(y+from[1])/2;
+        fly(`M${from.join(' ')} C${from[0]} ${mid},${x} ${mid},${x} ${y}`,
+          (a?f.right:f.left)[1],a?'b':'a',.025+a*.08,.39+a*.08);
+      }
+    }else if(f.collect){
+      const dest=mark('[data-operand="2-0"]');
+      fly(`M${width/2} ${height-35} Q${dest[0]} ${height-35},${dest.join(' ')}`,f.out[1],'c',.05,.56);
+    }else{
+      const to=mark('[data-operand="'+f.node+'-0"]');
+      fly(`M${node.cx} ${node.y+34} L${to.join(' ')}`,f.out[1],f.node?'b':'a');
+    }
+    return;
+  }
+  const links=layout.links.filter(l=>l.to===f.node);
+  // Follow the relevant cell even when several calculations use the same arrow.
+  const group=svg.querySelectorAll('g[id*="-node-"]')[f.node];
+  const cells=group.querySelectorAll('rect');
+  const last=lastIndex(),row=lastOf(walkRun.trace[f.layer].heads[head].weights);
+  const key=row.indexOf(Math.max(...row));
+  const match=last*words.length+key,share=last*(last+1)/2+key;
+  const focus=mapView===0?[null,last*cfg.d,f.role??0,share,f.total?null:last*hd()][f.node]:
+    mapView===1?[last*cfg.d,last*hd(),key*hd(),key*hd(),match,share,f.total?null:last*hd()][f.node]:
+    [0,0,null,null,null,last*cfg.d][f.node];
+  if(focus!=null)cells[1+focus]?.classList.add('pairedCell');
+  if(f.carry?.length&&links.length){
+    // In stacked blocks the preceding block feeds the next projection.
+    if(mapView===0&&f.node===2&&f.layer>0){
+      const prev=layout.nodes[5];
+      links[0]={color:'b',points:[[prev.cx,prev.y],[node.cx,node.y+node.h]]};
+    }
+    links.forEach(({points,color},i)=>{
+      if(f.carry[i]==null)return;
+      const extend=(p,next,len)=>p.map((v,axis)=>v+Math.sign(v-next[axis])*len);
+      const first=extend(points[0],points[1],small?42:54);
+      const last=extend(lastOf(points),points[points.length-2],small?38:48);
+      const path=mapLine([first,...points,last]);
+      fly(path,f.carry[i],color==='bracket'?(i?'b':'a'):color,.025+i*.105,.44+i*.105);
+    });
+  }else if(mapView===0&&f.node===0){
+    const n=ids.length;
+    const slot=n<=4?f.token-(n-1)/2:Math.max(-1.5,f.token-n+2.5);
+    const x=node.cx+34*slot;
+    fly(`M${node.cx} ${node.y+12} Q${x} ${node.y+12},${x} ${node.cy}`,f.out[1],'a',.02,.46);
+  }
+  // Overlay the numeric result on the active caption only. The matrix stays visible.
+  if(f.sentence||mapView===2&&[0,1,2,4].includes(f.node))return;
+  const result=chip(f.out[1],'c');
+  const y=node.y+node.h-(node.h<110?17:21);
+  add(overlay,'rect',{x:node.x+4,y:y-13,width:node.w-8,height:25,rx:7,fill:'var(--tintA)'});
+  overlay.appendChild(result.g);
+  player.answer={el:result.g,under:result.g.previousElementSibling,x:node.cx,y};
+}
+function showArrivals(t){
+  for(const fly of player.flights){
+    const u=phasePart(t,fly.start,fly.end);
+    const p=fly.path.getPointAtLength(fly.length*smoothPart(u));
+    const x=Math.min(fly.max,Math.max(fly.min,p.x));
+    fly.el.setAttribute('transform',`translate(${x} ${Math.max(15,p.y)})`);
+    fly.el.setAttribute('opacity',Math.min(1,u*8,(1-u)*8));
+  }
+  if(player.answer){
+    const {el,under,x,y}=player.answer;
+    const u=smoothPart(phasePart(t,.46,.59));
+    el.setAttribute('opacity',u);under.setAttribute('opacity',u);
+    el.setAttribute('transform',`translate(${x} ${y+5-5*u})`);
+  }
+}
+
+
+
+// One clock drives the timeline, moving operands, arrow travel and partial sums.
+const player={frames:[],time:0,length:0,rate:1,live:false,open:false,index:-1,raf:0,stamp:0,flights:[]};
+const stillMap=new URLSearchParams(location.search).get('motion')==='static';
+const calmMap=matchMedia('(prefers-reduced-motion: reduce)');
+function transport(){
+  return `<div id="mapPlayer" ${stillMap?'hidden':''}>
+    <div class="transport" role="group" aria-label="Diagram playback">
+      <button class="btn primary" id="mapPlay"></button>
+      ${button('mapRewind','reset','Replay from the start')}
+      ${button('mapBack','prev','Previous calculation')}
+      ${button('mapForward','next','Next calculation')}
+      <div class="mapScrub"><input type="range" min="0" max="1" step="1" value="0" id="mapTimeline" aria-label="Diagram timeline"><span id="elapsed"></span></div>
+      <label class="mapSpeed"><span>Speed</span><select id="mapSpeed" aria-label="Animation speed">${[.25,.5,.75,1,1.5,2,3].map(n=>`<option value="${n}" ${player.rate===n?'selected':''}>${n}×</option>`).join('')}</select></label>
+    </div>
+    <section id="numberStage" aria-label="Current calculation" hidden></section>
+    <span id="tourStatus" role="status" aria-live="polite" aria-atomic="true" class="sr"></span>
+  </div>`;
+}
+function bindTransport(){
+  on('mapPlay',toggleTour);on('mapRewind',()=>startTour(true));
+  on('mapBack',()=>stepTour(-1));on('mapForward',()=>stepTour(1));
+  $('mapSpeed').onchange=()=>{player.rate=Number($('mapSpeed').value)};
+  const seek=$('mapTimeline');
+  seek.onpointerdown=()=>pauseTour();
+  seek.oninput=()=>seekTour(Number(seek.value));
+  seek.onchange=announceTour;
+  $('mapResult').onkeydown=e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey||stillMap||e.target.closest('select,textarea,a'))return;
+    if(e.target.closest('input')&&e.target!==seek)return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stepTour(e.key==='ArrowRight'?1:-1)}
+    else if(e.key==='Home'||e.key==='End'){e.preventDefault();seekTour(e.key==='Home'?0:player.length);announceTour()}
+    else if(e.key.toLowerCase()==='r'){e.preventDefault();startTour(true)}
+    else if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();toggleTour()}
+  };
+}
+function haltTour(){
+  cancelAnimationFrame(player.raf);
+  player.raf=0;player.live=false;player.stamp=0;
+}
+function pauseTour(){
+  if(!player.live)return;
+  haltTour();updateTransport();announceTour();
+}
+function clearTour(){
+  haltTour();player.open=false;player.index=-1;player.flights=[];player.frames=[];
+  player.slots=player.answer=player.tail=null;
+}
+function prepareTour(fromNode=false){
+  clearTour();
+  if(!$('mapPlayer')||stillMap)return;
+  $('numberStage').hidden=true;
+  $('mapResult').dataset.frame='static';
+  $('numberStage').replaceChildren();
+  $('tourStatus').textContent='';
+  if($('mapResult').hidden)return;
+  const frames=numberScenes();
+  let duration=0;
+  frames.forEach(frame=>{frame.start=duration;duration+=frame.ms});
+  player.frames=frames;player.length=duration;
+  player.time=fromNode?startForNode(mapStep):0;
+  $('mapTimeline').max=duration;
+  updateTransport();
+}
+function startForNode(node){
+  const group=player.frames.filter(f=>f.node===node);
+  return (group.find(f=>f.layer===mapLayer)||group[0])?.start||0;
+}
+function timeText(ms){
+  const secs=Math.floor(ms/1000);
+  return Math.floor(secs/60)+':'+pad(secs%60);
+}
+function updateTransport(){
+  if(!$('mapPlay')||!player.frames.length)return;
+  const ended=player.time>=player.length;
+  const label=player.live?'Pause':ended?'Replay':player.open&&player.time>0?'Resume':'Play';
+  $('mapPlay').innerHTML=icon(player.live?'pause':ended?'reset':'play',16)+label;
+  $('mapPlay').setAttribute('aria-pressed',player.live);
+  $('mapPlay').title=label+' diagram';
+  $('mapBack').disabled=player.time===0||player.index===0;
+  $('mapForward').disabled=ended||player.index===player.frames.length-1;
+  $('mapResult').dataset.frame=ended?'end':player.live?'playing':player.open?'paused':'static';
+  updateTimeline();
+}
+function updateTimeline(){
+  const seek=$('mapTimeline'),ms=Math.min(player.time,player.length);
+  seek.value=Math.round(ms);
+  const label=timeText(ms)+' / '+timeText(player.length);
+  if($('elapsed').textContent!==label){
+    $('elapsed').textContent=label;
+    seek.setAttribute('aria-valuetext',label);
+  }
+}
+function announceTour(){
+  if(!$('tourStatus')||!player.open)return;
+  const f=player.frames[player.index];
+  $('tourStatus').textContent=(player.live?'Playing. ':player.time>=player.length?'Complete. ':'Paused. ')+
+    $('mapLabel').textContent+'. '+f.action+' '+[f.left.join(' '),f.op,f.right?.join(' '),f.out.join(' ')].filter(Boolean).join(' ');
+}
+function seekTour(ms){
+  if(!player.frames.length)return;
+  haltTour();
+  player.open=true;
+  player.time=Math.max(0,Math.min(ms,player.length));
+  renderTour();updateTransport();
+}
+function stepTour(dir){
+  if(!player.frames.length)return;
+  const start=player.open?player.index:player.frames.findIndex(f=>f.start===player.time);
+  const next=player.frames[within(start+dir,player.frames.length)];
+  seekTour(next.start+next.ms*.84);
+  announceTour();
+}
+function toggleTour(){if(player.live)pauseTour();else startTour(false)}
+function startTour(replay){
+  if(!player.frames.length||stillMap||document.hidden)return;
+  const first=!player.open;
+  haltTour();
+  if(replay||player.time>=player.length)player.time=0;
+  player.open=true;player.live=true;
+  renderTour();updateTransport();announceTour();
+  if(first||replay){
+    const bar=$('mapPlayer').getBoundingClientRect(),fig=$('mapFigure').getBoundingClientRect();
+    if(fig.bottom>innerHeight-12||bar.top<0){
+      const top=Math.max(8,Math.min(90,(innerHeight-fig.bottom+bar.top)/2));
+      window.scrollBy({top:bar.top-top,behavior:calmMap.matches?'instant':'smooth'});
+    }
+  }
+  player.raf=requestAnimationFrame(tickTour);
+}
+function tickTour(now){
+  if(!player.live)return;
+  if(player.stamp)player.time=Math.min(player.length,player.time+Math.max(0,now-player.stamp)*player.rate);
+  player.stamp=now;
+  renderTour();
+  if(player.time>=player.length){haltTour();updateTransport();announceTour();return}
+  player.raf=requestAnimationFrame(tickTour);
+}
+function renderTour(){
+  const {time,frames}=player;
+  const index=frames.findLastIndex(f=>time>=f.start),f=frames[index];
+  if(player.index!==index){
+    player.index=index;
+    if(mapLayer!==f.layer||mapStep!==f.node){
+      mapLayer=f.layer;mapStep=f.node;
+      if($('mapBlock'))$('mapBlock').value=mapLayer+1;
+      paintMap(false,true);
+    }
+    stageNumbers(f);
+    setTravel(f);
+    updateTransport();
+  }
+  positionNumbers(f,calmMap.matches?1:Math.min(1,(time-f.start)/f.ms));
+  updateTimeline();
+}
+function stageNumbers(f){
+  const stage=$('numberStage'),part=(item,css)=>`<div class="numberSlot ${css}"><span>${esc(item[0])}</span><strong title="${esc(item[1])}">${esc(item[1])}</strong></div>`;
+  const middle=f.right?part(f.right,'factorB')+`<b>${f.op==='→'?'→':'≈'}</b>`:'';
+  let tail='';
+  if(f.total)tail=`<span>Running total</span> <b>${f.total[0]}<span class="nextProduct"> + (${f.total[1]})</span><em> ≈ ${f.total[2]}</em></b>`;
+  else if(f.shares)tail=f.shares.map((v,i)=>`<span class="tourShare">${esc(rawWords[i])} <b>${esc(percent(v))}</b></span>`).join('');
+  else if(f.vector)tail=`<span>${f.vector.length===1?'Vector':'Vector · '+f.vector.length+' entries'}</span> <b>[${f.vector.slice(0,5).map(v=>fmt(v,3)).join(', ')}${f.vector.length>5?', …':''}]</b>`;
+  else if(f.sentence)tail=`<b class="tourSentence">${esc(sourceTokens.join(' '))} <em>${esc(f.out[1])}</em></b>`;
+  else if(f.token!=null)tail=rawWords.map((word,i)=>`<span class="tourShare ${i===f.token?'currentToken':''}">${esc(word)} ${i<=f.token?'· '+ids[i]:''}</span>`).join('');
+  else tail=`<span>${esc(f.hint||'Calculations use all digits. Displayed values are rounded.')}</span>`;
+  const block=flowCfg.blocks>1&&(mapView!==0||f.node>=2&&f.node<=5)?' · Block '+(f.layer+1):'';
+  stage.innerHTML=`<div class="sceneTitle"><strong>${pad(f.node+1)} · ${esc($('mapLabel').textContent)}${block}</strong><span>${esc(f.action)}</span></div>
+    <div class="numberTrack">${part(f.left,'factorA')}<b>${f.op}</b>${middle}${part(f.out,'factorY')}</div>
+    <div class="numberTail">${tail}</div>`;
+  stage.hidden=false;
+  const tailEl=stage.querySelector('.numberTail');
+  const token=tailEl.querySelector('.currentToken');
+  if(token)tailEl.scrollLeft=Math.max(0,token.offsetLeft-tailEl.offsetLeft-(tailEl.clientWidth-token.clientWidth)/2);
+  else if(f.sentence)tailEl.scrollLeft=tailEl.scrollWidth;
+  player.slots=Array.from(stage.querySelectorAll('.numberSlot'));
+  player.tail=tailEl;
+}
+const phasePart=(t,start,stop)=>Math.max(0,Math.min(1,(t-start)/(stop-start)));
+const smoothPart=t=>t*t*(3-2*t);
+function positionNumbers(f,t){
+  const slots=player.slots;
+  for(let i=0;i<slots.length;i++){
+    const isOut=i===slots.length-1;
+    const u=i===0?1:smoothPart(isOut?phasePart(t,.39,.58):phasePart(t,.06,.26));
+    slots[i].style.setProperty('--reveal',u);
+  }
+  player.tail.style.opacity=f.sentence||f.shares||f.vector?smoothPart(phasePart(t,.46,.6)):1;
+  if(f.total){
+    player.tail.querySelector('.nextProduct').style.opacity=smoothPart(phasePart(t,.4,.55));
+    player.tail.querySelector('em').style.opacity=smoothPart(phasePart(t,.5,.66));
+  }
+  showArrivals(t);
+}
+function refreshTravel(){
+  if(!player.open||player.index<0)return;
+  setTravel(player.frames[player.index]);renderTour();
+}
+calmMap.addEventListener('change',()=>{if(current===12&&player.open){pauseTour();refreshTravel()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseTour()});
+window.addEventListener('pagehide',pauseTour);
 
 
 const glossary=[
